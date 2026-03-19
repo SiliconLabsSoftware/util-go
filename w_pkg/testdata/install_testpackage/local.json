@@ -1,0 +1,17 @@
+{
+  "distro": [],
+  "featureLevel": 3,
+  "metaFile": "",
+  "packages": [
+    {
+      "id": "test-single",
+      "name": "always latest scenario",
+      "os": "windows",
+      "arch": "amd64",
+      "downloadFile": "",
+      "installPath": "",
+      "version": "0.0.1",
+      "forceClean": true
+    }
+  ]
+}

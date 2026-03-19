@@ -1,0 +1,310 @@
+[
+ {
+  "id": "test",
+  "description": "Test archive pkgs installation",
+  "packages": [
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi.zip"
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "darwin",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "darwin",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "darwin",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi.zip"
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "darwin",
+    "arch": "arm64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "darwin",
+    "arch": "arm64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "darwin",
+    "arch": "arm64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi.zip"
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "linux",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "linux",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "linux",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi.zip"
+   },
+   {
+    "id": "test-multi",
+    "name": "multiple versions scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-multi-bomb",
+    "name": "multiple versions scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_multi_bomb.zip"
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single",
+    "name": "always latest scenario",
+    "os": "windows",
+    "arch": "amd64",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "windows",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.1",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/1/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "test-single-bomb",
+    "name": "always latest scenario for zip bomb",
+    "os": "windows",
+    "arch": "amd64",
+    "dir": ".",
+    "version": "0.0.2",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/2/test_single_bomb.zip",
+    "forceClean": true
+   },
+   {
+    "id": "adapter-firmware",
+    "name": "Adapter Firmware",
+    "dir": ".",
+    "version": "0.15.11",
+    "build": "1008",
+    "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Firmware/S1015A_mcu_stk_firmware_package/Production/0v15p11/firmware.emz",
+    "tags": [
+      "S1015A"
+    ],
+    "forceClean": false
+   }
+  ],
+  "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/test/test-site.json",
+  "packageType": "studio"
+ }
+]

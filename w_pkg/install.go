@@ -15,8 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 )
 
 const apackLink = `{"version":"2","link":[{"type":"search"}]}`
@@ -26,7 +25,7 @@ var (
 	downloadFileFromUrlFn = w_go.GrabDownloadFileFromUrl
 )
 
-func installContentPath(p *w_api.WingLocalPackage) string {
+func installContentPath(p *WingLocalPackage) string {
 	if p.Content == "" {
 		return p.InstallPath
 	}
@@ -36,7 +35,7 @@ func installContentPath(p *w_api.WingLocalPackage) string {
 // InstallPackage - the new implementation for package installation
 // implemented according to SLT Archive Pkgs distribution requirements: https://confluence.silabs.com/display/SS/SLT+Archive+Packages+Distribution
 func InstallPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions,
-	siteArray []*w_api.WingSite, localInfo *w_api.WingLocalInfo, installPkg *w_api.WingPackage) (*w_api.WingLocalPackage, error) {
+	siteArray []*WingSite, localInfo *WingLocalInfo, installPkg *WingPackage) (*WingLocalPackage, error) {
 	var err error
 	if localInfo == nil {
 		if localInfo, err = ReadLocalInfo(); err != nil {
@@ -84,13 +83,13 @@ func InstallPackage(pkgId string, version string, forceClean bool, requiredTags 
 // single version pkg - only one version can be installed:
 // next version cleans previous installation
 func installPkgSingleVersion(
-	localInfo *w_api.WingLocalInfo,
-	installPkg *w_api.WingPackage,
+	localInfo *WingLocalInfo,
+	installPkg *WingPackage,
 	forceClean bool,
 	installPkgSemVer *WingVersion,
 	archiveExtension string,
-	sec *w_go.DownloadOptions) (*w_api.WingLocalPackage, error) {
-	var targetPkg *w_api.WingLocalPackage
+	sec *w_go.DownloadOptions) (*WingLocalPackage, error) {
+	var targetPkg *WingLocalPackage
 	var err error
 	targetPkgSemVer, _ := ParseVersion("0.0.0")
 
@@ -124,7 +123,7 @@ func installPkgSingleVersion(
 			}
 		}
 	} else {
-		targetPkg = &w_api.WingLocalPackage{
+		targetPkg = &WingLocalPackage{
 			Id:                 installPkg.Id,
 			Name:               installPkg.Name,
 			Os:                 installPkg.Os,
@@ -249,12 +248,12 @@ func installPkgSingleVersion(
 }
 
 func installPkgMultiVersion(
-	localInfo *w_api.WingLocalInfo,
-	installPkg *w_api.WingPackage,
+	localInfo *WingLocalInfo,
+	installPkg *WingPackage,
 	forceClean bool,
 	archiveExtension string,
-	sec *w_go.DownloadOptions) (*w_api.WingLocalPackage, error) {
-	var targetPkg *w_api.WingLocalPackage
+	sec *w_go.DownloadOptions) (*WingLocalPackage, error) {
+	var targetPkg *WingLocalPackage
 	var err error
 
 	//if multiple versions are supported:
@@ -297,7 +296,7 @@ func installPkgMultiVersion(
 			}
 		}
 	}
-	targetPkg = &w_api.WingLocalPackage{
+	targetPkg = &WingLocalPackage{
 		Id:                 installPkg.Id,
 		Name:               installPkg.Name,
 		Os:                 installPkg.Os,
@@ -433,7 +432,7 @@ func installPkgMultiVersion(
 	return targetPkg, nil
 }
 
-func downloadArchive(downloadPkg *w_api.WingPackage, sec *w_go.DownloadOptions, filename string) (string, error) {
+func downloadArchive(downloadPkg *WingPackage, sec *w_go.DownloadOptions, filename string) (string, error) {
 	if downloadPkg.Url == "*" {
 		return "", nil
 	}

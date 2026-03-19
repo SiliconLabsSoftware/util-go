@@ -11,8 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -21,7 +20,7 @@ import (
 var (
 	testDirname   string
 	testDataDir   string
-	siteArrayTest [](*w_api.WingSite)
+	siteArrayTest [](*WingSite)
 )
 
 const localPkgs = `
@@ -84,7 +83,7 @@ func setup() {
 	w_go.SetCancelToken(false)
 }
 
-func readRemoteInfoTest() ([](*w_api.WingSite), *url.URL, error) {
+func readRemoteInfoTest() ([](*WingSite), *url.URL, error) {
 	return siteArrayTest, nil, nil
 }
 
@@ -349,7 +348,7 @@ func TestInstallPackageMultiBomb(t *testing.T) {
 	assert.Equal(t, 0, counttOther, "it musth be no other versions for test-multi pkg")
 }
 
-func indexFunc(pkgs []*w_api.WingLocalPackage, id string, version string) int {
+func indexFunc(pkgs []*WingLocalPackage, id string, version string) int {
 	for idx, p := range pkgs {
 		if p.Id == id && p.Version == version {
 			return idx
@@ -361,7 +360,7 @@ func indexFunc(pkgs []*w_api.WingLocalPackage, id string, version string) int {
 func TestUrl(t *testing.T) {
 	assert.Equal(t, "*", getExtension("*"))
 	assert.Nil(t, doUnpack("", ""))
-	ret, err := downloadArchive(&w_api.WingPackage{Url: "*"}, nil, "")
+	ret, err := downloadArchive(&WingPackage{Url: "*"}, nil, "")
 	assert.Equal(t, "", ret)
 	assert.Nil(t, err)
 }

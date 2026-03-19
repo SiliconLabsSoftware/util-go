@@ -6,15 +6,14 @@ package w_pkg
 
 import (
 	"fmt"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 )
 
 // Struct of this type carries along the information about which local package needs to be
 // updated with which remote package
 type WingPackageUpdate struct {
-	localPackage  *w_api.WingLocalPackage
-	remotePackage *w_api.WingPackage
+	localPackage  *WingLocalPackage
+	remotePackage *WingPackage
 }
 
 func PerformUpdates(packageUpdates []*WingPackageUpdate, noEmoji bool, sec *w_go.DownloadOptions) error {

@@ -5,7 +5,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"silabs/wing/w_api"
 	"strings"
 	"testing"
 
@@ -171,7 +170,7 @@ func TestUninstallPackageSimple(t *testing.T) {
 		uninstallVersion string
 
 		// expected outputs
-		uninstalledPackage w_api.WingLocalPackage
+		uninstalledPackage WingLocalPackage
 	}
 
 	testCases := []testCase{
@@ -179,7 +178,7 @@ func TestUninstallPackageSimple(t *testing.T) {
 			caseDescription:  "uninstall based on a direct id/version ref",
 			uninstallId:      "test-single",
 			uninstallVersion: "0.0.1",
-			uninstalledPackage: w_api.WingLocalPackage{
+			uninstalledPackage: WingLocalPackage{
 				Id:      "test-single",
 				Version: "0.0.1",
 			},
@@ -188,7 +187,7 @@ func TestUninstallPackageSimple(t *testing.T) {
 			caseDescription:  "uninstall just on id, and remove only the latest version",
 			uninstallId:      "test-single",
 			uninstallVersion: "",
-			uninstalledPackage: w_api.WingLocalPackage{
+			uninstalledPackage: WingLocalPackage{
 				Id:      "test-single",
 				Version: "0.0.2",
 			},

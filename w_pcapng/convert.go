@@ -13,11 +13,9 @@ import (
 	"io"
 	"os"
 	"runtime"
-	"silabs/wing/w_dch"
-	"silabs/wing/w_go"
-	"silabs/wing/w_http"
-	"silabs/wing/w_isd"
-
+	"silabs/wt-go-util/w_dch"
+	"silabs/wt-go-util/w_go"
+	"silabs/wt-go-util/w_isd"
 	"strconv"
 	"strings"
 )
@@ -171,7 +169,7 @@ func DetectInputTypeByPath(input string) InputType {
 		return INPUT_TYPE_NOT_EXIST
 	}
 
-	contentType, buff, err := w_http.DetectContentType(input)
+	contentType, buff, err := w_go.DetectContentType(input)
 	if err != nil {
 		return INPUT_TYPE_UNKNOWN
 	}

@@ -8,14 +8,12 @@ import (
 	"fmt"
 	"net/url"
 	"os"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
-	"silabs/wing/w_http"
+	"silabs/wt-go-util/w_go"
 	"sort"
 	"sync"
 )
 
-func Distro() (*w_api.WingDistro, *url.URL, error) {
+func Distro() (*WingDistro, *url.URL, error) {
 	distroUrl := GetRootDistroUrl()
 	jsonUrl, err := url.Parse(distroUrl)
 	if err != nil {
@@ -30,12 +28,12 @@ func Distro() (*w_api.WingDistro, *url.URL, error) {
 			return nil, jsonUrl, fmt.Errorf("failed to read distro.json file: %s", err)
 		}
 	} else {
-		body, err = w_http.RestGet(distroUrl)
+		body, err = w_go.HttpGet(distroUrl)
 		if err != nil {
 			return nil, jsonUrl, err
 		}
 	}
-	var distro w_api.WingDistro
+	var distro WingDistro
 	err = json.Unmarshal(body, &distro)
 	if err != nil {
 		return nil, jsonUrl, err
@@ -62,19 +60,19 @@ func Distro() (*w_api.WingDistro, *url.URL, error) {
 	return &distro, jsonUrl, nil
 }
 
-func Site(siteInfo *w_api.WingSiteInfo) (*w_api.WingSite, error) {
+func Site(siteInfo *WingSiteInfo) (*WingSite, error) {
 
 	siteUrl, err := url.Parse(siteInfo.Url)
 	if err != nil {
 		return nil, err
 	}
 
-	body, err := w_http.RestGet(siteInfo.Url)
+	body, err := w_go.HttpGet(siteInfo.Url)
 	if err != nil {
 		return nil, err
 	}
 
-	var site w_api.WingSite
+	var site WingSite
 	err = json.Unmarshal(body, &site)
 	if err != nil {
 		return nil, err
@@ -112,13 +110,13 @@ func Site(siteInfo *w_api.WingSiteInfo) (*w_api.WingSite, error) {
 	return &site, nil
 }
 
-func ReadRemoteInfo() ([](*w_api.WingSite), *url.URL, error) {
+func ReadRemoteInfo() ([](*WingSite), *url.URL, error) {
 	distro, jsonUrl, err := Distro()
 	if err != nil {
 		return nil, jsonUrl, err
 	}
 
-	siteSlice := make([]*w_api.WingSite, len(distro.Sites))
+	siteSlice := make([]*WingSite, len(distro.Sites))
 	errs := make([]error, len(distro.Sites))
 
 	var wg sync.WaitGroup
@@ -150,13 +148,13 @@ func ReadRemoteInfo() ([](*w_api.WingSite), *url.URL, error) {
 	return siteSlice, jsonUrl, nil
 }
 
-func ReadRemoteInfoWithAllowedSiteErrors() ([](*w_api.WingSite), *url.URL, error) {
+func ReadRemoteInfoWithAllowedSiteErrors() ([](*WingSite), *url.URL, error) {
 	distro, jsonUrl, err := Distro()
 	if err != nil {
 		return nil, jsonUrl, err
 	}
 
-	siteSlice := make([]*w_api.WingSite, len(distro.Sites))
+	siteSlice := make([]*WingSite, len(distro.Sites))
 
 	for i := 0; i < len(distro.Sites); i++ {
 		siteInfo := distro.Sites[i]
@@ -166,7 +164,7 @@ func ReadRemoteInfoWithAllowedSiteErrors() ([](*w_api.WingSite), *url.URL, error
 			if urlErr != nil {
 				return nil, nil, urlErr
 			}
-			site = &w_api.WingSite{}
+			site = &WingSite{}
 		}
 		siteSlice[i] = site
 	}

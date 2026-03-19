@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"regexp"
 	"runtime"
-	"silabs/wing/w_api"
 	"strings"
 
 	"github.com/Masterminds/semver/v3"
@@ -48,7 +47,7 @@ func isOsArchMatchWithOverride(os string, arch string, overrideOs string, overri
 	return osMatches && archMatches
 }
 
-func SearchClosestPackage(id string, version string, requiredTags []string, siteArray []*w_api.WingSite, searchClosest bool) (*w_api.WingPackage, error) {
+func SearchClosestPackage(id string, version string, requiredTags []string, siteArray []*WingSite, searchClosest bool) (*WingPackage, error) {
 	return SearchClosestPackageWithOverride(id, version, requiredTags, siteArray, searchClosest, "", "")
 }
 
@@ -61,10 +60,10 @@ func SearchClosestPackage(id string, version string, requiredTags []string, site
 func SearchClosestPackageWithOverride(id string,
 	version string,
 	requiredTags []string,
-	siteArray []*w_api.WingSite,
+	siteArray []*WingSite,
 	searchClosest bool,
 	overrideOs string,
-	overrideArch string) (*w_api.WingPackage, error) {
+	overrideArch string) (*WingPackage, error) {
 
 	var err error
 	if siteArray == nil {
@@ -79,7 +78,7 @@ func SearchClosestPackageWithOverride(id string,
 	}
 
 	latestVersion, _ := semver.NewVersion("0.0.0")
-	var latestPkg *w_api.WingPackage
+	var latestPkg *WingPackage
 
 	for _, site := range siteArray {
 		for _, pkg := range site.Packages {
@@ -169,7 +168,7 @@ func semVerWithoutQualifier(v string) (*semver.Version, error) {
 // if version starts with ~ - returns biggest version which are compatible
 // otherwise return closest pkg which version is less or equal the requested version or error
 // version - by default it is expected to be a semver but if not: MAJOR.MINOR.PATCH will be used for comparison
-func SearchClosestCompositePackage(id string, version string, siteArray []*w_api.WingSite, searchClosest bool) (*w_api.WingGroup, error) {
+func SearchClosestCompositePackage(id string, version string, siteArray []*WingSite, searchClosest bool) (*WingGroup, error) {
 	var err error
 	if siteArray == nil {
 		siteArray, _, err = ReadRemoteInfo()
@@ -183,7 +182,7 @@ func SearchClosestCompositePackage(id string, version string, siteArray []*w_api
 	}
 
 	latestVersion, _ := semver.NewVersion("0.0.0")
-	var latestGroup *w_api.WingGroup
+	var latestGroup *WingGroup
 
 	for _, site := range siteArray {
 		for _, group := range site.Groups {

@@ -6,8 +6,7 @@ package w_pkg
 
 import (
 	"fmt"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 	"sort"
 )
 
@@ -70,7 +69,7 @@ func printPackageTags(tags []string) {
 
 }
 
-func printGroupPackages(noEmoji bool, pkgs [](*w_api.WingGroupPackage)) {
+func printGroupPackages(noEmoji bool, pkgs [](*WingGroupPackage)) {
 	if len(pkgs) == 0 {
 		fmt.Printf("")
 	} else {

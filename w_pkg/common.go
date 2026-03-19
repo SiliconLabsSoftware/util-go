@@ -4,10 +4,7 @@ Copyright © 2023 Silicon Labs
 
 package w_pkg
 
-import (
-	"fmt"
-	"silabs/wing/w_api"
-)
+import "fmt"
 
 // This is the feature level of the packaging library. The way this is expected to work:
 //
@@ -35,7 +32,7 @@ var rootDistroUrl = wingDistroUrl
 
 var downloadCacheDirectory string = ""
 
-type PackageByPlatform [](*w_api.WingPackage)
+type PackageByPlatform [](*WingPackage)
 
 func (a PackageByPlatform) Len() int { return len(a) }
 func (a PackageByPlatform) Swap(i, j int) {
@@ -67,7 +64,7 @@ func SetDownloadCacheDirectory(path string) {
 
 func DownloadCacheDirectory() string {
 	if downloadCacheDirectory == "" {
-		downloadCacheDirectory = w_api.DownloadCacheDirectory()
+		downloadCacheDirectory = silabsDownloadCacheDirectory()
 	}
 	return downloadCacheDirectory
 }

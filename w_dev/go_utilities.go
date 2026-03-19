@@ -11,7 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 )
 
 // These are various utilities useful for the development-time,

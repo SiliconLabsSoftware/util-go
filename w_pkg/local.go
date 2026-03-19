@@ -9,8 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 	"strings"
 
 	"github.com/Masterminds/semver/v3"
@@ -22,7 +21,7 @@ func LocalJsonFile() string {
 	return filepath.Join(DownloadCacheDirectory(), "local.json")
 }
 
-func recordDistroIntoLocalInfo(localInfo *w_api.WingLocalInfo) {
+func recordDistroIntoLocalInfo(localInfo *WingLocalInfo) {
 	if len(localInfo.Distro) == 0 {
 		// Distro is not recorded yet, so let's record the first one.
 		localInfo.Distro = []string{rootDistroUrl}
@@ -35,8 +34,8 @@ func recordDistroIntoLocalInfo(localInfo *w_api.WingLocalInfo) {
 	}
 }
 
-func ReadLocalInfo() (*w_api.WingLocalInfo, error) {
-	var localInfo w_api.WingLocalInfo
+func ReadLocalInfo() (*WingLocalInfo, error) {
+	var localInfo WingLocalInfo
 	localJson := LocalJsonFile()
 	localInfo.MetaFile = localJson
 
@@ -61,7 +60,7 @@ func ReadLocalInfo() (*w_api.WingLocalInfo, error) {
 	// Clean up packages efficiently
 	updateRequired := false
 	seen := make(map[string]bool)
-	validPackages := make([]*w_api.WingLocalPackage, 0, len(localInfo.Packages))
+	validPackages := make([]*WingLocalPackage, 0, len(localInfo.Packages))
 
 	for _, pkg := range localInfo.Packages {
 		// Check if path exists
@@ -93,7 +92,7 @@ func ReadLocalInfo() (*w_api.WingLocalInfo, error) {
 	return &localInfo, nil
 }
 
-func WriteLocalInfo(info *w_api.WingLocalInfo) error {
+func WriteLocalInfo(info *WingLocalInfo) error {
 	data, err := json.MarshalIndent(info, "", "  ")
 	if err != nil {
 		return err
@@ -104,7 +103,7 @@ func WriteLocalInfo(info *w_api.WingLocalInfo) error {
 // returns the version of the package in semver format. If the version string is not convertible, it returns
 // an empty version object of 0.0.0. This is only intended as a fail-safe for algorithms that may need to order.
 // In other cases, you will want the error condition of failing to parse the version, and this function should not be used
-func versionOrNothing(pkg *w_api.WingLocalPackage) semver.Version {
+func versionOrNothing(pkg *WingLocalPackage) semver.Version {
 	semVersion, err := semver.NewVersion(pkg.Version)
 	if err != nil {
 		return *semver.New(0, 0, 0, "", "")
@@ -114,13 +113,13 @@ func versionOrNothing(pkg *w_api.WingLocalPackage) semver.Version {
 }
 
 // If 'version' is an empty string, version checking defaults to finding the latest package.
-func findLocalPackageInInfo(id string, version string, localInfo *w_api.WingLocalInfo, tags []string) *w_api.WingLocalPackage {
+func findLocalPackageInInfo(id string, version string, localInfo *WingLocalInfo, tags []string) *WingLocalPackage {
 	// first, we consider all the pieces of finding as 'filters' and find all matching packages.
 	// to avoid a comparison function later doing semver conversions too frequently, we convert them all now.
 	// wing packages should have semver already set -- if any local packages have incorrectly formatted versions,
 	// they will be treated as if they have the lowest possible version (in other words, the zero state of the version).
 	type candidate struct {
-		w_pkg *w_api.WingLocalPackage
+		w_pkg *WingLocalPackage
 		ver   semver.Version
 	}
 	found := []candidate{}
@@ -151,7 +150,7 @@ func findLocalPackageInInfo(id string, version string, localInfo *w_api.WingLoca
 }
 
 // Finds a local package installed, or nil if not found
-func FindLocalPackage(id string) *w_api.WingLocalPackage {
+func FindLocalPackage(id string) *WingLocalPackage {
 	localInfo, err := ReadLocalInfo()
 	if err != nil {
 		return nil
@@ -161,7 +160,7 @@ func FindLocalPackage(id string) *w_api.WingLocalPackage {
 
 // if tags are nil, then ALL matching IDs are removed. If version is nil, removes the latest version. Then
 // returns the package that was removed. Otherwise, returns an error indicating removal was not possible
-func removePackageWithLocalInfo(id string, version string, localInfo *w_api.WingLocalInfo, tags []string) (*w_api.WingLocalPackage, error) {
+func removePackageWithLocalInfo(id string, version string, localInfo *WingLocalInfo, tags []string) (*WingLocalPackage, error) {
 	localPackage := findLocalPackageInInfo(id, version, localInfo, tags)
 	if localPackage == nil {
 		return nil, fmt.Errorf("package %v could not be found", id)
@@ -221,7 +220,7 @@ func removePackageWithLocalInfo(id string, version string, localInfo *w_api.Wing
 
 // Removes the first version of a given package id matching the provided tags. If tags is nil or 0 length slice,
 // tag matching is not a factour
-func RemovePackage(id string, tags []string) (*w_api.WingLocalPackage, error) {
+func RemovePackage(id string, tags []string) (*WingLocalPackage, error) {
 	localInfo, err := ReadLocalInfo()
 	if err != nil {
 		return nil, fmt.Errorf("cannot remove package %s: %v", id, err)
@@ -231,7 +230,7 @@ func RemovePackage(id string, tags []string) (*w_api.WingLocalPackage, error) {
 
 // Removes a specific version of a given package id matching the provided tags, and returns the package
 // that it removed.
-func RemoveVersionedPackage(id string, version string, tags []string) (*w_api.WingLocalPackage, error) {
+func RemoveVersionedPackage(id string, version string, tags []string) (*WingLocalPackage, error) {
 	localInfo, err := ReadLocalInfo()
 	if err != nil {
 		return nil, fmt.Errorf("cannot remove package %s %s: %v", id, version, err)

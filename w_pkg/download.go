@@ -9,8 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 	"strings"
 )
 
@@ -23,7 +22,7 @@ type PackageSpecifier struct {
 // preparePackageDownload checks the download cache for a resolved package and
 // determines whether an actual download is needed. Returns the destination file
 // path and a boolean indicating whether the file still needs to be downloaded.
-func preparePackageDownload(pkg *w_api.WingPackage, sec *w_go.DownloadOptions, forceClean bool) (string, bool, error) {
+func preparePackageDownload(pkg *WingPackage, sec *w_go.DownloadOptions, forceClean bool) (string, bool, error) {
 	u, err := url.Parse(pkg.Url)
 	if err != nil {
 		return "", false, fmt.Errorf("package %s; parsing URL %s error: %s", pkg.Id, pkg.Url, err.Error())
@@ -58,7 +57,7 @@ func preparePackageDownload(pkg *w_api.WingPackage, sec *w_go.DownloadOptions, f
 
 // This method returns the package object, the destination file name and an error.
 func DownloadSpecifiedPackage(spec PackageSpecifier, sec *w_go.DownloadOptions,
-	siteArray []*w_api.WingSite, forceClean bool) (*w_api.WingPackage, string, error) {
+	siteArray []*WingSite, forceClean bool) (*WingPackage, string, error) {
 	fmt.Println("Retrieving a list of available packages...")
 	var err error
 	if siteArray == nil {
@@ -91,7 +90,7 @@ func DownloadSpecifiedPackage(spec PackageSpecifier, sec *w_go.DownloadOptions,
 }
 
 func DownloadIndividualPackage(packageId string, version string, requiredTags []string, sec *w_go.DownloadOptions,
-	siteArray []*w_api.WingSite, forceClean bool) (*w_api.WingPackage, string, error) {
+	siteArray []*WingSite, forceClean bool) (*WingPackage, string, error) {
 	return DownloadSpecifiedPackage(PackageSpecifier{
 		PackageId:    packageId,
 		Version:      version,
@@ -99,7 +98,7 @@ func DownloadIndividualPackage(packageId string, version string, requiredTags []
 	}, sec, siteArray, forceClean)
 }
 
-func unpackZip(pkg *w_api.WingPackage, zipFile string, forceClean bool) (string, error) {
+func unpackZip(pkg *WingPackage, zipFile string, forceClean bool) (string, error) {
 	var destDir string
 	var installDir string
 
@@ -161,7 +160,7 @@ func unpackZip(pkg *w_api.WingPackage, zipFile string, forceClean bool) (string,
 // This part knowingly depends on the external `tar` command. If you don't have it installed,
 // tough luck. Lesson: don't package .tar.gz files for Windows. I don't know about Macs, but
 // generally Linuxes will be ok.
-func unpackTar(pkg *w_api.WingPackage, file string, forceClean bool, compressionChar string) (string, error) {
+func unpackTar(pkg *WingPackage, file string, forceClean bool, compressionChar string) (string, error) {
 	var destDir string
 	var installDir string
 	if pkg.Dir == "." {
@@ -218,7 +217,7 @@ func unpackTar(pkg *w_api.WingPackage, file string, forceClean bool, compression
 
 // This is called if we downloaded a random file that is not of a known archive type.
 // We will put it into the `misc` directory.
-func sidelineMisc(pkg *w_api.WingPackage, file string, forceClean bool) (string, error) {
+func sidelineMisc(pkg *WingPackage, file string, forceClean bool) (string, error) {
 	misc := filepath.Join(DownloadCacheDirectory(), "misc")
 	err := w_go.EnsureDirectory(misc)
 	if err != nil {
@@ -250,7 +249,7 @@ func DownloadAndInstallGroup(groupId string, version string, forceClean bool, re
 	}
 
 	type resolvedPkg struct {
-		pkg      *w_api.WingPackage
+		pkg      *WingPackage
 		destFile string
 	}
 
@@ -315,7 +314,7 @@ func DownloadAndInstallGroup(groupId string, version string, forceClean bool, re
 
 // This function is a toplevel function starting from "scratch". It will read the complete site json and all.
 func DownloadPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions,
-	siteArray []*w_api.WingSite) (*w_api.WingPackage, string, error) {
+	siteArray []*WingSite) (*WingPackage, string, error) {
 	var err error
 	if siteArray == nil {
 		if sec.GetAllowSiteErrors() {
@@ -334,8 +333,8 @@ func DownloadPackage(pkgId string, version string, forceClean bool, requiredTags
 	return pkg, downloadFile, nil
 }
 
-func InstallDownloadedPackage(pkg *w_api.WingPackage, downloadFile string, forceClean bool,
-	localInfo *w_api.WingLocalInfo) (*w_api.WingLocalPackage, error) {
+func InstallDownloadedPackage(pkg *WingPackage, downloadFile string, forceClean bool,
+	localInfo *WingLocalInfo) (*WingLocalPackage, error) {
 	var err error
 	if localInfo == nil {
 		if localInfo, err = ReadLocalInfo(); err != nil {
@@ -368,7 +367,7 @@ func InstallDownloadedPackage(pkg *w_api.WingPackage, downloadFile string, force
 }
 
 func DownloadAndInstallPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions,
-	siteArray []*w_api.WingSite, localInfo *w_api.WingLocalInfo) (*w_api.WingLocalPackage, error) {
+	siteArray []*WingSite, localInfo *WingLocalInfo) (*WingLocalPackage, error) {
 	pkg, downloadFile, err := DownloadPackage(pkgId, version, forceClean, requiredTags, sec, siteArray)
 	if err != nil {
 		return nil, err

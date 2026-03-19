@@ -8,8 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"silabs/wing/w_api"
-	"silabs/wing/w_go"
+	"silabs/wt-go-util/w_go"
 	"strings"
 	"testing"
 
@@ -18,40 +17,40 @@ import (
 
 func TestFindLocalPackageInInfo(t *testing.T) {
 	// name the standard packages we will be using in the array so it is easier to refer to them later on.
-	everDreamOneOhOh := w_api.WingLocalPackage{
+	everDreamOneOhOh := WingLocalPackage{
 		Id:      "ever_dream",
 		Name:    "Ever Dream",
 		Version: "1.0.0",
 		Tags:    []string{"century_child"},
 	}
 
-	everDreamOneFiveOh := w_api.WingLocalPackage{
+	everDreamOneFiveOh := WingLocalPackage{
 		Id:      "ever_dream",
 		Name:    "Ever Dream",
 		Version: "1.5.0",
 	}
 
-	everDreamTwoThreeOh := w_api.WingLocalPackage{
+	everDreamTwoThreeOh := WingLocalPackage{
 		Id:      "ever_dream",
 		Name:    "Ever Dream",
 		Version: "2.3.0",
 	}
 
-	amaranthOneOhOh := w_api.WingLocalPackage{
+	amaranthOneOhOh := WingLocalPackage{
 		Id:      "amaranth",
 		Name:    "Amaranth",
 		Version: "1.0.0",
 	}
 
 	// all test cases will use the given local info as a baseline, changing really only what is requested.
-	standardPackages := []*w_api.WingLocalPackage{
+	standardPackages := []*WingLocalPackage{
 		&everDreamOneOhOh,
 		&everDreamOneFiveOh,
 		&everDreamTwoThreeOh,
 		&amaranthOneOhOh,
 	}
 
-	standardLocalInfo := w_api.WingLocalInfo{
+	standardLocalInfo := WingLocalInfo{
 		Distro:       []string{"test_distro"},
 		FeatureLevel: 1,
 		MetaFile:     "none",
@@ -67,7 +66,7 @@ func TestFindLocalPackageInInfo(t *testing.T) {
 		tags    []string
 
 		// expected output
-		foundPackage *w_api.WingLocalPackage
+		foundPackage *WingLocalPackage
 	}
 
 	cases := []testCase{
@@ -139,11 +138,11 @@ func TestRemovePackageWithLocalInfo(t *testing.T) {
 	}
 
 	w_go.SetCancelToken(false)
-	localInfo := &w_api.WingLocalInfo{
+	localInfo := &WingLocalInfo{
 		Distro:       []string{"test_distro"},
 		FeatureLevel: 1,
 		MetaFile:     "none",
-		Packages: []*w_api.WingLocalPackage{
+		Packages: []*WingLocalPackage{
 			{
 				Id:           "testPkg",
 				Version:      "1.2.3",
@@ -177,11 +176,11 @@ func TestRemovePackageWithLocalInfoCase2(t *testing.T) {
 	}
 
 	w_go.SetCancelToken(false)
-	localInfo := &w_api.WingLocalInfo{
+	localInfo := &WingLocalInfo{
 		Distro:       []string{"test_distro"},
 		FeatureLevel: 1,
 		MetaFile:     "none",
-		Packages: []*w_api.WingLocalPackage{
+		Packages: []*WingLocalPackage{
 			{
 				Id:          "testPkg",
 				Version:     "1.2.3",

@@ -1,13 +1,10 @@
 package w_pkg
 
-import (
-	"fmt"
-	"silabs/wing/w_api"
-)
+import "fmt"
 
 // Uninstalls a given specific package by removing it and potentially any dependencies depending on other parameter settings,
 // if possible.
-func UninstallPackage(pkgId string, version string, includeDeps bool, force bool) (*w_api.WingLocalPackage, error) {
+func UninstallPackage(pkgId string, version string, includeDeps bool, force bool) (*WingLocalPackage, error) {
 	// TODO part of later tickets to implement these features here.
 	if includeDeps || !force {
 		return nil, fmt.Errorf("non-forced package removal or total dependency uninstallation are currently not supported. Cannot uninstall %s %s under these conditions", pkgId, version)

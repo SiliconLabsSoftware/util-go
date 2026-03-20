@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
-	"silabs/wt-go-util/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"sort"
 	"sync"
 )

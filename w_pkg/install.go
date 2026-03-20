@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"silabs/wt-go-util/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
 const apackLink = `{"version":"2","link":[{"type":"search"}]}`

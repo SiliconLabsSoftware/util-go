@@ -10,8 +10,8 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
-	"silabs/wt-go-util/w_go"
-	"silabs/wt-go-util/w_pkg"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_pkg"
 )
 
 // Utilities to interact with the SLT.

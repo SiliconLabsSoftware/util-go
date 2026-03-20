@@ -13,9 +13,9 @@ import (
 	"io"
 	"os"
 	"runtime"
-	"silabs/wt-go-util/w_dch"
-	"silabs/wt-go-util/w_go"
-	"silabs/wt-go-util/w_isd"
+	"github.com/SiliconLabsSoftware/util-go/w_dch"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_isd"
 	"strconv"
 	"strings"
 )

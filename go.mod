@@ -1,4 +1,4 @@
-module silabs/wt-go-util
+module github.com/SiliconLabsSoftware/util-go
 
 go 1.25.0
 

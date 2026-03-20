@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"silabs/wt-go-util/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"strings"
 
 	"github.com/Masterminds/semver/v3"

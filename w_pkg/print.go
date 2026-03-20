@@ -6,7 +6,7 @@ package w_pkg
 
 import (
 	"fmt"
-	"silabs/wt-go-util/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"sort"
 )
 

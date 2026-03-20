@@ -11,7 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path"
-	"silabs/wt-go-util/w_go"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
 // These are various utilities useful for the development-time,

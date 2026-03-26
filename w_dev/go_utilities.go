@@ -5,6 +5,7 @@ Author: timotej.ecimovic@silabs.com
 package w_dev
 
 import (
+	"archive/zip"
 	"fmt"
 	"io"
 	"net/http"
@@ -25,8 +26,8 @@ func GetLocalPath(relativePath string) (string, error) {
 	return path.Join(wd, relativePath), nil
 }
 
-func BuildAndRunGoProgramFromSourceDirectory(program string, srcDir string, distDir string, args ...string) error {
-	exeFile, err := BuildGoProgramInSourceDirectory(program, srcDir, distDir, "", "")
+func BuildAndRunGoProgramFromSourceDirectory(program string, srcDir string, version string, distDir string, args ...string) error {
+	exeFile, err := BuildGoProgramInSourceDirectory(program, srcDir, version, distDir, "", "")
 	if err != nil {
 		return err
 	}
@@ -59,7 +60,7 @@ func RunGoProgramFromSourceDirectory(srcDir string, args ...string) error {
 }
 
 // Returns path to created executable, and an error if one occured.
-func BuildGoProgramInSourceDirectory(program string, srcDir string, distDir string, goos string, goarch string) (string, error) {
+func BuildGoProgramInSourceDirectory(program string, srcDir string, version string, distDir string, goos string, goarch string) (string, error) {
 	// Establish dist directory
 	dd, err := GetLocalPath(distDir)
 	err = w_go.EnsureDirectory(dd)
@@ -69,8 +70,6 @@ func BuildGoProgramInSourceDirectory(program string, srcDir string, distDir stri
 
 	localOnly := len(goos) == 0 || len(goarch) == 0
 	isWindows := goos == "windows"
-
-	version := "0.0.1"
 
 	postfix := ""
 	if isWindows {
@@ -117,13 +116,79 @@ func BuildGoProgramInSourceDirectory(program string, srcDir string, distDir stri
 	return destFile, err
 }
 
+type Executable struct {
+	Os         string
+	Arch       string
+	BinaryFile string
+}
+
+// CreateZipFileOutOfExecutable writes name-version-os-arch.zip next to the built binary.
+// The archive contains a single entry: name, or name.exe when Os is windows.
+func CreateZipFileOutOfExecutable(executable Executable, name string, version string) (string, error) {
+	dir := path.Dir(executable.BinaryFile)
+	zipPath := path.Join(dir, fmt.Sprintf("%s-%s-%s-%s.zip", name, version, executable.Os, executable.Arch))
+
+	internalName := name
+	if executable.Os == "windows" {
+		internalName = name + ".exe"
+	}
+
+	src, err := os.Open(executable.BinaryFile)
+	if err != nil {
+		return "", err
+	}
+	defer src.Close()
+
+	info, err := src.Stat()
+	if err != nil {
+		return "", err
+	}
+
+	dst, err := os.Create(zipPath)
+	if err != nil {
+		return "", err
+	}
+	zw := zip.NewWriter(dst)
+
+	hdr := &zip.FileHeader{
+		Name:     internalName,
+		Method:   zip.Store,
+		Modified: info.ModTime(),
+	}
+	hdr.SetMode(info.Mode())
+	w, err := zw.CreateHeader(hdr)
+	if err != nil {
+		zw.Close()
+		dst.Close()
+		return "", err
+	}
+	if _, err := io.Copy(w, src); err != nil {
+		zw.Close()
+		dst.Close()
+		return "", err
+	}
+	if err := zw.Close(); err != nil {
+		dst.Close()
+		return "", err
+	}
+	if err := dst.Close(); err != nil {
+		return "", err
+	}
+	return zipPath, nil
+}
+
 // Returns a list of paths to created executables, and an error if one occured.
-func BuildGoProgramInSourceDirectoryForAllPlatforms(program string, srcDir string, distDir string) ([]string, error) {
-	exeFiles := []string{}
+func BuildGoProgramInSourceDirectoryForAllPlatforms(program string, srcDir string, version string, distDir string) ([]Executable, error) {
+	exeFiles := []Executable{}
 	for _, os := range []string{"linux", "darwin", "windows"} {
 		for _, arch := range []string{"amd64", "arm64"} {
-			exeFile, err := BuildGoProgramInSourceDirectory(program, srcDir, distDir, os, arch)
-			exeFiles = append(exeFiles, exeFile)
+			exeFile, err := BuildGoProgramInSourceDirectory(program, srcDir, version, distDir, os, arch)
+			executable := Executable{
+				Os:         os,
+				Arch:       arch,
+				BinaryFile: exeFile,
+			}
+			exeFiles = append(exeFiles, executable)
 			if err != nil {
 				return exeFiles, err
 			}

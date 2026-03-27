@@ -23,9 +23,10 @@ func ExecuteGit(args ...string) (output string, err error) {
 }
 
 // CreateTag creates a lightweight tag named tagName at the current HEAD.
-// If push is true, it also runs git push origin tagName.
-// It returns an error if the tag cannot be created or, when push is true, cannot be pushed.
-func CreateTag(tagName string, push bool) error {
+// If remote is empty (after trimming whitespace), the tag is only created locally.
+// Otherwise it runs git push <remote> <tagName> after creating the tag.
+// It returns an error if the tag cannot be created or, when remote is set, cannot be pushed.
+func CreateTag(tagName string, remote string) error {
 	if strings.TrimSpace(tagName) == "" {
 		return fmt.Errorf("tag name is empty")
 	}
@@ -33,10 +34,11 @@ func CreateTag(tagName string, push bool) error {
 	if err != nil {
 		return fmt.Errorf("git tag %q: %w\n%s", tagName, err, strings.TrimSpace(out))
 	}
-	if push {
-		out, err := ExecuteGit("push", "origin", tagName)
+	remote = strings.TrimSpace(remote)
+	if remote != "" {
+		out, err := ExecuteGit("push", remote, tagName)
 		if err != nil {
-			return fmt.Errorf("git push origin %q: %w\n%s", tagName, err, strings.TrimSpace(out))
+			return fmt.Errorf("git push %s %q: %w\n%s", remote, tagName, err, strings.TrimSpace(out))
 		}
 	}
 	return nil

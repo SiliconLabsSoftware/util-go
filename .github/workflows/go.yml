@@ -1,4 +1,4 @@
-name: Build Go Util
+name: Build and test
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 
 jobs:
   build:
+    name: Compile and test
     runs-on: silabs-internal
     steps:
       - uses: actions/checkout@v5
@@ -19,3 +20,6 @@ jobs:
 
       - name: Build all packages
         run: go build -v ./...
+
+      - name: Run all unit tests
+        run: go test ./...

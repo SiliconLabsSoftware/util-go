@@ -20,17 +20,17 @@ There is no `main` package or `cmd/` tree in this repo; consumers are other Go p
 
 ## Packages
 
-| Package | Purpose |
-|--------|---------|
-| **`w_go`** | Cross-cutting helpers: OS/arch checks, filesystem helpers, downloads (including concurrent and [grab](https://github.com/cavaliergopher/grab)-based), hashing/crypto helpers, zip/unzip, HTTP utilities, terminal progress and yes/no prompts, emoji/feedback helpers. |
-| **`w_pkg`** | **SLT / Wing archive packages:** JSON types for distro, site, and local install metadata; discovery, listing, search, install, uninstall, update, and printing of packages. Installation logic follows SLT archive package distribution conventions (under `~/.silabs/slt/installs/archive` and related metadata). |
-| **`w_pcapng`** | **PCAPNG:** block types, options, decoding/encoding, and conversion between capture-related formats. Supports Silicon Labs–specific link types (e.g. debug channel, 802.15.4 variants), custom PEN options, and conversion paths involving ISD and Network Analyzer–style logs. |
-| **`w_dch`** | **Silicon Labs debug channel:** parse and build framed debug messages (protocol versions 2 and 3), timestamps, types, and helpers used with capture/export tooling. |
-| **`w_isd`** | **ISD files:** read and write Network Analyzer ISD inputs (segments, timing, paths, decryptor metadata). |
-| **`w_net`** | **Local simulation / discovery:** pick a free TCP port in a range, write adapter discovery JSON files (e.g. under an `.adapter`-style directory) for multi-port sim adapters. |
-| **`w_dev`** | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and internal tooling. |
-| **`w_storage`** | **Directory-backed storage:** optional lock files, touch timestamps, and JSON blob storage with URL-safe keys under a single directory. |
-| **`w_mcp`** | **MCP-oriented metadata types:** structs for describing roots, tools, prompts, and resources (e.g. for documenting or generating MCP server manifests—not a full MCP protocol implementation). |
+| Package         | Purpose                                                                                                                                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`w_go`**      | Cross-cutting helpers: OS/arch checks, filesystem helpers, downloads (including concurrent and [grab](https://github.com/cavaliergopher/grab)-based), hashing/crypto helpers, zip/unzip, HTTP utilities, terminal progress and yes/no prompts, emoji/feedback helpers.                                             |
+| **`w_pkg`**     | **SLT / Wing archive packages:** JSON types for distro, site, and local install metadata; discovery, listing, search, install, uninstall, update, and printing of packages. Installation logic follows SLT archive package distribution conventions (under `~/.silabs/slt/installs/archive` and related metadata). |
+| **`w_pcapng`**  | **PCAPNG:** block types, options, decoding/encoding, and conversion between capture-related formats. Supports Silicon Labs–specific link types (e.g. debug channel, 802.15.4 variants), custom PEN options, and conversion paths involving ISD and Network Analyzer–style logs.                                    |
+| **`w_dch`**     | **Silicon Labs debug channel:** parse and build framed debug messages (protocol versions 2 and 3), timestamps, types, and helpers used with capture/export tooling.                                                                                                                                                |
+| **`w_isd`**     | **ISD files:** read and write Network Analyzer ISD inputs (segments, timing, paths, decryptor metadata).                                                                                                                                                                                                           |
+| **`w_net`**     | **Local simulation / discovery:** pick a free TCP port in a range, write adapter discovery JSON files (e.g. under an `.adapter`-style directory) for multi-port sim adapters.                                                                                                                                      |
+| **`w_dev`**     | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and internal tooling.                                                                                                                             |
+| **`w_storage`** | **Directory-backed storage:** optional lock files, touch timestamps, and JSON blob storage with URL-safe keys under a single directory.                                                                                                                                                                            |
+| **`w_mcp`**     | **MCP-oriented metadata types:** structs for describing roots, tools, prompts, and resources (e.g. for documenting or generating MCP server manifests—not a full MCP protocol implementation).                                                                                                                     |
 
 ## Dependencies
 
@@ -46,6 +46,21 @@ go test ./...
 ```
 
 CI (on `main` and pull requests) runs the same build and test steps; the workflow is defined in [`.github/workflows/go.yml`](.github/workflows/go.yml).
+
+## Releases
+
+Releases are created by the [`release`](.github/workflows/release.yml) workflow when you push a **semantic-version tag** `vX.Y.Z` (digits only, e.g. `v1.2.3`).
+
+1. **Set the version** in the root [`VERSION`](VERSION) file to `X.Y.Z` (no `v` prefix). The workflow compares this value to the tag: if they differ, the job fails and no GitHub release is created.
+2. **Commit** the `VERSION` update (with any other release changes) on the branch you intend to tag.
+3. **Create and push the tag** from that commit, for example:
+   ```bash
+   git tag v1.2.3
+   git push origin v1.2.3
+   ```
+4. **Release notes** are filled in automatically: commit subjects from the previous highest `vX.Y.Z` tag up to the new tag (chronological order), or the full history to the tag if there is no prior semver tag.
+
+The current version recorded in `VERSION` is the source of truth for what tag you must push next.
 
 ## License
 

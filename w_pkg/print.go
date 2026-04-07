@@ -6,8 +6,9 @@ package w_pkg
 
 import (
 	"fmt"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"sort"
+
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
 func PerformInteractiveUpdates(noEmoji bool, sec *w_go.DownloadOptions) error {
@@ -94,6 +95,11 @@ func PrintRemotePackages(pkgIds []string, noEmoji bool) error {
 	if err != nil {
 		return err
 	}
+	if len(siteArray) == 0 {
+		fmt.Printf("%v Distro was parsed successfully, but it does not contain any sites.\n", w_go.EmojiWarning.Emoji(noEmoji))
+		return nil
+	}
+
 	for _, pkgId := range pkgIds {
 		fmt.Printf("%v Searching for '%v':\n", w_go.EmojiMagnifierRight.Emoji(noEmoji), pkgId)
 		found := false
@@ -150,6 +156,10 @@ func PrintPackageList(noEmoji bool) error {
 	siteArray, url, err := ReadRemoteInfo()
 	if err != nil {
 		return err
+	}
+	if len(siteArray) == 0 {
+		fmt.Printf("%v Distro was parsed successfully, but it does not contain any sites.\n", w_go.EmojiWarning.Emoji(noEmoji))
+		return nil
 	}
 
 	li, err := ReadLocalInfo()

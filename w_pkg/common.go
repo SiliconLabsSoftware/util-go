@@ -27,6 +27,9 @@ var globalDistroUrl = globalDistroRoot + "slt/distro.json"
 // trouble, go back to this one.
 var wingDistroUrl = "https://artifactory.silabs.net/artifactory/twireless-generic-frontend-artifacts/wing/main/latest/distro.json"
 
+// SW Arch team url.
+var archDistroUrl = "https://artifactory.silabs.net/artifactory/sw-arch-generic-tools/distro.json"
+
 // This is the actual default.
 var rootDistroUrl = wingDistroUrl
 
@@ -91,6 +94,10 @@ func SetGlobalDistroUrl() {
 
 func SetWingDistroUrl() {
 	rootDistroUrl = wingDistroUrl
+}
+
+func SetArchDistroUrl() {
+	rootDistroUrl = archDistroUrl
 }
 
 func SetRootDistroUrl(url string) {

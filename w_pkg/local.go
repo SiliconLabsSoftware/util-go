@@ -9,8 +9,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"strings"
+
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 
 	"github.com/Masterminds/semver/v3"
 	"go.uber.org/multierr"
@@ -260,11 +261,12 @@ func RemoveAllPackages() (int, error) {
 	}
 }
 
-func PathAddition() (string, error) {
+func pathAdditionArray() ([]string, error) {
+
 	li, err := ReadLocalInfo()
 	pathList := []string{}
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	for _, pkg := range li.Packages {
 		if pkg.Path != "" {
@@ -273,6 +275,22 @@ func PathAddition() (string, error) {
 				pathList = append(pathList, actualPath)
 			}
 		}
+	}
+	return pathList, nil
+}
+
+func PathAdditionLines() (string, error) {
+	pathList, err := pathAdditionArray()
+	if err != nil {
+		return "", err
+	}
+	return strings.Join(pathList, "\n") + "\n", nil
+}
+
+func PathAddition() (string, error) {
+	pathList, err := pathAdditionArray()
+	if err != nil {
+		return "", err
 	}
 	sep := ":"
 	if w_go.IsLocalWindows() {

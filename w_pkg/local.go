@@ -239,6 +239,7 @@ func RemoveVersionedPackage(id string, version string, tags []string) (*WingLoca
 	return removePackageWithLocalInfo(id, version, localInfo, tags)
 }
 
+// Removes all versions of a given package id matching the provided tags, and returns the packages that it removed. If tags is nil or 0 length slice,
 func RemoveAllPackages() (int, error) {
 	localInfo, err := ReadLocalInfo()
 	if err != nil {
@@ -261,7 +262,8 @@ func RemoveAllPackages() (int, error) {
 	}
 }
 
-func pathAdditionArray() ([]string, error) {
+// This function returns an array of paths to be added to the PATH environment variable, based on the local packages that are installed. It reads the local info, and for each package that has a non-empty Path field, it constructs the actual path by joining the InstallPath and Path fields. It ensures that there are no duplicate paths in the returned array. If there is an error reading the local info, it returns the error.
+func PathAdditionArray() ([]string, error) {
 
 	li, err := ReadLocalInfo()
 	pathList := []string{}
@@ -279,16 +281,18 @@ func pathAdditionArray() ([]string, error) {
 	return pathList, nil
 }
 
+// This function returns a string of paths to be added to the PATH environment variable, based on the local packages that are installed. It calls PathAdditionArray to get the array of paths, and then joins them with a newline character. If there is an error getting the array of paths, it returns the error.
 func PathAdditionLines() (string, error) {
-	pathList, err := pathAdditionArray()
+	pathList, err := PathAdditionArray()
 	if err != nil {
 		return "", err
 	}
 	return strings.Join(pathList, "\n") + "\n", nil
 }
 
+// This function returns a string of paths to be added to the PATH environment variable, based on the local packages that are installed. It calls PathAdditionArray to get the array of paths, and then joins them with the appropriate separator for the operating system (":" for Unix-like systems and ";" for Windows). If there is an error getting the array of paths, it returns the error.
 func PathAddition() (string, error) {
-	pathList, err := pathAdditionArray()
+	pathList, err := PathAdditionArray()
 	if err != nil {
 		return "", err
 	}

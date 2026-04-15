@@ -25,7 +25,7 @@ var globalDistroUrl = globalDistroRoot + "slt/distro.json"
 
 // This is the old Wing-only distro.json. We switched to the above, the overall tools one, at some point. If it gives you
 // trouble, go back to this one.
-var wingDistroUrl = "https://artifactory.silabs.net/artifactory/twireless-generic-frontend-artifacts/wing/main/latest/distro.json"
+var wingDistroUrl = "https://artifactory.silabs.net/artifactory/twireless-generic-frontend-artifacts/sdm/main/latest/distro.json"
 
 // SW Arch team url.
 var archDistroUrl = "https://artifactory.silabs.net/artifactory/sw-arch-generic-tools/distro.json"

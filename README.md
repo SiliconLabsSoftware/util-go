@@ -9,14 +9,24 @@ Shared Go libraries for Silicon Labs wireless tooling (SLT, package distribution
 
 ## Using the module
 
+Make sure you have a GOPRIVATE set, informing go that this module is private and should be fetched with authentication if needed. For this, set this environment variable:
+
+```bash
+export GOPRIVATE=github.com/SiliconLabsSoftware/*
+```
+
+Add the module to your project:
+
+```bash
+go get github.com/SiliconLabsSoftware/util-go@latest
+```
+
 Import the package you need by subdirectory, for example:
 
 ```go
 import "github.com/SiliconLabsSoftware/util-go/w_go"
 import "github.com/SiliconLabsSoftware/util-go/w_pkg"
 ```
-
-There is no `main` package or `cmd/` tree in this repo; consumers are other Go programs or services.
 
 ## Packages
 
@@ -54,10 +64,12 @@ Releases are created by the [`release`](.github/workflows/release.yml) workflow 
 1. **Set the version** in the root [`VERSION`](VERSION) file to `X.Y.Z` (no `v` prefix). The workflow compares this value to the tag: if they differ, the job fails and no GitHub release is created.
 2. **Commit** the `VERSION` update (with any other release changes) on the branch you intend to tag.
 3. **Create and push the tag** from that commit, for example:
-   ```bash
-   git tag v1.2.3
-   git push origin v1.2.3
-   ```
+
+    ```bash
+    git tag v1.2.3
+    git push origin v1.2.3
+    ```
+
 4. **Release notes** are filled in automatically: commit subjects from the previous highest `vX.Y.Z` tag up to the new tag (chronological order), or the full history to the tag if there is no prior semver tag.
 
 The current version recorded in `VERSION` is the source of truth for what tag you must push next.

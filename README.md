@@ -4,7 +4,7 @@
 
 Shared Go libraries for Silicon Labs wireless tooling (SLT, package distribution, Network Analyzer–related capture formats, and supporting utilities). This repository is a **single Go module** with multiple importable packages. Package names use the `w_` prefix.
 
-**Module path:** `github.com/SiliconLabsSoftware/util-go`  
+**Module path:** `github.com/SiliconLabsSoftware/util-go`
 **Go version:** see [`go.mod`](go.mod).
 
 ## Using the module
@@ -47,6 +47,8 @@ import "github.com/SiliconLabsSoftware/util-go/w_pkg"
 Direct module requirements include [semver](https://github.com/Masterminds/semver), [grab](https://github.com/cavaliergopher/grab), [testify](https://github.com/stretchr/testify), [multierr](https://github.com/uber-go/multierr), `golang.org/x/exp`, and `golang.org/x/term`. See [`go.mod`](go.mod) for pinned versions.
 
 ## Development
+
+For guidance on working with private Go modules and local multi-module workspaces, see [`go-private-modules.md`](go-private-modules.md).
 
 From the repository root:
 

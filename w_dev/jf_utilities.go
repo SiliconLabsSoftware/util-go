@@ -30,6 +30,16 @@ func runJfInDirectory(directory string, args ...string) error {
 	return runCommand(cmd)
 }
 
+func CleanDirectory(targetDirectory string) error {
+	// construct the command arg. If target directory ends with /, then just append *, otherwise append /*, to delete all files in that directory.
+	if targetDirectory[len(targetDirectory)-1] == '/' {
+		targetDirectory += "*"
+	} else {
+		targetDirectory += "/*"
+	}
+	return runJfInDirectory("", "del", "--quiet", targetDirectory)
+}
+
 // UploadDirectory runs `jf rt upload '*' targetDirectory` with working directory sourceDirectory,
 // so '*' matches every file in that folder. targetDirectory is the Artifactory path (e.g. repo/path/).
 func UploadDirectory(sourceDirectory, targetDirectory string) error {

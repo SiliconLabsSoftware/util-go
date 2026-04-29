@@ -8,10 +8,10 @@ import (
 	"archive/zip"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"os/exec"
 	"path"
+
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
@@ -195,41 +195,6 @@ func BuildGoProgramInSourceDirectoryForAllPlatforms(program string, srcDir strin
 		}
 	}
 	return exeFiles, nil
-}
-
-func CurlAndPipeToShell(url string) error {
-	resp, err := http.Get(url)
-	if err != nil {
-		return err
-	}
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return err
-	}
-	installScript := string(body)
-
-	file, err := os.CreateTemp("", "downloaded_script")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(file.Name())
-	defer file.Close()
-
-	_, err = file.WriteString(installScript)
-	if err != nil {
-		return err
-	}
-
-	err = RunShellScript(file.Name())
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-func RunShellScript(path string) error {
-	fmt.Printf("%v  Running shell script: %s\n", w_go.EmojiRocket.Emoji(false), path)
-	return runCommand(exec.Command("bash", path))
 }
 
 func runCommand(cmd *exec.Cmd) error {

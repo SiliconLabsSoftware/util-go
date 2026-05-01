@@ -14,6 +14,7 @@ type SltUpdateSite string
 
 // Utilities to interact with the SLT.
 const (
+	SltSiteAi       SltUpdateSite = "feature/python-mcp-a3"
 	SltSiteDaily    SltUpdateSite = "daily"
 	SltSiteUnstable SltUpdateSite = "unstable"
 )
@@ -30,6 +31,9 @@ var sltDefaultDailyIniContent string
 //go:embed slt_default_unstable.ini
 var sltDefaultUnstableIniContent string
 
+//go:embed slt_default_ai.ini
+var sltDefaulAiIniContent string
+
 func CreateSltUpdateSite(branch string) SltUpdateSite {
 	return SltUpdateSite(branch)
 }
@@ -43,6 +47,8 @@ func (s SltUpdateSite) SltDefaultIniContent() string {
 		return sltDefaultDailyIniContent
 	} else if s == SltSiteUnstable {
 		return sltDefaultUnstableIniContent
+	} else if s == SltSiteAi {
+		return sltDefaulAiIniContent
 	} else {
 		// Best guess.
 		return sltDefaultUnstableIniContent

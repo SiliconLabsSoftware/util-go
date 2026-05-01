@@ -102,5 +102,14 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
+
+	sltIniFileContent := updateSite.SltDefaultIniContent()
+	// Now we write this into a file called slt_default.ini, in the same directory as the binary.
+	sltIniFilePath := path.Join(destinationDirectory, "slt_default.ini")
+	err = os.WriteFile(sltIniFilePath, []byte(sltIniFileContent), 0644)
+	if err != nil {
+		return nil, err
+	}
+
 	return &SltContext{sltBinaryLocation: binary}, nil
 }

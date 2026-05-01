@@ -15,8 +15,6 @@ import (
 	"github.com/SiliconLabsSoftware/util-go/w_pkg"
 )
 
-// Utilities to interact with the SLT.
-
 // This is where slt installs are.
 const artifactorySubPath = "v6/update-sites/daily/tools/slt/"
 
@@ -55,12 +53,6 @@ func (ctx *SltContext) RunAndPrintVersion() (string, error) {
 	return ctx.Run("--version")
 }
 
-func getSltArtifactoryUrlForLocalPlatform() string {
-	filename := "slt-cli_" + runtime.GOOS + "_" + runtime.GOARCH + ".zip"
-	fullUrl := w_pkg.GetGlobalDistroRoot() + artifactorySubPath + filename
-	return fullUrl
-}
-
 // Locates SLT binary. Returns ni for context if not found.
 func SltLocate() (*SltContext, error) {
 	homeDir, err := os.UserHomeDir()
@@ -77,8 +69,12 @@ func SltLocate() (*SltContext, error) {
 	return &SltContext{sltBinaryLocation: binary}, nil
 }
 
-// Installs SLT into the target directory. Returns SLT context you can use, or error.
-func SltGet() (*SltContext, error) {
+func (ctx *SltContext) SltConfigure() error {
+	return nil
+}
+
+func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
+	// Installs SLT into the target directory. Returns SLT context you can use, or error.
 
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
@@ -92,7 +88,7 @@ func SltGet() (*SltContext, error) {
 	}
 
 	downloadedZipFile := path.Join(destinationDirectory, "slt-cli.zip")
-	err = w_go.DownloadFileFromUrl(getSltArtifactoryUrlForLocalPlatform(), downloadedZipFile, nil, "")
+	err = w_go.DownloadFileFromUrl(updateSite.SltUrl(), downloadedZipFile, nil, "")
 	if err != nil {
 		return nil, err
 	}

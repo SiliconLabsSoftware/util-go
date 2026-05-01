@@ -4,7 +4,10 @@ Copyright © 2023 Silicon Labs
 
 package w_pkg
 
-import "fmt"
+import (
+	"fmt"
+	"runtime"
+)
 
 // This is the feature level of the packaging library. The way this is expected to work:
 //
@@ -17,8 +20,29 @@ import "fmt"
 //	          - user will still be allowed to proceed, with with ample warnings that they are running an old version and results will be unpredictable.
 const PackageLibraryFeatureLevel = 3
 
-// Root for global stuff.
-var globalDistroRoot = "https://artifactory.silabs.net/artifactory/studio-generic-development/"
+const globalDistroRoot = "https://artifactory.silabs.net/artifactory/studio-generic-development/"
+
+const SltUpdateSiteBaseUrl = globalDistroRoot + "v6/update-sites/"
+
+type SltUpdateSite string
+
+// Utilities to interact with the SLT.
+const (
+	SltSiteDaily    SltUpdateSite = "daily"
+	SltSiteUnstable SltUpdateSite = "unstable"
+)
+
+func CreateSltUpdateSite(branch string) SltUpdateSite {
+	return SltUpdateSite(branch)
+}
+
+func (s SltUpdateSite) SltUrl() string {
+	return fmt.Sprintf("%s%s/tools/slt/%s", SltUpdateSiteBaseUrl, string(s), getSltZipNameForLocalPlatform())
+}
+
+func getSltZipNameForLocalPlatform() string {
+	return "slt-cli_" + runtime.GOOS + "_" + runtime.GOARCH + ".zip"
+}
 
 // Artifactory default distro. Each client can change this via SetRootDistroUrl().
 var globalDistroUrl = globalDistroRoot + "slt/distro.json"
@@ -80,7 +104,7 @@ func validateFeatureLevel(fl int, thing string) error {
 	}
 }
 
-func GetGlobalDistroRoot() string {
+func GetGlobalDistroDailyRoot() string {
 	return globalDistroRoot
 }
 

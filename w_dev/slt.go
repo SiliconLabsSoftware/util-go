@@ -5,6 +5,8 @@ Author: timotej.ecimovic@silabs.com
 package w_dev
 
 import (
+	"bytes"
+	"io"
 	"os"
 	"os/exec"
 	"path"
@@ -42,11 +44,12 @@ func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error) {
 func (ctx *SltContext) Run(args ...string) (string, error) {
 	cmd := exec.Command(ctx.BinaryLocation(), args...)
 	cmd.Env = append(os.Environ(), "SLT_CI=true")
-	output, err := cmd.Output()
-	if err != nil {
+	var buf bytes.Buffer
+	cmd.Stdout = io.MultiWriter(os.Stdout, &buf)
+	if err := cmd.Run(); err != nil {
 		return "", err
 	}
-	return string(output), nil
+	return buf.String(), nil
 }
 
 func (ctx *SltContext) RunAndPrintVersion() (string, error) {

@@ -14,7 +14,7 @@ var emojiArray = []string{
 	"📃", "📌", "🎾", "💬", "📖",
 	"🛠️", "📊", "📝", "🚀", "🌛",
 	"🪽", "📈", "🏆", "🛸", "🔸",
-	"🌐", "→", "←", "😐",
+	"🌐", "→", "←", "😐", "⚖️",
 }
 var noEmojiArray = []string{
 	"(!)", ">", "_", ">", ">",
@@ -25,7 +25,7 @@ var noEmojiArray = []string{
 	"S", "T", "P", "...", "[]",
 	"X", ".I.", "[/]", "=>", ")",
 	"))", "V/", "(*)", "(O)", "-",
-	"www", ">", "<", ":|",
+	"www", ">", "<", ":|", "_/A\\_",
 }
 
 type EmojiType uint8
@@ -77,6 +77,7 @@ const (
 	EmojiArrowRight     EmojiType = 42
 	EmojiArrowLeft      EmojiType = 43
 	EmojiNeutralFace    EmojiType = 44
+	EmojiBalanceScale   EmojiType = 45
 )
 
 func (emoji EmojiType) Emoji(noEmoji bool) string {

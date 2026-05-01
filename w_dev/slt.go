@@ -10,11 +10,10 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"github.com/SiliconLabsSoftware/util-go/w_pkg"
 )
-
-// Utilities to interact with the SLT.
 
 // This is where slt installs are.
 const artifactorySubPath = "v6/update-sites/daily/tools/slt/"
@@ -30,6 +29,16 @@ func (ctx *SltContext) BinaryLocation() string {
 	return ctx.sltBinaryLocation
 }
 
+func (ctx *SltContext) InstallPackages(pkg ...string) (string, error) {
+	args := []string{"install"}
+	args = append(args, pkg...)
+	return ctx.Run(args...)
+}
+
+func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error) {
+	return ctx.Run("install", "-f", recipeFile)
+}
+
 func (ctx *SltContext) Run(args ...string) (string, error) {
 	cmd := exec.Command(ctx.BinaryLocation(), args...)
 	cmd.Env = append(os.Environ(), "SLT_CI=true")
@@ -42,12 +51,6 @@ func (ctx *SltContext) Run(args ...string) (string, error) {
 
 func (ctx *SltContext) RunAndPrintVersion() (string, error) {
 	return ctx.Run("--version")
-}
-
-func getSltArtifactoryUrlForLocalPlatform() string {
-	filename := "slt-cli_" + runtime.GOOS + "_" + runtime.GOARCH + ".zip"
-	fullUrl := w_pkg.GetGlobalDistroRoot() + artifactorySubPath + filename
-	return fullUrl
 }
 
 // Locates SLT binary. Returns ni for context if not found.
@@ -66,8 +69,12 @@ func SltLocate() (*SltContext, error) {
 	return &SltContext{sltBinaryLocation: binary}, nil
 }
 
-// Installs SLT into the target directory. Returns SLT context you can use, or error.
-func SltInstall() (*SltContext, error) {
+func (ctx *SltContext) SltConfigure() error {
+	return nil
+}
+
+func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
+	// Installs SLT into the target directory. Returns SLT context you can use, or error.
 
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
@@ -81,7 +88,7 @@ func SltInstall() (*SltContext, error) {
 	}
 
 	downloadedZipFile := path.Join(destinationDirectory, "slt-cli.zip")
-	err = w_go.DownloadFileFromUrl(getSltArtifactoryUrlForLocalPlatform(), downloadedZipFile, nil, "")
+	err = w_go.DownloadFileFromUrl(updateSite.SltUrl(), downloadedZipFile, nil, "")
 	if err != nil {
 		return nil, err
 	}
@@ -95,5 +102,14 @@ func SltInstall() (*SltContext, error) {
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
+
+	sltIniFileContent := updateSite.SltDefaultIniContent()
+	// Now we write this into a file called slt_default.ini, in the same directory as the binary.
+	sltIniFilePath := path.Join(destinationDirectory, "slt_default.ini")
+	err = os.WriteFile(sltIniFilePath, []byte(sltIniFileContent), 0644)
+	if err != nil {
+		return nil, err
+	}
+
 	return &SltContext{sltBinaryLocation: binary}, nil
 }

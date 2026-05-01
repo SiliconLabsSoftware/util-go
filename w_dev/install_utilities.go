@@ -30,6 +30,17 @@ func NpmInstall(npmPackageName string) error {
 	return nil
 }
 
+// NpxRun runs the provided command with npx and the given arguments.
+func NpxRun(command string, args ...string) error {
+	cmd := exec.Command("npx", append([]string{command}, args...)...)
+	out, err := cmd.CombinedOutput()
+	fmt.Printf("npx %s %v:\n-----\n%s\n-----\n", command, args, string(out))
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 // CurlAndPipeToShell downloads a script from the given URL and executes it with Bash.
 func CurlAndPipeToShell(url string) error {
 	resp, err := http.Get(url)

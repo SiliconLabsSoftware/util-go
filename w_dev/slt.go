@@ -10,6 +10,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"github.com/SiliconLabsSoftware/util-go/w_pkg"
 )
@@ -28,6 +29,16 @@ type SltContext struct {
 
 func (ctx *SltContext) BinaryLocation() string {
 	return ctx.sltBinaryLocation
+}
+
+func (ctx *SltContext) InstallPackages(pkg ...string) (string, error) {
+	args := []string{"install"}
+	args = append(args, pkg...)
+	return ctx.Run(args...)
+}
+
+func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error) {
+	return ctx.Run("install", "-f", recipeFile)
 }
 
 func (ctx *SltContext) Run(args ...string) (string, error) {
@@ -67,7 +78,7 @@ func SltLocate() (*SltContext, error) {
 }
 
 // Installs SLT into the target directory. Returns SLT context you can use, or error.
-func SltInstall() (*SltContext, error) {
+func SltGet() (*SltContext, error) {
 
 	homeDir, err := os.UserHomeDir()
 	if err != nil {

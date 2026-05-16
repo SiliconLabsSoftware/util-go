@@ -14,8 +14,6 @@ import (
 	"github.com/tidwall/gjson"
 )
 
-var adapterPackRegistryInstance AdapterPackRegistry
-
 const apackJSONFilename = "apack.json"
 const apackJSONLinkFilename = "apack-link.json"
 
@@ -69,12 +67,44 @@ func LoadAdapterPack(apackJsonOrDirectoryPath string) (AdapterPack, error) {
 	if linkArray.Exists() {
 		// Iterate over the array and load each linked apack, adding to pack.linkedAdapterPacks. If any fail to load, log the error and skip that one, but keep going with the rest.
 		linkArray.ForEach(func(key, value gjson.Result) bool {
-			linkedPath := filepath.Join(pack.apackDirectory, value.String())
-			linkedPack, err := LoadAdapterPack(linkedPath)
-			if err != nil {
-				fmt.Printf("Error loading linked adapter pack at %s: %v\n", linkedPath, err)
+			if value.Type != gjson.String {
+				// These are special "search" cases and such.
+				var search = value.Get("type")
+				if search.Exists() && search.Type == gjson.String && search.String() == "search" {
+					// Search case iterates over first level subdirectories of pack.apackDirectory and loads each subdirectory as an adapter pack.
+					// It should NOT recursively iterate over entire tree, only first level subdirectories.
+
+					entries, err := os.ReadDir(pack.apackDirectory)
+					if err != nil {
+						fmt.Printf("Error reading directory %s for search link: %v\n", pack.apackDirectory, err)
+						return true // continue iterating
+					}
+
+					for _, entry := range entries {
+						if entry.IsDir() {
+							linkedPath := filepath.Join(pack.apackDirectory, entry.Name())
+							linkedPack, err := LoadAdapterPack(linkedPath)
+							if err != nil {
+								// That's fine, not everything has to be adapter pack.
+								continue
+							} else {
+								pack.linkedAdapterPacks = append(pack.linkedAdapterPacks, linkedPack)
+							}
+						}
+					}
+				} else {
+					fmt.Printf("Invalid type entry in %s: expected string, only type \"search\" is supported.\n", value.String())
+					return true // continue iterating
+				}
 			} else {
-				pack.linkedAdapterPacks = append(pack.linkedAdapterPacks, linkedPack)
+				// These are plain strings, that are just names of the files.
+				linkedPath := filepath.Join(pack.apackDirectory, value.String())
+				linkedPack, err := LoadAdapterPack(linkedPath)
+				if err != nil {
+					fmt.Printf("Error loading linked adapter pack at %s: %v\n", linkedPath, err)
+				} else {
+					pack.linkedAdapterPacks = append(pack.linkedAdapterPacks, linkedPack)
+				}
 			}
 			return true // continue iterating
 		})

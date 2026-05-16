@@ -14,12 +14,14 @@ import (
 )
 
 type AdapterPack struct {
-	apackJsonPath  string
-	apackDirectory string
+	apackJsonPath string // This is always present and contains data used to try to read apack, even if it's invalid.
+	isValid       bool   // True when apack.json was parsed successfully; false otherwise. Remaining data is trusted only when this is true.
+
 	apackId        string
-	apackJson      ApackJson
-	isValid        bool // True when apack.json was parsed successfully; false otherwise.
-	isLink         bool // Some apack.json files are links to other apack.json files. This is true for those.
+	apackDirectory string
+
+	apackJson          ApackJson
+	linkedAdapterPacks []AdapterPack
 }
 
 type AdapterPackRegistry struct {
@@ -31,11 +33,32 @@ type ApackJson struct {
 	gjson.Result
 }
 
+func (ap *AdapterPack) HasLinks() bool {
+	return len(ap.linkedAdapterPacks) > 0
+}
+
 func (ap *AdapterPack) String(noEmoji bool) string {
 	var sb strings.Builder
 
-	sb.WriteString(fmt.Sprintf("%s Adapter Pack: %s\n", w_go.EmojiPackage.Emoji(noEmoji), ap.apackId))
+	var validString string
+	if ap.isValid {
+		validString = w_go.EmojiPackage.Emoji(noEmoji)
+	} else {
+		validString = w_go.EmojiOneWayStreet.Emoji(noEmoji)
+	}
+	sb.WriteString(fmt.Sprintf("%s Adapter Pack: %s\n", validString, ap.apackId))
 	sb.WriteString(fmt.Sprintf("  %s JSON path: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.apackJsonPath))
 	sb.WriteString(fmt.Sprintf("  %s directory: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.apackDirectory))
+	sb.WriteString(fmt.Sprintf("  %s has links: %t\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.HasLinks()))
+
+	if ap.HasLinks() {
+		sb.WriteString(fmt.Sprintf("  %s link count: %d\n", w_go.EmojiSubtree.Emoji(noEmoji), len(ap.linkedAdapterPacks)))
+
+		// Now write subtrees for linked apacks, if any.
+		for _, linked := range ap.linkedAdapterPacks {
+			sb.WriteString(linked.String(noEmoji))
+		}
+	}
+
 	return sb.String()
 }

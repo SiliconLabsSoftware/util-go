@@ -17,6 +17,7 @@ import (
 var adapterPackRegistryInstance AdapterPackRegistry
 
 const apackJSONFilename = "apack.json"
+const apackJSONLinkFilename = "apack-link.json"
 
 // LoadAdapterPack resolves apackJsonOrDirectoryPath to an apack.json file (either
 // the path to that file, or directory containing apack.json), validates JSON, loads
@@ -56,6 +57,29 @@ func LoadAdapterPack(apackJsonOrDirectoryPath string) (AdapterPack, error) {
 	pack.apackId = root.Get("id").String()
 	pack.apackJson = ApackJson{Result: root}
 	pack.isValid = true
+
+	// Now, if the read-in JSON is an array, or if it contains a "link" attribute at the top, then it is a link and has children.
+	var linkArray gjson.Result
+	if root.IsArray() {
+		linkArray = root
+	} else if root.Get("link").IsArray() {
+		linkArray = root.Get("link")
+	}
+
+	if linkArray.Exists() {
+		// Iterate over the array and load each linked apack, adding to pack.linkedAdapterPacks. If any fail to load, log the error and skip that one, but keep going with the rest.
+		linkArray.ForEach(func(key, value gjson.Result) bool {
+			linkedPath := filepath.Join(pack.apackDirectory, value.String())
+			linkedPack, err := LoadAdapterPack(linkedPath)
+			if err != nil {
+				fmt.Printf("Error loading linked adapter pack at %s: %v\n", linkedPath, err)
+			} else {
+				pack.linkedAdapterPacks = append(pack.linkedAdapterPacks, linkedPack)
+			}
+			return true // continue iterating
+		})
+	}
+
 	return pack, nil
 }
 
@@ -71,7 +95,10 @@ func resolveApackJSONPath(apackJsonOrDirectoryPath string) (string, error) {
 	if fi.IsDir() {
 		joined := filepath.Join(clean, apackJSONFilename)
 		if _, err := os.Stat(joined); err != nil {
-			return "", fmt.Errorf("%s: %w", joined, err)
+			joined = filepath.Join(clean, apackJSONLinkFilename)
+			if _, err := os.Stat(joined); err != nil {
+				return "", fmt.Errorf("%s: %w", joined, err)
+			}
 		}
 		return joined, nil
 	}

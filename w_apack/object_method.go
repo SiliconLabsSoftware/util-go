@@ -8,7 +8,9 @@ package w_apack
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
+	"time"
 
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
@@ -81,4 +83,36 @@ func (p *ApackPlatform) MatchesCurrentPlatform() bool {
 	currentOs := os.Getenv("GOOS")
 	currentArch := os.Getenv("GOARCH")
 	return p.os == currentOs && p.arch == currentArch
+}
+
+func (ap *ApackFunction) Command(argMap ArgMap, options Options) (string, []string, error) {
+	return ParseCommandLine(ap.cmd, argMap, options)
+}
+
+// RunUntilFinished parses ap.cmd and runs the program to completion. exeFullPath must be the
+// resolved filesystem path to the binary; the $(...) executable token from the template is not used as argv0.
+func (ap *ApackFunction) RunUntilFinished(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string, lineConsumer func(line string)) (ProgramResult, error) {
+	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+	if err != nil {
+		return ProgramResult{}, err
+	}
+	return ExecuteProgramUntilFinished(exeFullPath, args, env, cwd, lineConsumer)
+}
+
+// RunAsDaemon parses ap.cmd and starts a detached child process (see ExecuteProgramAsDaemon).
+func (ap *ApackFunction) RunAsDaemon(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string) (*exec.Cmd, error) {
+	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+	if err != nil {
+		return nil, err
+	}
+	return ExecuteProgramAsDaemon(exeFullPath, args, env, cwd)
+}
+
+// RunUntilParsedAndThenForget parses ap.cmd and runs the program with a stdout parser (see ExecuteProgramUntilParsedAndThenForget).
+func (ap *ApackFunction) RunUntilParsedAndThenForget(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string, parser func(ctx any, chunk []byte) bool, ctx any, timeout time.Duration) (*ParsedProgramRun, error) {
+	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+	if err != nil {
+		return nil, err
+	}
+	return ExecuteProgramUntilParsedAndThenForget(exeFullPath, args, env, cwd, parser, ctx, timeout)
 }

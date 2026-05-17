@@ -113,10 +113,8 @@ func replaceArgs(s string, argMap ArgMap, options Options) []string {
 	output := s
 
 	var argKeys []string
-	if argMap != nil {
-		for k := range argMap {
-			argKeys = append(argKeys, k)
-		}
+	for k := range argMap {
+		argKeys = append(argKeys, k)
 	}
 	for _, k := range argKeys {
 		placeholder := "${" + k + "}"
@@ -125,10 +123,8 @@ func replaceArgs(s string, argMap ArgMap, options Options) []string {
 	}
 
 	var optKeys []string
-	if options != nil {
-		for k := range options {
-			optKeys = append(optKeys, k)
-		}
+	for k := range options {
+		optKeys = append(optKeys, k)
 	}
 	for _, k := range optKeys {
 		placeholder := "${option:" + k + "}"

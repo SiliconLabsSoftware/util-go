@@ -22,8 +22,8 @@ type Options map[string]Option
 // (for ${array:key} / ${...key} expansion). Other types are converted with fmt.Sprint when needed.
 type ArgMap map[string]any
 
-// ParseCommandLine parses a trimmed APACK command template into an executable path and
-// argument tokens, matching parseCommandLine().args in wing-daemon apack-util.js.
+// ParseCommandLine parses a trimmed APACK command template into the executable referent (key for
+// executable.{referent}[...]) and expanded argument tokens, matching parseCommandLine().args in wing-daemon apack-util.js.
 func ParseCommandLine(cmd string, argMap ArgMap, options Options) (executable string, args []string, err error) {
 	if options == nil {
 		options = Options{}

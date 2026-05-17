@@ -4,9 +4,9 @@ Copyright © 2026 Silicon Labs
 Running external programs for APACK functions: platform checks, environment setup,
 and execute helpers ported from wing-daemon apack-util.js.
 
-Typical flow: ParseCommandLine (or (*ApackFunction).Command) to obtain the executable
-name/token and argument slice, resolve the executable to a full path if needed, then call
-one of the ExecuteProgram* functions.
+Typical flow: ParseCommandLine (or (*ApackFunction).Command) for the executable referent (key
+into executable.{...}) and argument slice; (*AdapterPack).Run* resolves the referent via
+executables[].exe inside the pack, then calls one of the ExecuteProgram* functions.
 */
 package w_apack
 
@@ -324,4 +324,83 @@ func ExecuteProgramUntilParsedAndThenForget(exeFullPath string, args []string, e
 
 	o := <-outcomeCh
 	return o.res, o.err
+}
+
+// selectExecutable maps the referent token from "$(referent)" in a function cmd to one entry in
+// ap.executables, preferring a platform-qualified key ("name:linux.amd64") when it matches GOOS/GOARCH.
+func (ap *AdapterPack) selectExecutable(referent string) (ApackExecutable, error) {
+	referent = strings.TrimSpace(referent)
+	if referent == "" {
+		return ApackExecutable{}, fmt.Errorf("empty executable referent in command template")
+	}
+	var exact *ApackExecutable
+	var platformMatches []ApackExecutable
+	for i := range ap.executables {
+		e := &ap.executables[i]
+		if e.exe == referent {
+			eCopy := *e
+			exact = &eCopy
+			continue
+		}
+		if strings.HasPrefix(e.name, referent+":") && e.platform != nil && e.platform.MatchesCurrentPlatform() {
+			platformMatches = append(platformMatches, *e)
+		}
+	}
+	switch {
+	case len(platformMatches) > 1:
+		return ApackExecutable{}, fmt.Errorf("ambiguous executable referent %q: multiple matching platform entries", referent)
+	case len(platformMatches) == 1:
+		return platformMatches[0], nil
+	case exact != nil:
+		return *exact, nil
+	default:
+		return ApackExecutable{}, fmt.Errorf("no executable referent %q in adapter pack", referent)
+	}
+}
+
+func isRunnableFile(path string) bool {
+	fi, err := os.Stat(path)
+	if err != nil || fi.IsDir() {
+		return false
+	}
+	if runtime.GOOS == "windows" {
+		return true
+	}
+	return fi.Mode()&0111 != 0
+}
+
+// resolveProgramPath locates exe.exe relative to ap.apackDirectory and ap.path[], then merges lib paths into env (see AddLibsToEnvironment).
+func (ap *AdapterPack) resolveProgramPath(exe ApackExecutable, env []string) (fullPath string, envOut []string, err error) {
+	name := strings.TrimSpace(exe.exe)
+	if name == "" {
+		return "", nil, fmt.Errorf("executable definition has empty exe field")
+	}
+	searchDirs := make([]string, 0, 1+len(ap.path))
+	searchDirs = append(searchDirs, ap.apackDirectory)
+	for _, rel := range ap.path {
+		if strings.TrimSpace(rel) == "" {
+			continue
+		}
+		searchDirs = append(searchDirs, filepath.Join(ap.apackDirectory, rel))
+	}
+	for _, dir := range searchDirs {
+		base := filepath.Join(dir, filepath.FromSlash(name))
+		if isRunnableFile(base) {
+			envOut = AddLibsToEnvironment(env, ap.apackDirectory, exe.lib)
+			return filepath.Clean(base), envOut, nil
+		}
+		if runtime.GOOS == "windows" {
+			baseExe := base + ".exe"
+			if isRunnableFile(baseExe) {
+				envOut = AddLibsToEnvironment(env, ap.apackDirectory, exe.lib)
+				return filepath.Clean(baseExe), envOut, nil
+			}
+		}
+	}
+	// Fallback: honor host PATH when the binary is installed system-wide (matches shell behavior).
+	if p, lerr := exec.LookPath(filepath.Base(name)); lerr == nil && isRunnableFile(p) {
+		envOut = AddLibsToEnvironment(env, ap.apackDirectory, exe.lib)
+		return filepath.Clean(p), envOut, nil
+	}
+	return "", nil, fmt.Errorf("could not resolve program %q (from executable %q) under pack %s", name, exe.name, ap.apackDirectory)
 }

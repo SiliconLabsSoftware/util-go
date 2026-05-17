@@ -201,8 +201,17 @@ func (ap *AdapterPack) processData(root gjson.Result) error {
 
 func createPlatform(s string) *ApackPlatform {
 	parts := strings.Split(s, ".")
-	if len(parts) != 2 {
-		fmt.Printf("Invalid platform string: %s\n", s)
+	if len(parts) < 2 {
+		// Some shortcuts to allow for poor data.
+		switch s {
+		case "linux":
+			return &ApackPlatform{os: "linux", arch: "amd64"}
+		case "windows", "win", "win32":
+			return &ApackPlatform{os: "windows", arch: "amd64"}
+		case "darwin", "mac", "macosx":
+			return &ApackPlatform{os: "darwin", arch: "amd64"}
+		}
+		fmt.Printf("Invalid platform string (too few parts): %s\n", s)
 		return nil
 	}
 	var os string
@@ -220,7 +229,7 @@ func createPlatform(s string) *ApackPlatform {
 	}
 
 	switch parts[1] {
-	case "amd64", "x86_64", "x64":
+	case "amd64", "x86_64", "x64", "x86":
 		arch = "amd64"
 	case "arm64", "aarch64":
 		arch = "arm64"

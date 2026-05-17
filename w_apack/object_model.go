@@ -54,7 +54,7 @@ type ApackJson struct {
 }
 
 type ApackExecutable struct {
-	name     string
+	name     string // This is the name how this is in JSON and contains both binary and the platform. Not very useful.
 	platform *ApackPlatform
 	exe      string   // Name of binary
 	lib      []string // Names of libraries required

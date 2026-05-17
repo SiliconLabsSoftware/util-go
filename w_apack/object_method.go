@@ -89,46 +89,70 @@ func (ap *ApackFunction) Command(argMap ArgMap, options Options) (string, []stri
 	return ParseCommandLine(ap.cmd, argMap, options)
 }
 
-// RunUntilFinished parses ap.cmd and runs the program to completion. exeFullPath must be the
-// resolved filesystem path to the binary; the $(...) executable token from the template is not used as argv0.
-func (ap *ApackFunction) RunUntilFinished(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string, lineConsumer func(line string)) (ProgramResult, error) {
-	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+// RunUntilFinished parses fn.cmd, resolves the $(...) referent against ap.executables to obtain
+// the real binary path, and runs the program to completion.
+func (ap *AdapterPack) RunUntilFinished(fn ApackFunction, argMap ArgMap, options Options, env []string, cwd string, lineConsumer func(line string)) (ProgramResult, error) {
+	referent, args, err := ParseCommandLine(fn.cmd, argMap, options)
 	if err != nil {
 		return ProgramResult{}, err
 	}
-	return ExecuteProgramUntilFinished(exeFullPath, args, env, cwd, lineConsumer)
+	exeMeta, err := ap.selectExecutable(referent)
+	if err != nil {
+		return ProgramResult{}, err
+	}
+	exePath, env, err := ap.resolveProgramPath(exeMeta, env)
+	if err != nil {
+		return ProgramResult{}, err
+	}
+	return ExecuteProgramUntilFinished(exePath, args, env, cwd, lineConsumer)
 }
 
-// RunAsDaemon parses ap.cmd and starts a detached child process (see ExecuteProgramAsDaemon).
-func (ap *ApackFunction) RunAsDaemon(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string) (*exec.Cmd, error) {
-	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+// RunAsDaemon parses fn.cmd, resolves the executable from this pack, and starts a detached child (see ExecuteProgramAsDaemon).
+func (ap *AdapterPack) RunAsDaemon(fn ApackFunction, argMap ArgMap, options Options, env []string, cwd string) (*exec.Cmd, error) {
+	referent, args, err := ParseCommandLine(fn.cmd, argMap, options)
 	if err != nil {
 		return nil, err
 	}
-	return ExecuteProgramAsDaemon(exeFullPath, args, env, cwd)
-}
-
-// RunUntilParsedAndThenForget parses ap.cmd and runs the program with a stdout parser (see ExecuteProgramUntilParsedAndThenForget).
-func (ap *ApackFunction) RunUntilParsedAndThenForget(exeFullPath string, argMap ArgMap, options Options, env []string, cwd string, parser func(ctx any, chunk []byte) bool, ctx any, timeout time.Duration) (*ParsedProgramRun, error) {
-	_, args, err := ParseCommandLine(ap.cmd, argMap, options)
+	exeMeta, err := ap.selectExecutable(referent)
 	if err != nil {
 		return nil, err
 	}
-	return ExecuteProgramUntilParsedAndThenForget(exeFullPath, args, env, cwd, parser, ctx, timeout)
+	exePath, env, err := ap.resolveProgramPath(exeMeta, env)
+	if err != nil {
+		return nil, err
+	}
+	return ExecuteProgramAsDaemon(exePath, args, env, cwd)
 }
 
-func (ap *AdapterPack) FindFunctionByName(name string) (*ApackFunction, bool) {
-	for _, function := range ap.functions {
-		if function.name == name {
-			return &function, true
-		}
+// RunUntilParsedAndThenForget parses fn.cmd, resolves the executable from this pack, and runs with a stdout parser (see ExecuteProgramUntilParsedAndThenForget).
+func (ap *AdapterPack) RunUntilParsedAndThenForget(fn ApackFunction, argMap ArgMap, options Options, env []string, cwd string, parser func(ctx any, chunk []byte) bool, ctx any, timeout time.Duration) (*ParsedProgramRun, error) {
+	referent, args, err := ParseCommandLine(fn.cmd, argMap, options)
+	if err != nil {
+		return nil, err
+	}
+	exeMeta, err := ap.selectExecutable(referent)
+	if err != nil {
+		return nil, err
+	}
+	exePath, env, err := ap.resolveProgramPath(exeMeta, env)
+	if err != nil {
+		return nil, err
+	}
+	return ExecuteProgramUntilParsedAndThenForget(exePath, args, env, cwd, parser, ctx, timeout)
+}
+
+// FindFunctionByName returns the function and the adapter pack that defines it (this pack or a linked one).
+func (ap *AdapterPack) FindFunctionByName(name string) (ApackFunction, *AdapterPack, bool) {
+	if fn, ok := ap.functions[name]; ok {
+		return fn, ap, true
 	}
 	if ap.HasLinks() {
-		for _, linked := range ap.linkedAdapterPacks {
-			if f, found := linked.FindFunctionByName(name); found {
-				return f, true
+		for i := range ap.linkedAdapterPacks {
+			linked := &ap.linkedAdapterPacks[i]
+			if fn, pack, found := linked.FindFunctionByName(name); found {
+				return fn, pack, true
 			}
 		}
 	}
-	return nil, false
+	return ApackFunction{}, nil, false
 }

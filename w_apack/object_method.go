@@ -116,3 +116,19 @@ func (ap *ApackFunction) RunUntilParsedAndThenForget(exeFullPath string, argMap 
 	}
 	return ExecuteProgramUntilParsedAndThenForget(exeFullPath, args, env, cwd, parser, ctx, timeout)
 }
+
+func (ap *AdapterPack) FindFunctionByName(name string) (*ApackFunction, bool) {
+	for _, function := range ap.functions {
+		if function.name == name {
+			return &function, true
+		}
+	}
+	if ap.HasLinks() {
+		for _, linked := range ap.linkedAdapterPacks {
+			if f, found := linked.FindFunctionByName(name); found {
+				return f, true
+			}
+		}
+	}
+	return nil, false
+}

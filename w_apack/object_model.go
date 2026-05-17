@@ -17,6 +17,10 @@ const (
 	AiVisibilityPermissive  AiVisibility = "permissive"
 )
 
+type ApackPlatform struct {
+	os   string
+	arch string
+}
 type AdapterPack struct {
 	apackJsonPath string   // This is always present and contains data used to try to read apack, even if it's invalid.
 	isValid       bool     // True when apack.json was parsed successfully; false otherwise. Remaining data is trusted only when this is true.
@@ -51,7 +55,7 @@ type ApackJson struct {
 
 type ApackExecutable struct {
 	name     string
-	platform string
+	platform *ApackPlatform
 	exe      string   // Name of binary
 	lib      []string // Names of libraries required
 	arg      []string // Name of default argument that always need to be passed

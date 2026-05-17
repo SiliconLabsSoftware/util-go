@@ -176,13 +176,13 @@ func (ap *AdapterPack) processData(root gjson.Result) error {
 			exe = ApackExecutable{
 				name:     exeKey.String(),
 				exe:      exeKey.String(),
-				platform: "",
+				platform: nil,
 			}
 		} else {
 			exe = ApackExecutable{
 				name:     exeKey.String(),
 				exe:      s[0],
-				platform: s[1],
+				platform: createPlatform(s[1]),
 			}
 		}
 
@@ -197,6 +197,42 @@ func (ap *AdapterPack) processData(root gjson.Result) error {
 		ap.executables = append(ap.executables, exe)
 	}
 	return nil
+}
+
+func createPlatform(s string) *ApackPlatform {
+	parts := strings.Split(s, ".")
+	if len(parts) != 2 {
+		fmt.Printf("Invalid platform string: %s\n", s)
+		return nil
+	}
+	var os string
+	var arch string
+	switch parts[0] {
+	case "windows", "win", "Windows", "WIN", "win32", "Win32":
+		os = "windows"
+	case "linux", "Linux", "LINUX":
+		os = "linux"
+	case "darwin", "Darwin", "mac", "Mac", "MAC", "macosx", "MacOSX", "macos", "MacOS":
+		os = "darwin"
+	default:
+		fmt.Printf("Invalid OS in platform string: %s\n", s)
+		return nil
+	}
+
+	switch parts[1] {
+	case "amd64", "x86_64", "x64":
+		arch = "amd64"
+	case "arm64", "aarch64":
+		arch = "arm64"
+	default:
+		fmt.Printf("Invalid architecture in platform string: %s\n", s)
+		return nil
+	}
+
+	return &ApackPlatform{
+		os:   os,
+		arch: arch,
+	}
 }
 
 func resolveApackJSONPath(apackJsonOrDirectoryPath string) (string, error) {

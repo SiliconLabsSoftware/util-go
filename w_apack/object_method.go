@@ -7,6 +7,7 @@ package w_apack
 
 import (
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/SiliconLabsSoftware/util-go/w_go"
@@ -36,7 +37,9 @@ func (ap *AdapterPack) String(noEmoji bool) string {
 	for _, exe := range ap.executables {
 		sb.WriteString(fmt.Sprintf("    %s name: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), exe.name))
 		sb.WriteString(fmt.Sprintf("      %s exe: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), exe.exe))
-		sb.WriteString(fmt.Sprintf("      %s platform: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), exe.platform))
+		if exe.platform != nil {
+			sb.WriteString(fmt.Sprintf("      %s platform: %s/%s\n", w_go.EmojiSubtree.Emoji(noEmoji), exe.platform.os, exe.platform.arch))
+		}
 		if len(exe.lib) > 0 {
 			sb.WriteString(fmt.Sprintf("      %s libs:\n", w_go.EmojiSubtree.Emoji(noEmoji)))
 			for _, lib := range exe.lib {
@@ -72,4 +75,10 @@ func (ap *AdapterPack) String(noEmoji bool) string {
 
 func (ap *AdapterPack) HasLinks() bool {
 	return len(ap.linkedAdapterPacks) > 0
+}
+
+func (p *ApackPlatform) MatchesCurrentPlatform() bool {
+	currentOs := os.Getenv("GOOS")
+	currentArch := os.Getenv("GOARCH")
+	return p.os == currentOs && p.arch == currentArch
 }

@@ -6,22 +6,38 @@ Package w_apack defines types for the APACK object model.
 package w_apack
 
 import (
-	"fmt"
-	"strings"
-
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"github.com/tidwall/gjson"
 )
 
+type AiVisibility string
+
+const (
+	AiVisibilityDisable     AiVisibility = "disable"
+	AiVisibilityRestrictive AiVisibility = "restrictive"
+	AiVisibilityPermissive  AiVisibility = "permissive"
+)
+
 type AdapterPack struct {
-	apackJsonPath string // This is always present and contains data used to try to read apack, even if it's invalid.
-	isValid       bool   // True when apack.json was parsed successfully; false otherwise. Remaining data is trusted only when this is true.
+	apackJsonPath string   // This is always present and contains data used to try to read apack, even if it's invalid.
+	isValid       bool     // True when apack.json was parsed successfully; false otherwise. Remaining data is trusted only when this is true.
+	path          []string // List of relative paths inside the adapter pack for the global PATH string.
 
 	apackId        string
 	apackDirectory string
 
+	label        string
+	description  string
+	aiVisibility AiVisibility
+
+	featureLevel         string
+	requiredFeatureLevel string
+
 	apackJson          ApackJson
 	linkedAdapterPacks []AdapterPack
+
+	executables []ApackExecutable
+	functions   map[string]ApackFunction
+	tests       []ApackTest
 }
 
 type AdapterPackRegistry struct {
@@ -33,32 +49,20 @@ type ApackJson struct {
 	gjson.Result
 }
 
-func (ap *AdapterPack) HasLinks() bool {
-	return len(ap.linkedAdapterPacks) > 0
+type ApackExecutable struct {
+	name     string
+	platform string
+	exe      string   // Name of binary
+	lib      []string // Names of libraries required
+	arg      []string // Name of default argument that always need to be passed
 }
 
-func (ap *AdapterPack) String(noEmoji bool) string {
-	var sb strings.Builder
+type ApackFunction struct {
+	name         string
+	cmd          string
+	aiVisibility AiVisibility
+}
 
-	var validString string
-	if ap.isValid {
-		validString = w_go.EmojiPackage.Emoji(noEmoji)
-	} else {
-		validString = w_go.EmojiOneWayStreet.Emoji(noEmoji)
-	}
-	sb.WriteString(fmt.Sprintf("%s Adapter Pack: %s\n", validString, ap.apackId))
-	sb.WriteString(fmt.Sprintf("  %s JSON path: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.apackJsonPath))
-	sb.WriteString(fmt.Sprintf("  %s directory: %s\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.apackDirectory))
-	sb.WriteString(fmt.Sprintf("  %s has links: %t\n", w_go.EmojiSubtree.Emoji(noEmoji), ap.HasLinks()))
-
-	if ap.HasLinks() {
-		sb.WriteString(fmt.Sprintf("  %s link count: %d\n", w_go.EmojiSubtree.Emoji(noEmoji), len(ap.linkedAdapterPacks)))
-
-		// Now write subtrees for linked apacks, if any.
-		for _, linked := range ap.linkedAdapterPacks {
-			sb.WriteString(linked.String(noEmoji))
-		}
-	}
-
-	return sb.String()
+type ApackTest struct {
+	name string
 }

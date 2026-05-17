@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/tidwall/gjson"
 )
@@ -54,7 +55,39 @@ func LoadAdapterPack(apackJsonOrDirectoryPath string) (AdapterPack, error) {
 
 	pack.apackId = root.Get("id").String()
 	pack.apackJson = ApackJson{Result: root}
+	pack.label = root.Get("label").String()
+	pack.description = root.Get("description").String()
+	pack.featureLevel = root.Get("featureLevel").String()
+	pack.requiredFeatureLevel = root.Get("requiredFeatureLevel").String()
 	pack.isValid = true
+	pack.functions = make(map[string]ApackFunction)
+	pack.tests = make([]ApackTest, 0)
+	pack.executables = make([]ApackExecutable, 0)
+
+	// path array
+	p := root.Get("path")
+	if p.Exists() && p.IsArray() {
+		p.ForEach(func(key, value gjson.Result) bool {
+			if value.Type == gjson.String {
+				pack.path = append(pack.path, value.String())
+			}
+			return true
+		})
+	}
+
+	// Determine the pack.aiVisibility based on the "aiVisibility" attribute in the JSON. If it's not present, default to "restrictive".
+	// If it's present but not one of the valid values, log a warning and default to "disable".
+	aiVisStr := root.Get("aiVisibility").String()
+	switch aiVisStr {
+	case string(AiVisibilityDisable):
+		pack.aiVisibility = AiVisibilityDisable
+	case string(AiVisibilityPermissive):
+		pack.aiVisibility = AiVisibilityPermissive
+	case string(AiVisibilityRestrictive):
+		pack.aiVisibility = AiVisibilityRestrictive
+	default:
+		pack.aiVisibility = AiVisibilityRestrictive
+	}
 
 	// Now, if the read-in JSON is an array, or if it contains a "link" attribute at the top, then it is a link and has children.
 	var linkArray gjson.Result
@@ -110,7 +143,60 @@ func LoadAdapterPack(apackJsonOrDirectoryPath string) (AdapterPack, error) {
 		})
 	}
 
+	// We have loaded everything in now, including the linked adapter packs recursively.
+	// Now we have to process the data for a given adapter pack:
+	err = pack.processData(root)
+	if err != nil {
+		return pack, fmt.Errorf("Error while processing data for %s: %w", path, err)
+	}
+
 	return pack, nil
+}
+
+func (ap *AdapterPack) processData(root gjson.Result) error {
+	allFunctions := root.Get("function.@keys")
+	for _, functionKey := range allFunctions.Array() {
+		functionData := root.Get(fmt.Sprintf("function.%s", functionKey.String()))
+		function := ApackFunction{
+			name:         functionKey.String(),
+			cmd:          functionData.Get("cmd").String(),
+			aiVisibility: AiVisibility(functionData.Get("aiVisibility").String()),
+		}
+		ap.functions[function.name] = function
+	}
+
+	allExecutables := root.Get("executable.@keys")
+	for _, exeKey := range allExecutables.Array() {
+		exeData := root.Get(fmt.Sprintf("executable.%s", exeKey.String()))
+
+		s := strings.Split(exeKey.String(), ":")
+
+		var exe ApackExecutable
+		if len(s) < 2 {
+			exe = ApackExecutable{
+				name:     exeKey.String(),
+				exe:      exeKey.String(),
+				platform: "",
+			}
+		} else {
+			exe = ApackExecutable{
+				name:     exeKey.String(),
+				exe:      s[0],
+				platform: s[1],
+			}
+		}
+
+		exeData.Get("lib").ForEach(func(key, value gjson.Result) bool {
+			exe.lib = append(exe.lib, value.String())
+			return true
+		})
+		exeData.Get("arg").ForEach(func(key, value gjson.Result) bool {
+			exe.arg = append(exe.arg, value.String())
+			return true
+		})
+		ap.executables = append(ap.executables, exe)
+	}
+	return nil
 }
 
 func resolveApackJSONPath(apackJsonOrDirectoryPath string) (string, error) {

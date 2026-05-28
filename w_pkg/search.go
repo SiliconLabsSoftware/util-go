@@ -18,7 +18,7 @@ var regexSemVerWithoutQualifier = regexp.MustCompile(`^(\d+).(\d+).(\d+)`)
 
 // Checks for OS and ARCH match against local platform.
 func isOsArchMatch(os string, arch string) bool {
-	if os == "" && arch == "" {
+	if (os == "" || os == "*") && (arch == "" || arch == "*") {
 		return true
 	}
 	return runtime.GOOS == os && runtime.GOARCH == arch
@@ -26,7 +26,7 @@ func isOsArchMatch(os string, arch string) bool {
 
 // Checks for OS and ARCH match with ability to use override values for comparison, instead of local platform.
 func isOsArchMatchWithOverride(os string, arch string, overrideOs string, overrideArch string) bool {
-	if os == "" && arch == "" {
+	if (os == "" || os == "*") && (arch == "" || arch == "*") {
 		return true
 	}
 

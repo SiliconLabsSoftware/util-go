@@ -112,7 +112,7 @@ func BuildGoProgramInSourceDirectory(program string, srcDir string, version stri
 	}
 
 	// Now we copy into the dist directory.
-	err = w_go.CopyFile(path.Join(cmd.Dir, program), destFile)
+	err = w_go.CopyFile(path.Join(cmd.Dir, fmt.Sprintf("%s%s", program, postfix)), destFile)
 	return destFile, err
 }
 

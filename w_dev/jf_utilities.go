@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path"
 )
 
 // Note: there is also a perfectly functioning artifactory
@@ -28,6 +29,19 @@ func runJfInDirectory(directory string, args ...string) error {
 		cmd.Dir = directory
 	}
 	return runCommand(cmd)
+}
+
+func runJfOutput(args ...string) (string, error) {
+	return runJfInDirectoryOutput("", args...)
+}
+
+func runJfInDirectoryOutput(directory string, args ...string) (string, error) {
+	cmd := exec.Command("jf", append([]string{"rt"}, args...)...)
+	if directory != "" {
+		cmd.Dir = directory
+	}
+	out, err := cmd.CombinedOutput()
+	return string(out), err
 }
 
 func CleanDirectory(targetDirectory string) error {
@@ -71,4 +85,38 @@ func DownloadFile(artifactorySourceFile string, localPath string) error {
 // UploadFile runs `jf rt upload localPath artifactoryTargetFile` to upload a file from the local filesystem to Artifactory.
 func UploadFile(localPath string, artifactoryTargetFile string) error {
 	return runJf("upload", localPath, artifactoryTargetFile)
+}
+
+// DirectoryListRaw runs `jf rt search <directory>` and returns the JSON output unchanged.
+func DirectoryListRaw(directoryPath string) (string, error) {
+	return runJfOutput("search", directoryPath)
+}
+
+// CreateDirectoryIndex builds an index.json for directoryPath on Artifactory from a directory listing.
+func CreateDirectoryIndex(directoryPath string) error {
+	if directoryPath == "" {
+		return fmt.Errorf("directory path is empty")
+	}
+
+	jsonContent, err := DirectoryListRaw(directoryPath)
+	if err != nil {
+		return err
+	}
+
+	file, err := os.CreateTemp("", "jf-index-*.json")
+	if err != nil {
+		return err
+	}
+	tempPath := file.Name()
+	defer os.Remove(tempPath)
+
+	if _, err := file.WriteString(jsonContent); err != nil {
+		file.Close()
+		return err
+	}
+	if err := file.Close(); err != nil {
+		return err
+	}
+
+	return UploadFile(tempPath, path.Join(directoryPath, "index.json"))
 }

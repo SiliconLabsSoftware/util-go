@@ -259,6 +259,13 @@ func DownloadAndInstallGroup(groupId string, version string, forceClean bool, re
 	for _, gPkg := range compositePkg.GroupPackages {
 		pkg, err := SearchClosestPackageWithOverride(gPkg.Id, gPkg.Version, requiredTags, siteArray, false, sec.GetOverrideOs(), sec.GetOverrideArch())
 		if err != nil {
+			// Not a package — allow nesting another group (e.g. sdm → hw-db-service).
+			if _, gerr := SearchClosestCompositePackage(gPkg.Id, gPkg.Version, siteArray, false); gerr == nil {
+				if err := DownloadAndInstallGroup(gPkg.Id, gPkg.Version, forceClean, requiredTags, sec); err != nil {
+					return err
+				}
+				continue
+			}
 			return err
 		}
 		destFile, needsDownload, err := preparePackageDownload(pkg, sec, forceClean)

@@ -14,7 +14,7 @@ type SltUpdateSite string
 
 // Utilities to interact with the SLT.
 const (
-	SltSiteAi       SltUpdateSite = "feature/python-mcp-a3"
+	SltSiteAi       SltUpdateSite = "internal/ai-tools-beta1"
 	SltSiteDaily    SltUpdateSite = "daily"
 	SltSiteUnstable SltUpdateSite = "unstable"
 )

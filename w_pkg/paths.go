@@ -35,7 +35,7 @@ const UpdateSiteRoot = artifactoryUrl + "studio-generic-development/"
 const SltUpdateSiteBaseUrl = UpdateSiteRoot + "v6/update-sites/"
 
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
-func CreateSltIniContent(updateSite string) string {
+func CreateSltIniContent(updateSite SltUpdateSite) string {
 	updateSiteBase := SltUpdateSiteBaseUrl + updateSite + "/update_site"
 	assetsBase := UpdateSiteRoot + "v5/assets/test_not_live/assets"
 	return fmt.Sprintf(`[settings]
@@ -50,10 +50,6 @@ checkUpdates = false
 `, updateSiteBase, updateSiteBase, updateSiteBase, assetsBase, assetsBase, assetsBase)
 }
 
-var sltDefaultDailyIniContent = CreateSltIniContent(string(SltSiteDaily))
-var sltDefaultUnstableIniContent = CreateSltIniContent(string(SltSiteUnstable))
-var sltDefaulAiIniContent = CreateSltIniContent(string(SltSiteAi))
-
 func CreateSltUpdateSite(branch string) SltUpdateSite {
 	return SltUpdateSite(branch)
 }
@@ -63,17 +59,7 @@ func (s SltUpdateSite) SltUrl() string {
 }
 
 func (s SltUpdateSite) SltDefaultIniContent() string {
-	switch s {
-	case SltSiteDaily:
-		return sltDefaultDailyIniContent
-	case SltSiteUnstable:
-		return sltDefaultUnstableIniContent
-	case SltSiteAi:
-		return sltDefaulAiIniContent
-	default:
-		// Best guess.
-		return sltDefaultUnstableIniContent
-	}
+	return CreateSltIniContent(s)
 }
 
 func getSltZipNameForLocalPlatform() string {

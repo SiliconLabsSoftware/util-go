@@ -27,18 +27,30 @@ var wingDistroUrl = artifactoryUrl + "twireless-generic-frontend-artifacts/winst
 // SW Arch team distro. Switch to this via SetArchDistroUrl().
 var archDistroUrl = artifactoryUrl + "sw-arch-generic-tools/distro.json"
 
-type SltUpdateSite string
+type SltUpdateSite struct {
+	Alias string
+	Path  string
+}
 
 // Utilities to interact with the SLT.
-const (
-	SltSiteAi       SltUpdateSite = "internal/ai-tools-beta1"
-	SltSiteDaily    SltUpdateSite = "daily"
-	SltSiteUnstable SltUpdateSite = "unstable"
+var (
+	SltSiteAi = SltUpdateSite{
+		Alias: "ai",
+		Path:  "internal/ai-tools-beta1",
+	}
+	SltSiteDaily = SltUpdateSite{
+		Alias: "daily",
+		Path:  "daily",
+	}
+	SltSiteUnstable = SltUpdateSite{
+		Alias: "unstable",
+		Path:  "unstable",
+	}
 )
 
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
 func CreateSltIniContent(updateSite SltUpdateSite) string {
-	updateSiteBase := sltUpdateSiteBaseUrl + updateSite + "/update_site"
+	updateSiteBase := sltUpdateSiteBaseUrl + updateSite.Path + "/update_site"
 	assetsBase := studioSiteRoot + "v5/assets/test_not_live/assets"
 	return fmt.Sprintf(`[settings]
 simplicityInstallerUpdates = %s/archives/slt-app
@@ -53,18 +65,23 @@ checkUpdates = false
 }
 
 func CreateSltUpdateSite(branch string) SltUpdateSite {
-	return SltUpdateSite(branch)
+	return SltUpdateSite{
+		Alias: branch,
+		Path:  branch,
+	}
 }
 
 func (s SltUpdateSite) SltUrl() string {
-	return fmt.Sprintf("%s%s/tools/slt/%s", sltUpdateSiteBaseUrl, string(s), getSltZipNameForLocalPlatform())
+	return fmt.Sprintf("%s%s/tools/slt/%s", sltUpdateSiteBaseUrl, s.Path, getSltZipNameForLocalPlatform())
 }
 
 func (s SltUpdateSite) GuiZipUrl() string {
-	updateSiteBase := sltUpdateSiteBaseUrl + s + "/update_site"
+	updateSiteBase := sltUpdateSiteBaseUrl + s.Path + "/update_site"
 	return fmt.Sprintf("%s/gui.zip", updateSiteBase)
 }
 
+// This method returns the proposed default.ini content. Note that
+// we probably don't need it, because it's been already installed with slt.
 func (s SltUpdateSite) SltDefaultIniContent() string {
 	return CreateSltIniContent(s)
 }

@@ -48,6 +48,23 @@ var (
 	}
 )
 
+var knownSltUpdateSites = []SltUpdateSite{
+	SltSiteAi,
+	SltSiteDaily,
+	SltSiteUnstable,
+}
+
+// GetUpdateSite returns the known update site with the given alias.
+// If no known site matches, a new site is created using alias for both Alias and Path.
+func GetUpdateSite(alias string) SltUpdateSite {
+	for _, site := range knownSltUpdateSites {
+		if site.Alias == alias {
+			return site
+		}
+	}
+	return CreateSltUpdateSite(alias)
+}
+
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
 func CreateSltIniContent(updateSite SltUpdateSite) string {
 	updateSiteBase := sltUpdateSiteBaseUrl + updateSite.Path + "/update_site"

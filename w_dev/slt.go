@@ -17,9 +17,6 @@ import (
 	"github.com/SiliconLabsSoftware/util-go/w_pkg"
 )
 
-// This is where slt installs are.
-const artifactorySubPath = "v6/update-sites/daily/tools/slt/"
-
 // This is where this logic will install slt, relative to your home directory.
 const sltInstallationLocation = ".silabs/.slt/"
 
@@ -104,14 +101,6 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	binary := path.Join(zipDir, "slt")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
-	}
-
-	sltIniFileContent := updateSite.SltDefaultIniContent()
-	// Now we write this into a file called slt_default.ini, in the same directory as the binary.
-	sltIniFilePath := path.Join(destinationDirectory, "slt_default.ini")
-	err = os.WriteFile(sltIniFilePath, []byte(sltIniFileContent), 0644)
-	if err != nil {
-		return nil, err
 	}
 
 	return &SltContext{sltBinaryLocation: binary}, nil

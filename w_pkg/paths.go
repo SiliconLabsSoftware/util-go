@@ -12,8 +12,14 @@ import (
 // Root artifactory URL.
 const artifactoryUrl = "https://artifactory-local.silabs.net/artifactory/"
 
+// Root of studio stuff in artifactory
+const studioSiteRoot = artifactoryUrl + "studio-generic-development/"
+
+// Root URL for all update sites
+const sltUpdateSiteBaseUrl = studioSiteRoot + "v6/update-sites/"
+
 // SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
-var globalDistroUrl = UpdateSiteRoot + "slt/distro.json"
+var globalDistroUrl = studioSiteRoot + "slt/distro.json"
 
 // Default Wing package distro. Override with SetRootDistroUrl() or reset via SetWingDistroUrl().
 var wingDistroUrl = artifactoryUrl + "twireless-generic-frontend-artifacts/winst/main/latest/distro.json"
@@ -30,14 +36,10 @@ const (
 	SltSiteUnstable SltUpdateSite = "unstable"
 )
 
-const UpdateSiteRoot = artifactoryUrl + "studio-generic-development/"
-
-const SltUpdateSiteBaseUrl = UpdateSiteRoot + "v6/update-sites/"
-
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
 func CreateSltIniContent(updateSite SltUpdateSite) string {
-	updateSiteBase := SltUpdateSiteBaseUrl + updateSite + "/update_site"
-	assetsBase := UpdateSiteRoot + "v5/assets/test_not_live/assets"
+	updateSiteBase := sltUpdateSiteBaseUrl + updateSite + "/update_site"
+	assetsBase := studioSiteRoot + "v5/assets/test_not_live/assets"
 	return fmt.Sprintf(`[settings]
 simplicityInstallerUpdates = %s/archives/slt-app
 assetsManifest = %s/manifest.zip
@@ -55,7 +57,12 @@ func CreateSltUpdateSite(branch string) SltUpdateSite {
 }
 
 func (s SltUpdateSite) SltUrl() string {
-	return fmt.Sprintf("%s%s/tools/slt/%s", SltUpdateSiteBaseUrl, string(s), getSltZipNameForLocalPlatform())
+	return fmt.Sprintf("%s%s/tools/slt/%s", sltUpdateSiteBaseUrl, string(s), getSltZipNameForLocalPlatform())
+}
+
+func (s SltUpdateSite) GuiZipUrl() string {
+	updateSiteBase := sltUpdateSiteBaseUrl + s + "/update_site"
+	return fmt.Sprintf("%s/gui.zip", updateSiteBase)
 }
 
 func (s SltUpdateSite) SltDefaultIniContent() string {

@@ -1,5 +1,5 @@
 /*
-Copyright © 2026 Silicon Labs
+Copyright © 2023 Silicon Labs
 */
 
 package w_pkg
@@ -10,6 +10,18 @@ import (
 	"runtime"
 )
 
+// Root artifactory URL.
+const artifactoryUrl = "https://artifactory.silabs.net/artifactory/"
+
+// SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
+var globalDistroUrl = UpdateSiteRoot + "slt/distro.json"
+
+// Default Wing package distro. Override with SetRootDistroUrl() or reset via SetWingDistroUrl().
+var wingDistroUrl = artifactoryUrl + "twireless-generic-frontend-artifacts/winst/main/latest/distro.json"
+
+// SW Arch team distro. Switch to this via SetArchDistroUrl().
+var archDistroUrl = artifactoryUrl + "sw-arch-generic-tools/distro.json"
+
 type SltUpdateSite string
 
 // Utilities to interact with the SLT.
@@ -19,7 +31,7 @@ const (
 	SltSiteUnstable SltUpdateSite = "unstable"
 )
 
-const UpdateSiteRoot = "https://artifactory.silabs.net/artifactory/studio-generic-development/"
+const UpdateSiteRoot = artifactoryUrl + "studio-generic-development/"
 
 const SltUpdateSiteBaseUrl = UpdateSiteRoot + "v6/update-sites/"
 
@@ -43,13 +55,14 @@ func (s SltUpdateSite) SltUrl() string {
 }
 
 func (s SltUpdateSite) SltDefaultIniContent() string {
-	if s == SltSiteDaily {
+	switch s {
+	case SltSiteDaily:
 		return sltDefaultDailyIniContent
-	} else if s == SltSiteUnstable {
+	case SltSiteUnstable:
 		return sltDefaultUnstableIniContent
-	} else if s == SltSiteAi {
+	case SltSiteAi:
 		return sltDefaulAiIniContent
-	} else {
+	default:
 		// Best guess.
 		return sltDefaultUnstableIniContent
 	}

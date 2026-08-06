@@ -19,15 +19,6 @@ import (
 //	          - user will still be allowed to proceed, with with ample warnings that they are running an old version and results will be unpredictable.
 const PackageLibraryFeatureLevel = 3
 
-// SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
-var globalDistroUrl = UpdateSiteRoot + "slt/distro.json"
-
-// Default Wing package distro. Override with SetRootDistroUrl() or reset via SetWingDistroUrl().
-var wingDistroUrl = "https://artifactory.silabs.net/artifactory/twireless-generic-frontend-artifacts/winst/main/latest/distro.json"
-
-// SW Arch team distro. Switch to this via SetArchDistroUrl().
-var archDistroUrl = "https://artifactory.silabs.net/artifactory/sw-arch-generic-tools/distro.json"
-
 var rootDistroUrl = wingDistroUrl
 
 var downloadCacheDirectory string = ""

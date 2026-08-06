@@ -5,13 +5,12 @@ Copyright © 2023 Silicon Labs
 package w_pkg
 
 import (
-	_ "embed"
 	"fmt"
 	"runtime"
 )
 
 // Root artifactory URL.
-const artifactoryUrl = "https://artifactory.silabs.net/artifactory/"
+const artifactoryUrl = "https://artifactory-local.silabs.net/artifactory/"
 
 // SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
 var globalDistroUrl = UpdateSiteRoot + "slt/distro.json"
@@ -35,16 +34,25 @@ const UpdateSiteRoot = artifactoryUrl + "studio-generic-development/"
 
 const SltUpdateSiteBaseUrl = UpdateSiteRoot + "v6/update-sites/"
 
-// Embed slt_default_daily.ini and slt_default_unstable.ini as Go embedded files.
-//
-//go:embed slt_default_daily.ini
-var sltDefaultDailyIniContent string
+// CreateSltIniContent builds the default SLT INI file content for the given update site.
+func CreateSltIniContent(updateSite string) string {
+	updateSiteBase := SltUpdateSiteBaseUrl + updateSite + "/update_site"
+	assetsBase := UpdateSiteRoot + "v5/assets/test_not_live/assets"
+	return fmt.Sprintf(`[settings]
+simplicityInstallerUpdates = %s/archives/slt-app
+assetsManifest = %s/manifest.zip
+assetsGui = %s/gui.zip
+assetsSettings = %s/slt/settings.zip
+assetsPkgTypes = %s/slt/packages_types.json
+assetServerUri = %s
+distroUri = 
+checkUpdates = false
+`, updateSiteBase, updateSiteBase, updateSiteBase, assetsBase, assetsBase, assetsBase)
+}
 
-//go:embed slt_default_unstable.ini
-var sltDefaultUnstableIniContent string
-
-//go:embed slt_default_ai.ini
-var sltDefaulAiIniContent string
+var sltDefaultDailyIniContent = CreateSltIniContent(string(SltSiteDaily))
+var sltDefaultUnstableIniContent = CreateSltIniContent(string(SltSiteUnstable))
+var sltDefaulAiIniContent = CreateSltIniContent(string(SltSiteAi))
 
 func CreateSltUpdateSite(branch string) SltUpdateSite {
 	return SltUpdateSite(branch)

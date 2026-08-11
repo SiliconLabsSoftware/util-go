@@ -6,12 +6,14 @@ package w_dev
 
 import (
 	"bytes"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
 	"runtime"
+	"strings"
 
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"github.com/SiliconLabsSoftware/util-go/w_pkg"
@@ -41,12 +43,17 @@ func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error) {
 func (ctx *SltContext) Run(args ...string) (string, error) {
 	cmd := exec.Command(ctx.BinaryLocation(), args...)
 	cmd.Env = append(os.Environ(), "SLT_CI=true")
-	var buf bytes.Buffer
-	cmd.Stdout = io.MultiWriter(os.Stdout, &buf)
+	var stdoutBuf, stderrBuf bytes.Buffer
+	cmd.Stdout = io.MultiWriter(os.Stdout, &stdoutBuf)
+	cmd.Stderr = io.MultiWriter(os.Stderr, &stderrBuf)
 	if err := cmd.Run(); err != nil {
-		return "", err
+		combined := strings.TrimSpace(stdoutBuf.String() + "\n" + stderrBuf.String())
+		if combined != "" {
+			return "", fmt.Errorf("slt %s: %w\n%s", strings.Join(args, " "), err, combined)
+		}
+		return "", fmt.Errorf("slt %s: %w", strings.Join(args, " "), err)
 	}
-	return buf.String(), nil
+	return stdoutBuf.String(), nil
 }
 
 func (ctx *SltContext) RunAndPrintVersion() (string, error) {

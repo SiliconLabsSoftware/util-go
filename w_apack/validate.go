@@ -2,7 +2,7 @@
 Copyright © 2026 Silicon Labs
 
 ValidateApackJson checks apack.json content against the Adapter Pack Specification
-(version 2 / 3 metadata described in apack.pdf). It returns validity, a
+(version 2 / 3 metadata). It returns validity, a
 newline-separated warnings string, and an error listing hard failures.
 */
 package w_apack
@@ -11,8 +11,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"math"
+	"os"
 	"sort"
 	"strings"
 )
@@ -82,13 +82,20 @@ func (p validationProblems) err() error {
 	return errors.New(strings.Join(p, "\n"))
 }
 
-// ValidateApackJson reads JSON from r and validates it as an adapter-pack metafile
-// (regular apack.json or link-style content with a "link" array).
+// ValidateApackJson validates an adapter-pack metafile at apackJsonOrDirectoryPath
+// (a path to apack.json / apack-link.json, or a directory containing one).
+// It first checks the JSON against the Adapter Pack Specification, then loads the
+// pack with LoadAdapterPack. Load failures are hard errors (not warnings).
 // On success it returns (true, warnings, nil) where warnings is a newline-separated
 // list of non-fatal issues (empty when there are none). On failure it returns
 // (false, warnings, error) where the error message lists every problem found, one per line.
-func ValidateApackJson(r io.Reader) (bool, string, error) {
-	data, err := io.ReadAll(r)
+func ValidateApackJson(apackJsonOrDirectoryPath string) (bool, string, error) {
+	path, err := resolveApackJSONPath(apackJsonOrDirectoryPath)
+	if err != nil {
+		return false, "", fmt.Errorf("resolve apack path: %w", err)
+	}
+
+	data, err := os.ReadFile(path)
 	if err != nil {
 		return false, "", fmt.Errorf("failed to read apack JSON: %w", err)
 	}
@@ -114,6 +121,15 @@ func ValidateApackJson(r io.Reader) (bool, string, error) {
 		validateRootObject(&problems, &warnings, v)
 	default:
 		problems.add("root value must be a JSON object or a link array, got %s", jsonTypeName(root))
+	}
+
+	// After structural/spec checks, attempt a full load. Load failures are hard errors:
+	// both a returned error and isValid=false count as load failure.
+	pack, err := LoadAdapterPack(path)
+	if err != nil {
+		problems.add("load adapter pack: %v", err)
+	} else if !pack.isValid {
+		problems.add("load adapter pack: adapter pack is not valid (isValid=false)")
 	}
 
 	warnMsg := strings.Join(warnings, "\n")

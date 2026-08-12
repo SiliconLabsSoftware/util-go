@@ -25,7 +25,6 @@ See [README.md](./README.md) for package summaries, private-module setup, and re
 | `w_storage/`| Directory-backed JSON blob storage                                      |
 | `w_mcp/`    | MCP-oriented metadata types                                             |
 | `VERSION`   | Semver `X.Y.Z` (no `v` prefix); must match release tags                 |
-| `apack.pdf` | Adapter Pack Specification (source of truth for apack validation rules) |
 
 ## Development commands
 
@@ -65,7 +64,7 @@ Bump only the patch segment unless the user asks for a minor/major bump.
 
 - Match existing Go style in the package you edit (`gofmt`, copyright headers, `w_` package names).
 - Keep changes scoped to the requested package; avoid drive-by refactors across unrelated `w_*` trees.
-- For `w_apack` validation behavior, align with `apack.pdf` and existing `ValidateApackJson` contracts (`bool`, warnings string, `error`).
+- For `w_apack` validation behavior, align with the Adapter Pack Specification and existing `ValidateApackJson` contracts (`path` → `bool`, warnings string, `error`; load via `LoadAdapterPack` after structural checks — load failures are errors, not warnings).
 - Prefer extending tests next to the package (`*_test.go`) when behavior changes.
 
 ## When editing

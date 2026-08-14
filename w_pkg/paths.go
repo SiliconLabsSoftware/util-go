@@ -34,10 +34,6 @@ type SltUpdateSite struct {
 
 // Utilities to interact with the SLT.
 var (
-	SltSiteAi = SltUpdateSite{
-		Alias: "ai",
-		Path:  "internal/ai-tools-beta1",
-	}
 	SltSiteDaily = SltUpdateSite{
 		Alias: "daily",
 		Path:  "daily",
@@ -49,7 +45,6 @@ var (
 )
 
 var knownSltUpdateSites = []SltUpdateSite{
-	SltSiteAi,
 	SltSiteDaily,
 	SltSiteUnstable,
 }

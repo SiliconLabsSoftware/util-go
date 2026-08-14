@@ -76,8 +76,11 @@ func SltLocate() (*SltContext, error) {
 	return &SltContext{sltBinaryLocation: binary}, nil
 }
 
-func (ctx *SltContext) SltConfigure() error {
-	return nil
+// SltConfigure writes slt_default.ini next to the SLT binary for the given update site,
+// so subsequent SLT operations (e.g. install) use that site.
+func (ctx *SltContext) SltConfigure(updateSite w_pkg.SltUpdateSite) error {
+	sltIniFilePath := path.Join(filepath.Dir(ctx.sltBinaryLocation), "slt_default.ini")
+	return os.WriteFile(sltIniFilePath, []byte(updateSite.SltDefaultIniContent()), 0644)
 }
 
 func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {

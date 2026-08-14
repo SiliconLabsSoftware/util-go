@@ -76,7 +76,16 @@ func SltLocate() (*SltContext, error) {
 	return &SltContext{sltBinaryLocation: binary}, nil
 }
 
-func (ctx *SltContext) SltConfigure() error {
+// SltConfigure writes slt_default.ini next to the SLT binary for the given update site,
+// so subsequent SLT operations (e.g. install) use that site.
+func (ctx *SltContext) SltConfigure(updateSite w_pkg.SltUpdateSite) error {
+	sltIniFilePath := path.Join(filepath.Dir(ctx.sltBinaryLocation), "slt_default.ini")
+	err := os.WriteFile(sltIniFilePath, []byte(updateSite.SltDefaultIniContent()), 0644)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%s was programmatically rewritten and may be out of sync with the ini file downloaded from the update site. Incompatibilities are possible.\n",
+		sltIniFilePath)
 	return nil
 }
 

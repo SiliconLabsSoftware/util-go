@@ -10,13 +10,14 @@ import (
 )
 
 // Root artifactory URL.
-const artifactoryUrl = "https://artifactory-local.silabs.net/artifactory/"
+const artifactoryUrl = "https://artifactory.silabs.net/artifactory/"
+const artifactoryLocalUrl = "https://artifactory-local.silabs.net/artifactory/"
 
 // Root of studio stuff in artifactory
-const studioSiteRoot = artifactoryUrl + "studio-generic-development/"
+const studioSiteRoot = artifactoryLocalUrl + "studio-generic-development/"
 
 // Root URL for all update sites
-const sltUpdateSiteBaseUrl = studioSiteRoot + "v6/update-sites/"
+const sltUpdateSiteBaseUrl = artifactoryLocalUrl + "v6/update-sites/"
 
 // SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
 var globalDistroUrl = studioSiteRoot + "slt/distro.json"

@@ -60,13 +60,21 @@ func (ctx *SltContext) RunAndPrintVersion() (string, error) {
 	return ctx.Run("--version")
 }
 
+func sltInstallDir() (string, error) {
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(homeDir, sltInstallationLocation), nil
+}
+
 // Locates SLT binary. Returns ni for context if not found.
 func SltLocate() (*SltContext, error) {
-	homeDir, err := os.UserHomeDir()
+	destinationDirectory, err := sltInstallDir()
 	if err != nil {
 		return nil, err
 	}
-	binary := filepath.Join(homeDir, sltInstallationLocation, "slt")
+	binary := filepath.Join(destinationDirectory, "slt")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
@@ -92,11 +100,10 @@ func (ctx *SltContext) SltConfigure(updateSite w_pkg.SltUpdateSite) error {
 func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	// Installs SLT into the target directory. Returns SLT context you can use, or error.
 
-	homeDir, err := os.UserHomeDir()
+	destinationDirectory, err := sltInstallDir()
 	if err != nil {
 		return nil, err
 	}
-	destinationDirectory := filepath.Join(homeDir, sltInstallationLocation)
 	if _, err := os.Stat(destinationDirectory); os.IsNotExist(err) {
 		if err := os.MkdirAll(destinationDirectory, 0755); err != nil {
 			return nil, err
@@ -120,4 +127,14 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	}
 
 	return &SltContext{sltBinaryLocation: binary}, nil
+}
+
+// SltRemove deletes the SLT installation directory used by SltGet.
+// If the directory is already absent, this is a no-op.
+func SltRemove() error {
+	destinationDirectory, err := sltInstallDir()
+	if err != nil {
+		return err
+	}
+	return os.RemoveAll(destinationDirectory)
 }

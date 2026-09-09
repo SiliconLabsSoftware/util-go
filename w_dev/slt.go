@@ -6,6 +6,7 @@ package w_dev
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -110,8 +111,9 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 		}
 	}
 
+	sourceURL := updateSite.SltUrl()
 	downloadedZipFile := path.Join(destinationDirectory, "slt-cli.zip")
-	err = w_go.DownloadFileFromUrl(updateSite.SltUrl(), downloadedZipFile, nil, "")
+	err = w_go.DownloadFileFromUrl(sourceURL, downloadedZipFile, nil, "")
 	if err != nil {
 		return nil, err
 	}
@@ -124,6 +126,18 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	binary := path.Join(zipDir, "slt")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
+	}
+
+	infoPath := path.Join(zipDir, "slt-info.json")
+	infoJSON, err := json.MarshalIndent(map[string]string{
+		"sourceUrl":  sourceURL,
+		"updateSite": updateSite.Path,
+	}, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	if err := os.WriteFile(infoPath, append(infoJSON, '\n'), 0644); err != nil {
+		return nil, err
 	}
 
 	return &SltContext{sltBinaryLocation: binary}, nil

@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"time"
 )
 
 // DetectContentType reads the first 512 bytes of sourcefile and returns the
@@ -32,7 +33,18 @@ func DetectContentType(sourcefile string) (contentType string, buff []byte, err 
 // HttpGet performs a plain GET (no product-specific headers) and returns the
 // response body on HTTP 200. Use this for generic URLs such as distro/site JSON.
 func HttpGet(uri string) ([]byte, error) {
-	resp, err := http.Get(uri)
+	return HttpGetWithTimeout(uri, 0)
+}
+
+// HttpGetWithTimeout is like HttpGet but aborts the request if it exceeds timeout.
+// A timeout of 0 uses the default HTTP client (no explicit overall timeout).
+func HttpGetWithTimeout(uri string, timeout time.Duration) ([]byte, error) {
+	client := http.DefaultClient
+	if timeout > 0 {
+		client = &http.Client{Timeout: timeout}
+	}
+
+	resp, err := client.Get(uri)
 	if err != nil {
 		return nil, err
 	}

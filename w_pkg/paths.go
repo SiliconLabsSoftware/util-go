@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"sort"
 	"sync"
+	"time"
 
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
@@ -62,9 +63,10 @@ var (
 
 // LoadAdditionalUpdateSiteAliases downloads JSON from url (object of string alias → path)
 // and stores it as additional update-site aliases used by GetUpdateSite and AdditionalUpdateSites.
-// On failure the previously loaded additional aliases are cleared and the error is returned.
-func LoadAdditionalUpdateSiteAliases(url string) error {
-	body, err := w_go.HttpGet(url)
+// The download is aborted if it exceeds timeout. On failure the previously loaded additional
+// aliases are cleared and the error is returned.
+func LoadAdditionalUpdateSiteAliases(url string, timeout time.Duration) error {
+	body, err := w_go.HttpGetWithTimeout(url, timeout)
 	if err != nil {
 		clearAdditionalUpdateSiteAliases()
 		return err

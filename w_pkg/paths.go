@@ -61,6 +61,13 @@ func GetUpdateSite(alias string) SltUpdateSite {
 	return CreateSltUpdateSite(alias)
 }
 
+// KnownUpdateSites returns a copy of the built-in SLT update site aliases.
+func KnownUpdateSites() []SltUpdateSite {
+	out := make([]SltUpdateSite, len(knownSltUpdateSites))
+	copy(out, knownSltUpdateSites)
+	return out
+}
+
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
 func CreateSltIniContent(updateSite SltUpdateSite) string {
 	updateSiteBase := sltUpdateSiteBaseUrl + updateSite.Path + "/update_site"

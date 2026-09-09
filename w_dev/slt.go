@@ -6,6 +6,7 @@ package w_dev
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -21,9 +22,16 @@ import (
 
 // This is where this logic will install slt, relative to your home directory.
 const sltInstallationLocation = ".silabs/.slt/"
+const sltInfoFileName = "slt-info.json"
 
 type SltContext struct {
 	sltBinaryLocation string
+}
+
+// SltInstallInfo records how the local SLT binary was installed (see slt-info.json).
+type SltInstallInfo struct {
+	SourceURL  string `json:"sourceUrl"`
+	UpdateSite string `json:"updateSite"`
 }
 
 func (ctx *SltContext) BinaryLocation() string {
@@ -58,6 +66,32 @@ func (ctx *SltContext) Run(args ...string) (string, error) {
 
 func (ctx *SltContext) RunAndPrintVersion() (string, error) {
 	return ctx.Run("--version")
+}
+
+func (ctx *SltContext) sltInfoFilePath() string {
+	return filepath.Join(filepath.Dir(ctx.sltBinaryLocation), sltInfoFileName)
+}
+
+// ReadInstallInfo reads slt-info.json from the directory containing the SLT binary.
+func (ctx *SltContext) ReadInstallInfo() (SltInstallInfo, error) {
+	var info SltInstallInfo
+	data, err := os.ReadFile(ctx.sltInfoFilePath())
+	if err != nil {
+		return info, err
+	}
+	if err := json.Unmarshal(data, &info); err != nil {
+		return info, err
+	}
+	return info, nil
+}
+
+func writeSltInstallInfo(installDir string, info SltInstallInfo) error {
+	infoJSON, err := json.MarshalIndent(info, "", "  ")
+	if err != nil {
+		return err
+	}
+	infoPath := path.Join(installDir, sltInfoFileName)
+	return os.WriteFile(infoPath, append(infoJSON, '\n'), 0644)
 }
 
 func sltInstallDir() (string, error) {
@@ -110,8 +144,9 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 		}
 	}
 
+	sourceURL := updateSite.SltUrl()
 	downloadedZipFile := path.Join(destinationDirectory, "slt-cli.zip")
-	err = w_go.DownloadFileFromUrl(updateSite.SltUrl(), downloadedZipFile, nil, "")
+	err = w_go.DownloadFileFromUrl(sourceURL, downloadedZipFile, nil, "")
 	if err != nil {
 		return nil, err
 	}
@@ -124,6 +159,13 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error) {
 	binary := path.Join(zipDir, "slt")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
+	}
+
+	if err := writeSltInstallInfo(zipDir, SltInstallInfo{
+		SourceURL:  sourceURL,
+		UpdateSite: updateSite.Path,
+	}); err != nil {
+		return nil, err
 	}
 
 	return &SltContext{sltBinaryLocation: binary}, nil

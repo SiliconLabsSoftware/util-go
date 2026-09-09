@@ -88,20 +88,29 @@ func clearAdditionalUpdateSiteAliases() {
 	additionalSltUpdateSites = map[string]string{}
 }
 
-// GetUpdateSite returns the known update site with the given alias.
+// LookupUpdateSite returns the known update site with the given alias and true if found.
 // Lookup order: built-in aliases, then additional aliases from LoadAdditionalUpdateSiteAliases.
-// If no known site matches, a new site is created using alias for both Alias and Path.
-func GetUpdateSite(alias string) SltUpdateSite {
+func LookupUpdateSite(alias string) (SltUpdateSite, bool) {
 	for _, site := range knownSltUpdateSites {
 		if site.Alias == alias {
-			return site
+			return site, true
 		}
 	}
 	additionalSltUpdateSitesMu.RLock()
 	path, ok := additionalSltUpdateSites[alias]
 	additionalSltUpdateSitesMu.RUnlock()
 	if ok {
-		return SltUpdateSite{Alias: alias, Path: path}
+		return SltUpdateSite{Alias: alias, Path: path}, true
+	}
+	return SltUpdateSite{}, false
+}
+
+// GetUpdateSite returns the known update site with the given alias.
+// Lookup order: built-in aliases, then additional aliases from LoadAdditionalUpdateSiteAliases.
+// If no known site matches, a new site is created using alias for both Alias and Path.
+func GetUpdateSite(alias string) SltUpdateSite {
+	if site, ok := LookupUpdateSite(alias); ok {
+		return site
 	}
 	return CreateSltUpdateSite(alias)
 }

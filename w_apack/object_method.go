@@ -156,3 +156,42 @@ func (ap *AdapterPack) FindFunctionByName(name string) (ApackFunction, *AdapterP
 	}
 	return ApackFunction{}, nil, false
 }
+
+// Directory returns the registered adapter-pack directory path.
+func (r RegisteredAdapterPack) Directory() string {
+	return r.directory
+}
+
+// AdapterPack returns the loaded pack, or nil when loading did not succeed.
+func (r RegisteredAdapterPack) AdapterPack() *AdapterPack {
+	return r.adapterPack
+}
+
+// State returns the load outcome for this registered directory.
+func (r RegisteredAdapterPack) State() AdapterPackLoadState {
+	return r.state
+}
+
+// LoadError returns the load error when State is load_failure; otherwise nil.
+func (r RegisteredAdapterPack) LoadError() error {
+	return r.loadError
+}
+
+// Packs returns the registered adapter packs in this loaded registry.
+func (lr LoadedRegistry) Packs() []RegisteredAdapterPack {
+	return lr.packs
+}
+
+// FindFunctionByName searches successfully loaded packs (including linked packs) for name.
+func (lr LoadedRegistry) FindFunctionByName(name string) (ApackFunction, *AdapterPack, bool) {
+	for i := range lr.packs {
+		pack := &lr.packs[i]
+		if pack.state != AdapterPackLoadStateLoadSuccess || pack.adapterPack == nil {
+			continue
+		}
+		if fn, ap, found := pack.adapterPack.FindFunctionByName(name); found {
+			return fn, ap, true
+		}
+	}
+	return ApackFunction{}, nil, false
+}

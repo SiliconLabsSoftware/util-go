@@ -6,6 +6,7 @@ Registry functionality.
 package w_apack
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -17,6 +18,231 @@ import (
 
 const apackJSONFilename = "apack.json"
 const apackJSONLinkFilename = "apack-link.json"
+const apackRegistryDirName = ".silabs"
+const apackRegistryFilename = "apack-registry.json"
+const defaultRegistryRelativeDir = "slt/installs/archive"
+
+// registryFilePath returns the path to ~/.silabs/apack-registry.json.
+func registryFilePath() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", fmt.Errorf("resolve home directory: %w", err)
+	}
+	return filepath.Join(home, apackRegistryDirName, apackRegistryFilename), nil
+}
+
+// defaultRegistryDirectory returns ~/.silabs/slt/installs/archive.
+func defaultRegistryDirectory() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", fmt.Errorf("resolve home directory: %w", err)
+	}
+	return filepath.Join(home, apackRegistryDirName, defaultRegistryRelativeDir), nil
+}
+
+// LoadRegisteredDirectory attempts to load an adapter pack from directory and
+// returns a RegisteredAdapterPack with state and loadError set accordingly.
+func LoadRegisteredDirectory(directory string) RegisteredAdapterPack {
+	registered := RegisteredAdapterPack{
+		directory: directory,
+		state:     AdapterPackLoadStateNotLoaded,
+	}
+
+	pack, err := LoadAdapterPack(directory)
+	if err != nil {
+		registered.state = AdapterPackLoadStateLoadFailure
+		registered.loadError = err
+		return registered
+	}
+
+	registered.state = AdapterPackLoadStateLoadSuccess
+	registered.adapterPack = &pack
+	return registered
+}
+
+// LoadedRegistryFromDirectory builds a LoadedRegistry containing a single
+// RegisteredAdapterPack loaded from directory (success or failure).
+func LoadedRegistryFromDirectory(directory string) LoadedRegistry {
+	return LoadedRegistry{
+		packs: []RegisteredAdapterPack{LoadRegisteredDirectory(directory)},
+	}
+}
+
+// LoadRegistry reads ~/.silabs/apack-registry.json (a JSON array of directory paths)
+// and loads each entry via LoadRegisteredDirectory. If the file does not exist, it is
+// created with a single default entry (~/.silabs/slt/installs/archive) and then loaded.
+// Invalid JSON or other read failures return an error.
+func LoadRegistry() (LoadedRegistry, error) {
+	path, err := registryFilePath()
+	if err != nil {
+		return LoadedRegistry{}, err
+	}
+	return loadRegistryFromFile(path)
+}
+
+// ListRegistryDirectories returns the directory paths stored in ~/.silabs/apack-registry.json
+// without loading adapter packs. If the file does not exist, returns the default path
+// ~/.silabs/slt/installs/archive (without creating the file).
+func ListRegistryDirectories() ([]string, error) {
+	path, err := registryFilePath()
+	if err != nil {
+		return nil, err
+	}
+	return readRegistryDirectories(path)
+}
+
+// AddRegistryDirectory appends directory to ~/.silabs/apack-registry.json if it is not
+// already listed. Returns true when the path was added, false when it was already present.
+func AddRegistryDirectory(directory string) (bool, error) {
+	path, err := registryFilePath()
+	if err != nil {
+		return false, err
+	}
+	return addRegistryDirectory(path, directory)
+}
+
+// RemoveRegistryDirectory removes directory from ~/.silabs/apack-registry.json if present.
+// Returns true when the path was removed, false when it was not listed.
+func RemoveRegistryDirectory(directory string) (bool, error) {
+	path, err := registryFilePath()
+	if err != nil {
+		return false, err
+	}
+	return removeRegistryDirectory(path, directory)
+}
+
+func loadRegistryFromFile(path string) (LoadedRegistry, error) {
+	directories, err := readRegistryDirectories(path)
+	if err != nil {
+		return LoadedRegistry{}, err
+	}
+	if err := materializeRegistryFileIfMissing(path, directories); err != nil {
+		return LoadedRegistry{}, err
+	}
+
+	registry := LoadedRegistry{
+		packs: make([]RegisteredAdapterPack, 0, len(directories)),
+	}
+	for _, directory := range directories {
+		registry.packs = append(registry.packs, LoadRegisteredDirectory(directory))
+	}
+	return registry, nil
+}
+
+func readRegistryDirectories(path string) ([]string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return missingRegistryDirectories(path)
+		}
+		return nil, fmt.Errorf("read %s: %w", path, err)
+	}
+
+	var directories []string
+	if err := json.Unmarshal(data, &directories); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	if directories == nil {
+		directories = []string{}
+	}
+	return directories, nil
+}
+
+// missingRegistryDirectories returns the implicit default registry contents when
+// path is the real ~/.silabs/apack-registry.json and that file is absent. Other
+// missing paths (e.g. tests) are treated as an empty list.
+func missingRegistryDirectories(path string) ([]string, error) {
+	registryPath, err := registryFilePath()
+	if err != nil {
+		return nil, err
+	}
+	if path != registryPath {
+		return []string{}, nil
+	}
+	defaultDir, err := defaultRegistryDirectory()
+	if err != nil {
+		return nil, err
+	}
+	return []string{defaultDir}, nil
+}
+
+// materializeRegistryFileIfMissing creates the real registry JSON file when it is
+// missing, writing directories (typically the default archive path). Non-registry
+// paths are left untouched so tests can use temporary missing files.
+func materializeRegistryFileIfMissing(path string, directories []string) error {
+	if _, err := os.Stat(path); err == nil {
+		return nil
+	} else if !os.IsNotExist(err) {
+		return fmt.Errorf("stat %s: %w", path, err)
+	}
+
+	registryPath, err := registryFilePath()
+	if err != nil {
+		return err
+	}
+	if path != registryPath {
+		return nil
+	}
+	return writeRegistryDirectories(path, directories)
+}
+
+func writeRegistryDirectories(path string, directories []string) error {
+	if directories == nil {
+		directories = []string{}
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return fmt.Errorf("create registry directory %s: %w", filepath.Dir(path), err)
+	}
+	data, err := json.MarshalIndent(directories, "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode registry: %w", err)
+	}
+	data = append(data, '\n')
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		return fmt.Errorf("write %s: %w", path, err)
+	}
+	return nil
+}
+
+func addRegistryDirectory(path, directory string) (bool, error) {
+	directories, err := readRegistryDirectories(path)
+	if err != nil {
+		return false, err
+	}
+	for _, existing := range directories {
+		if existing == directory {
+			return false, nil
+		}
+	}
+	directories = append(directories, directory)
+	if err := writeRegistryDirectories(path, directories); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+func removeRegistryDirectory(path, directory string) (bool, error) {
+	directories, err := readRegistryDirectories(path)
+	if err != nil {
+		return false, err
+	}
+	next := make([]string, 0, len(directories))
+	removed := false
+	for _, existing := range directories {
+		if existing == directory {
+			removed = true
+			continue
+		}
+		next = append(next, existing)
+	}
+	if !removed {
+		return false, nil
+	}
+	if err := writeRegistryDirectories(path, next); err != nil {
+		return false, err
+	}
+	return true, nil
+}
 
 // LoadAdapterPack resolves apackJsonOrDirectoryPath to an apack.json file (either
 // the path to that file, or directory containing apack.json), validates JSON, loads

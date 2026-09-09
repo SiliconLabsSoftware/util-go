@@ -44,8 +44,31 @@ type AdapterPack struct {
 	tests       []ApackTest
 }
 
+// AdapterPackLoadState is the load outcome for a registered adapter pack directory.
+type AdapterPackLoadState int
+
+const (
+	AdapterPackLoadStateNotLoaded   AdapterPackLoadState = iota // not_loaded
+	AdapterPackLoadStateLoadSuccess                             // load_success
+	AdapterPackLoadStateLoadFailure                             // load_failure
+)
+
+// RegisteredAdapterPack is a known adapter-pack directory and the result of attempting to load it.
+type RegisteredAdapterPack struct {
+	directory   string               // Path to the adapter pack directory.
+	adapterPack *AdapterPack         // Loaded pack when state is load_success; nil otherwise.
+	state       AdapterPackLoadState // not_loaded, load_success, or load_failure.
+	loadError   error                // Load error when state is load_failure; nil otherwise.
+}
+
 type AdapterPackRegistry struct {
 	apacks []AdapterPack // All loaded toplevel adapter packs. This does not include linked apacks. Just the ones that were explicitely loaded.
+}
+
+// LoadedRegistry is the result of reading ~/.silabs/apack-registry.json and loading each listed directory.
+// If that file is missing, LoadRegistry creates it with a single default entry (~/.silabs/slt/installs/archive).
+type LoadedRegistry struct {
+	packs []RegisteredAdapterPack
 }
 
 // Parsed apack.json root as gjson.Result for unstructured access (Query with .Get, etc.).

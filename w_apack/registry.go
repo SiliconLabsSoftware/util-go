@@ -3,6 +3,7 @@ Copyright © 2026 Silicon Labs
 
 Registry functionality.
 */
+
 package w_apack
 
 import (

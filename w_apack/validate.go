@@ -5,6 +5,7 @@ ValidateApackJson checks apack.json content against the Adapter Pack Specificati
 (version 2 / 3 metadata). It returns validity, a
 newline-separated warnings string, and an error listing hard failures.
 */
+
 package w_apack
 
 import (

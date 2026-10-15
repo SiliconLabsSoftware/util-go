@@ -4,6 +4,7 @@ Author: timotej.ecimovic@silabs.com
 */
 
 // This file contains the toplevel API for reading in the PCAPNG data.
+
 package w_pcapng
 
 import (

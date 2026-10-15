@@ -3,6 +3,7 @@ Copyright © 2026 Silicon Labs
 
 Package w_apack defines types for the APACK object model.
 */
+
 package w_apack
 
 import (

@@ -3,6 +3,7 @@ Copyright © 2026 Silicon Labs
 
 Tests for adapter pack registry loading.
 */
+
 package w_apack
 
 import (

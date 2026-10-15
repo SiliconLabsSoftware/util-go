@@ -1,6 +1,7 @@
 /*
 Copyright © 2023 Silicon Labs
 */
+
 package w_go
 
 import (

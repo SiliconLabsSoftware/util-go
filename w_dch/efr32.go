@@ -1,6 +1,7 @@
 /*
 Copyright © 2025 Silicon Labs
 */
+
 package w_dch
 
 import (

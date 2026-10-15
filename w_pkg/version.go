@@ -1,6 +1,7 @@
 /*
 Copyright © 2025 Silicon Labs
 */
+
 package w_pkg
 
 import "github.com/Masterminds/semver/v3"

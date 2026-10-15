@@ -4,6 +4,7 @@ Author: timotej.ecimovic@silabs.com
 
 This package is used to read and write ISD files.
 */
+
 package w_isd
 
 import (

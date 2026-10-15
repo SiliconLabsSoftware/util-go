@@ -4,6 +4,7 @@ Author: timotej.ecimovic@silabs.com
 */
 
 // Options are what can be attached to the messages in blocks
+
 package w_pcapng
 
 import "bytes"

@@ -8,6 +8,7 @@ Typical flow: ParseCommandLine (or (*ApackFunction).Command) for the executable 
 into executable.{...}) and argument slice; (*AdapterPack).Run* resolves the referent via
 executables[].exe inside the pack, then calls one of the ExecuteProgram* functions.
 */
+
 package w_apack
 
 import (

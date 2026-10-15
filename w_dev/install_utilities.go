@@ -2,6 +2,7 @@
 Copyright © 2026 Silicon Labs
 Author: timotej.ecimovic@silabs.com
 */
+
 package w_dev
 
 import (

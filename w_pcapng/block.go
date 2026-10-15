@@ -4,6 +4,7 @@ Author: timotej.ecimovic@silabs.com
 */
 
 // Block is one individual part of the stream.
+
 package w_pcapng
 
 type PcapngBlock struct {

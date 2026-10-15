@@ -5,6 +5,7 @@ Tests ported from wing-daemon test/adapter-pack.test.js:
   - parserTests table (parseCommandLine expectations on args)
   - "Negative groupings" test expecting an error
 */
+
 package w_apack
 
 import (

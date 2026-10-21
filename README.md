@@ -30,7 +30,7 @@ import "github.com/SiliconLabsSoftware/util-go/w_pkg"
 
 ## API reference
 
-Per-package Markdown API docs (generated from Go comments) are in [`docs/api/`](./docs/api/). Regenerate with `./scripts/generate-api-docs.sh` or the [`create-api-docs`](./skills/create-api-docs) skill.
+Per-package Markdown API docs (generated from Go comments) are in [`docs/api/`](./docs/api/). Regenerate them from the all-go workspace with `./g api-docs`.
 
 ## Packages
 

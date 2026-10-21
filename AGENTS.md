@@ -26,7 +26,6 @@ See [README.md](./README.md) for package summaries, private-module setup, and re
 | `w_mcp/`    | MCP-oriented metadata types                                             |
 | `VERSION`   | Semver `X.Y.Z` (no `v` prefix); must match release tags                 |
 | `docs/api/` | Generated Markdown API reference (GitHub-readable; do not hand-edit)    |
-| `skills/create-api-docs/` | Project skill to regenerate `docs/api/` (symlinked from `.cursor/skills/`) |
 
 ## API documentation (keep in sync)
 
@@ -34,11 +33,7 @@ API reference for this private module lives in committed Markdown under [`docs/a
 
 **Source of truth:** exported symbols and comments in each `w_*` package. Prefer a `doc.go` with a `// Package …` overview per package.
 
-**How to regenerate:** run the project skill **`create-api-docs`** ([`skills/create-api-docs`](./skills/create-api-docs); Cursor discovers it via `.cursor/skills/create-api-docs` → symlink), or from the repo root:
-
-```bash
-./scripts/generate-api-docs.sh
-```
+**How to regenerate:** from the all-go workspace root, run `./g api-docs`, or ask an agent to run the `create-api-docs` skill in that workspace. That command rewrites `docs/api/` for every library in `entities.json`, including this one.
 
 **When agents change exported API** (new/renamed/removed exported types, funcs, methods, or meaningful doc comment changes): regenerate `docs/api/` in the same change set so GitHub stays in sync. Do not hand-edit generated `docs/api/*.md` files.
 
@@ -87,5 +82,5 @@ Bump only the patch segment unless the user asks for a minor/major bump.
 
 - Library API changes affect many consumers — prefer additive, backward-compatible changes.
 - After behavioral changes, run `go test` for the touched package at minimum (`go test ./w_apack/`, etc.).
-- After exported API or public doc-comment changes, regenerate [`docs/api/`](./docs/api/) (`./scripts/generate-api-docs.sh` or the `create-api-docs` skill).
+- After exported API or public doc-comment changes, regenerate [`docs/api/`](./docs/api/) from the all-go workspace with `./g api-docs`.
 - Do not commit `go.work` / local replace hacks into this module; consumers use workspaces.

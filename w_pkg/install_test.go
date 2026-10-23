@@ -8,11 +8,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"io"
 	"net/url"
 	"os"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"testing"
 
 	"github.com/stretchr/testify/assert"

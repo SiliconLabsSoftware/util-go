@@ -1,9 +1,10 @@
+//go:build windows
+
 /*
 Copyright © 2026 Silicon Labs
 
 Detached child process attributes on Windows (ported from Node child_process spawn detached).
 */
-//go:build windows
 
 package w_apack
 

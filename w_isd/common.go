@@ -10,9 +10,9 @@ package w_isd
 import (
 	"bufio"
 	"errors"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"os"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"strconv"
 	"strings"
 )

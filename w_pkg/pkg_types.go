@@ -6,9 +6,9 @@ package w_pkg
 
 import (
 	"fmt"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"os"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"slices"
 )
 

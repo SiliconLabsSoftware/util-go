@@ -1,6 +1,7 @@
 # util-go
 
 [![Go](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/go.yml/badge.svg)](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/go.yml)
+[![Security Scan](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/trufflehog.yml/badge.svg)](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/trufflehog.yml)
 
 Shared Go libraries for Silicon Labs wireless tooling (SLT, package distribution, Network Analyzer–related capture formats, and supporting utilities). This repository is a **single Go module** with multiple importable packages. Package names use the `w_` prefix.
 

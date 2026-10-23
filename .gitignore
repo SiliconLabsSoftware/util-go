@@ -1,2 +1,27 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test / coverage
+*.test
+*.out
+coverage.*
+*.coverprofile
+
+# Go workspace (local only; do not publish)
+go.work
+go.work.sum
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
 .DS_Store
+
+# Local tooling
 .tools/

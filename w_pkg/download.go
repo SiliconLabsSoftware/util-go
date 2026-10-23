@@ -6,11 +6,11 @@ package w_pkg
 
 import (
 	"fmt"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"strings"
 )
 

@@ -7,9 +7,9 @@ package w_pkg
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"net/url"
 	"os"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"sort"
 	"sync"
 )

@@ -11,12 +11,12 @@ import (
 	"path/filepath"
 
 	"fmt"
-	"io"
-	"os"
-	"runtime"
 	"github.com/SiliconLabsSoftware/util-go/w_dch"
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"github.com/SiliconLabsSoftware/util-go/w_isd"
+	"io"
+	"os"
+	"runtime"
 	"strconv"
 	"strings"
 )

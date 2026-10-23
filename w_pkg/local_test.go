@@ -7,9 +7,9 @@ package w_pkg
 import (
 	"errors"
 	"fmt"
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"os"
 	"path/filepath"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"strings"
 	"testing"
 

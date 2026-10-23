@@ -1,6 +1,7 @@
 # util-go
 
 [![Go](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/go.yml/badge.svg)](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/go.yml)
+[![Security Scan](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/trufflehog.yml/badge.svg)](https://github.com/SiliconLabsSoftware/util-go/actions/workflows/trufflehog.yml)
 
 Shared Go libraries for Silicon Labs wireless tooling (SLT, package distribution, Network Analyzer–related capture formats, and supporting utilities). This repository is a **single Go module** with multiple importable packages. Package names use the `w_` prefix.
 
@@ -80,6 +81,10 @@ Releases are created by the [`release`](.github/workflows/release.yml) workflow 
 
 The current version recorded in `VERSION` is the source of truth for what tag you must push next.
 
+## Contributing
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Community behaviour is governed by the [Code of Conduct](./CODE_OF_CONDUCT.md). Contributors must sign the [CLA](./CLA.md).
+
 ## License
 
-There is no repository-root `LICENSE` file; Go sources carry Silicon Labs copyright notices in their headers.
+Licensed under the [Apache License 2.0](./LICENSE.md). Source file headers may also carry Silicon Labs copyright notices.

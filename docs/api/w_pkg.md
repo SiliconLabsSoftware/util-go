@@ -640,7 +640,7 @@ func InstallDownloadedPackage(pkg *WingPackage, downloadFile string, forceClean 
 func InstallPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions, siteArray []*WingSite, localInfo *WingLocalInfo, installPkg *WingPackage) (*WingLocalPackage, error)
 ```
 
-InstallPackage \- the new implementation for package installation implemented according to SLT Archive Pkgs distribution requirements: https://confluence.silabs.com/display/SS/SLT+Archive+Packages+Distribution
+InstallPackage \- the new implementation for package installation implemented according to SLT Archive Pkgs distribution requirements.
 
 <a name="RemovePackage"></a>
 ### func [RemovePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L225>)

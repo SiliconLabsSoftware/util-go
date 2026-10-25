@@ -34,7 +34,7 @@ func installContentPath(p *WingLocalPackage) string {
 }
 
 // InstallPackage - the new implementation for package installation
-// implemented according to SLT Archive Pkgs distribution requirements: https://confluence.silabs.com/display/SS/SLT+Archive+Packages+Distribution
+// implemented according to SLT Archive Pkgs distribution requirements.
 func InstallPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions,
 	siteArray []*WingSite, localInfo *WingLocalInfo, installPkg *WingPackage) (*WingLocalPackage, error) {
 	var err error

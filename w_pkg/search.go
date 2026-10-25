@@ -88,7 +88,7 @@ func SearchClosestPackageWithOverride(id string,
 					//exact version match - return it
 					return pkg, nil
 				} else if searchParams.useTilda {
-					//serch via compatibility format https://confluence.silabs.com/display/SS/SLT+Lock+and+Recipe+Files#SLTLockandRecipeFiles-versionCompatibilityVersionCompatibilityFormat
+					//search via the version compatibility format
 					if pkg.Version == "" && latestPkg == nil {
 						//pick the latest as most comptible for now
 						latestPkg = pkg
@@ -192,7 +192,7 @@ func SearchClosestCompositePackage(id string, version string, siteArray []*WingS
 					//exact version match - return it
 					return group, nil
 				} else if searchParams.useTilda {
-					//serch via compatibility format https://confluence.silabs.com/display/SS/SLT+Lock+and+Recipe+Files#SLTLockandRecipeFiles-versionCompatibilityVersionCompatibilityFormat
+					//search via the version compatibility format
 					if group.Version == "" && latestGroup.Id == "" {
 						//pick the latest as most comptible for now
 						latestGroup = group

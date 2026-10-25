@@ -28,8 +28,7 @@ jobs:
         with:
           client-id: ${{ vars.SILABS_ENT_READ_REPOS_CLIENT_ID }}
           private-key: ${{ secrets.SILABS_ENT_READ_REPOS_KEY }}
-          owner: SiliconLabsInternal
-          repositories: contributor-license-agreements
+          owner: SiliconLabsSoftware
 
       - name: ✍️ CLA Assistant
         uses: SiliconLabsSoftware/action-cla-assistant@silabs_flavour_v2

@@ -26,8 +26,8 @@ jobs:
         uses: actions/create-github-app-token@v3
         id: app-token
         with:
-          client-id: ${{ vars.SILABS_SVC_DEVOPS_GITHUB_APP_ID }}
-          private-key: ${{ secrets.SILABS_SVC_DEVOPS_GITHUB_PRIVATE_KEY }}
+          client-id: ${{ vars.SILABS_ENT_READ_REPOS_CLIENT_ID }}
+          private-key: ${{ secrets.SILABS_ENT_READ_REPOS_KEY }}
           owner: SiliconLabsInternal
           repositories: contributor-license-agreements
 

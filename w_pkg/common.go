@@ -19,7 +19,8 @@ import (
 //	          - user will still be allowed to proceed, with with ample warnings that they are running an old version and results will be unpredictable.
 const PackageLibraryFeatureLevel = 3
 
-var rootDistroUrl = wingDistroUrl
+// rootDistroUrl is selected by InitPaths (the Wing distro) and by the Set*DistroUrl functions.
+var rootDistroUrl string
 
 var downloadCacheDirectory string = ""
 
@@ -73,15 +74,15 @@ func GetRootDistroUrl() string {
 }
 
 func SetGlobalDistroUrl() {
-	rootDistroUrl = globalDistroUrl
+	rootDistroUrl = pathValues["globalDistroUrl"]
 }
 
 func SetWingDistroUrl() {
-	rootDistroUrl = wingDistroUrl
+	rootDistroUrl = pathValues["wingDistroUrl"]
 }
 
 func SetArchDistroUrl() {
-	rootDistroUrl = archDistroUrl
+	rootDistroUrl = pathValues["archDistroUrl"]
 }
 
 func SetRootDistroUrl(url string) {

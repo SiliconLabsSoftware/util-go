@@ -17,6 +17,7 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [func DownloadAndInstallGroup\(groupId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions\) error](<#DownloadAndInstallGroup>)
 - [func DownloadCacheDirectory\(\) string](<#DownloadCacheDirectory>)
 - [func GetRootDistroUrl\(\) string](<#GetRootDistroUrl>)
+- [func InitPaths\(values map\[string\]string\)](<#InitPaths>)
 - [func LoadAdditionalUpdateSiteAliases\(url string, timeout time.Duration\) error](<#LoadAdditionalUpdateSiteAliases>)
 - [func LocalJsonFile\(\) string](<#LocalJsonFile>)
 - [func PathAddition\(\) \(string, error\)](<#PathAddition>)
@@ -157,7 +158,7 @@ func DownloadAndInstallGroup(groupId string, version string, forceClean bool, re
 
 
 <a name="DownloadCacheDirectory"></a>
-## func [DownloadCacheDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L56>)
+## func [DownloadCacheDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L57>)
 
 ```go
 func DownloadCacheDirectory() string
@@ -166,13 +167,22 @@ func DownloadCacheDirectory() string
 
 
 <a name="GetRootDistroUrl"></a>
-## func [GetRootDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L71>)
+## func [GetRootDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L72>)
 
 ```go
 func GetRootDistroUrl() string
 ```
 
 
+
+<a name="InitPaths"></a>
+## func [InitPaths](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L28>)
+
+```go
+func InitPaths(values map[string]string)
+```
+
+InitPaths installs the path URL registry. values is keyed by the former variable names. A nil or empty map clears the registry. The Wing distro \(wingDistroUrl\) becomes the root distro, which is what the package used to select on startup.
 
 <a name="LoadAdditionalUpdateSiteAliases"></a>
 ## func [LoadAdditionalUpdateSiteAliases](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L68>)
@@ -274,7 +284,7 @@ func RemoveAllPackages() (int, error)
 Removes all versions of a given package id matching the provided tags, and returns the packages that it removed. If tags is nil or 0 length slice,
 
 <a name="SetArchDistroUrl"></a>
-## func [SetArchDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L83>)
+## func [SetArchDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L84>)
 
 ```go
 func SetArchDistroUrl()
@@ -283,7 +293,7 @@ func SetArchDistroUrl()
 
 
 <a name="SetDownloadCacheDirectory"></a>
-## func [SetDownloadCacheDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L52>)
+## func [SetDownloadCacheDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L53>)
 
 ```go
 func SetDownloadCacheDirectory(path string)
@@ -292,7 +302,7 @@ func SetDownloadCacheDirectory(path string)
 
 
 <a name="SetGlobalDistroUrl"></a>
-## func [SetGlobalDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L75>)
+## func [SetGlobalDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L76>)
 
 ```go
 func SetGlobalDistroUrl()
@@ -301,7 +311,7 @@ func SetGlobalDistroUrl()
 
 
 <a name="SetRootDistroUrl"></a>
-## func [SetRootDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L87>)
+## func [SetRootDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L88>)
 
 ```go
 func SetRootDistroUrl(url string)
@@ -310,7 +320,7 @@ func SetRootDistroUrl(url string)
 
 
 <a name="SetWingDistroUrl"></a>
-## func [SetWingDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L79>)
+## func [SetWingDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L80>)
 
 ```go
 func SetWingDistroUrl()
@@ -328,7 +338,7 @@ func WriteLocalInfo(info *WingLocalInfo) error
 
 
 <a name="PackageByPlatform"></a>
-## type [PackageByPlatform](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L26>)
+## type [PackageByPlatform](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L27>)
 
 
 
@@ -337,7 +347,7 @@ type PackageByPlatform [](*WingPackage)
 ```
 
 <a name="PackageByPlatform.Len"></a>
-### func \(PackageByPlatform\) [Len](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L28>)
+### func \(PackageByPlatform\) [Len](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L29>)
 
 ```go
 func (a PackageByPlatform) Len() int
@@ -346,7 +356,7 @@ func (a PackageByPlatform) Len() int
 
 
 <a name="PackageByPlatform.Less"></a>
-### func \(PackageByPlatform\) [Less](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L32>)
+### func \(PackageByPlatform\) [Less](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L33>)
 
 ```go
 func (a PackageByPlatform) Less(i, j int) bool
@@ -355,7 +365,7 @@ func (a PackageByPlatform) Less(i, j int) bool
 
 
 <a name="PackageByPlatform.Swap"></a>
-### func \(PackageByPlatform\) [Swap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L29>)
+### func \(PackageByPlatform\) [Swap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L30>)
 
 ```go
 func (a PackageByPlatform) Swap(i, j int)

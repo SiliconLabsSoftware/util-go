@@ -15,24 +15,24 @@ import (
 	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
-// Root artifactory URL.
-const artifactoryUrl = "https://artifactory.silabs.net/artifactory/"
-const artifactoryLocalUrl = "https://artifactory-local.silabs.net/artifactory/"
+// pathValues holds the path URLs installed by InitPaths.
+// It stays empty until that call. Keys are the former variable names:
+// artifactoryUrl, artifactoryLocalUrl, studioSiteRoot, sltUpdateSiteBaseUrl,
+// globalDistroUrl, wingDistroUrl, and archDistroUrl.
+var pathValues = map[string]string{}
 
-// Root of studio stuff in artifactory
-const studioSiteRoot = artifactoryLocalUrl + "studio-generic-development/"
-
-// Root URL for all update sites
-const sltUpdateSiteBaseUrl = studioSiteRoot + "v6/update-sites/"
-
-// SLT overall tools distro. Switch to this via SetGlobalDistroUrl().
-var globalDistroUrl = studioSiteRoot + "slt/distro.json"
-
-// Default Wing package distro. Override with SetRootDistroUrl() or reset via SetWingDistroUrl().
-var wingDistroUrl = artifactoryUrl + "twireless-generic-frontend-artifacts/winst/main/latest/distro.json"
-
-// SW Arch team distro. Switch to this via SetArchDistroUrl().
-var archDistroUrl = artifactoryUrl + "sw-arch-generic-tools/distro.json"
+// InitPaths installs the path URL registry. values is keyed by the former
+// variable names. A nil or empty map clears the registry.
+// The Wing distro (wingDistroUrl) becomes the root distro, which is what the
+// package used to select on startup.
+func InitPaths(values map[string]string) {
+	next := make(map[string]string, len(values))
+	for key, value := range values {
+		next[key] = value
+	}
+	pathValues = next
+	rootDistroUrl = pathValues["wingDistroUrl"]
+}
 
 type SltUpdateSite struct {
 	Alias string
@@ -146,8 +146,8 @@ func AdditionalUpdateSites() []SltUpdateSite {
 
 // CreateSltIniContent builds the default SLT INI file content for the given update site.
 func CreateSltIniContent(updateSite SltUpdateSite) string {
-	updateSiteBase := sltUpdateSiteBaseUrl + updateSite.Path + "/update_site"
-	assetsBase := studioSiteRoot + "v5/assets/test_not_live/assets"
+	updateSiteBase := pathValues["sltUpdateSiteBaseUrl"] + updateSite.Path + "/update_site"
+	assetsBase := pathValues["studioSiteRoot"] + "v5/assets/test_not_live/assets"
 	return fmt.Sprintf(`[settings]
 simplicityInstallerUpdates = %s/archives/slt-app
 assetsManifest = %s/manifest.zip
@@ -168,11 +168,11 @@ func CreateSltUpdateSite(branch string) SltUpdateSite {
 }
 
 func (s SltUpdateSite) SltUrl() string {
-	return fmt.Sprintf("%s%s/tools/slt/%s", sltUpdateSiteBaseUrl, s.Path, getSltZipNameForLocalPlatform())
+	return fmt.Sprintf("%s%s/tools/slt/%s", pathValues["sltUpdateSiteBaseUrl"], s.Path, getSltZipNameForLocalPlatform())
 }
 
 func (s SltUpdateSite) GuiZipUrl() string {
-	updateSiteBase := sltUpdateSiteBaseUrl + s.Path + "/update_site"
+	updateSiteBase := pathValues["sltUpdateSiteBaseUrl"] + s.Path + "/update_site"
 	return fmt.Sprintf("%s/gui.zip", updateSiteBase)
 }
 

@@ -8,6 +8,7 @@ package w_apack
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 )
 
@@ -176,7 +177,9 @@ func replaceArgs(s string, argMap ArgMap, options Options) []string {
 		expandedPositionals = append(expandedPositionals, output)
 	}
 
-	for _, k := range argKeys {
+	// Expand left to right. Map iteration order would swap the outer and inner loops
+	// of a combination such as ${array:a}${...b}.
+	for _, k := range arrayExpandOrder(output, argKeys) {
 		var expanded []string
 		subTok := []string{"${array:" + k + "}", "${..." + k + "}"}
 		for _, subT := range subTok {
@@ -199,6 +202,32 @@ func replaceArgs(s string, argMap ArgMap, options Options) []string {
 	}
 
 	return expandedPositionals
+}
+
+// arrayExpandOrder returns keys so the leftmost ${array:key} or ${...key} in s is expanded first.
+func arrayExpandOrder(s string, keys []string) []string {
+	ordered := append([]string(nil), keys...)
+	sort.SliceStable(ordered, func(i, j int) bool {
+		return arrayPlaceholderIndex(s, ordered[i]) < arrayPlaceholderIndex(s, ordered[j])
+	})
+	return ordered
+}
+
+func arrayPlaceholderIndex(s, key string) int {
+	i := strings.Index(s, "${array:"+key+"}")
+	j := strings.Index(s, "${..."+key+"}")
+	switch {
+	case i < 0 && j < 0:
+		return len(s) + 1
+	case i < 0:
+		return j
+	case j < 0:
+		return i
+	case i < j:
+		return i
+	default:
+		return j
+	}
 }
 
 func stringSliceValue(v any) ([]string, bool) {

@@ -20,6 +20,7 @@ Or ask an agent to run the `create-api-docs` skill.
 | [`w_go`](./w_go.md) | [API](./w_go.md) |
 | [`w_isd`](./w_isd.md) | [API](./w_isd.md) |
 | [`w_mcp`](./w_mcp.md) | [API](./w_mcp.md) |
+| [`w_md`](./w_md.md) | [API](./w_md.md) |
 | [`w_net`](./w_net.md) | [API](./w_net.md) |
 | [`w_pcapng`](./w_pcapng.md) | [API](./w_pcapng.md) |
 | [`w_pkg`](./w_pkg.md) | [API](./w_pkg.md) |

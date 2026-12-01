@@ -46,10 +46,11 @@ Per-package Markdown API docs (generated from Go comments) are in [`docs/api/`](
 | **`w_dev`**     | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and internal tooling.                                                                                                                             |
 | **`w_storage`** | **Directory-backed storage:** optional lock files, touch timestamps, and JSON blob storage with URL-safe keys under a single directory.                                                                                                                                                                            |
 | **`w_mcp`**     | **MCP-oriented metadata types:** structs for describing roots, tools, prompts, and resources (e.g. for documenting or generating MCP server manifests—not a full MCP protocol implementation).                                                                                                                     |
+| **`w_md`**      | **Markdown helpers:** convert PDF files to Markdown (pure Go text extraction; simple page-oriented output).                                                                                                                                                                                                      |
 
 ## Dependencies
 
-Direct module requirements include [semver](https://github.com/Masterminds/semver), [grab](https://github.com/cavaliergopher/grab), [testify](https://github.com/stretchr/testify), [multierr](https://github.com/uber-go/multierr), `golang.org/x/exp`, and `golang.org/x/term`. See [`go.mod`](go.mod) for pinned versions.
+Direct module requirements include [semver](https://github.com/Masterminds/semver), [grab](https://github.com/cavaliergopher/grab), [testify](https://github.com/stretchr/testify), [multierr](https://github.com/uber-go/multierr), [ledongthuc/pdf](https://github.com/ledongthuc/pdf), `golang.org/x/exp`, and `golang.org/x/term`. See [`go.mod`](go.mod) for pinned versions.
 
 ## Development
 

@@ -46,7 +46,7 @@ Per-package Markdown API docs (generated from Go comments) are in [`docs/api/`](
 | **`w_dev`**     | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and internal tooling.                                                                                                                             |
 | **`w_storage`** | **Directory-backed storage:** optional lock files, touch timestamps, and JSON blob storage with URL-safe keys under a single directory.                                                                                                                                                                            |
 | **`w_mcp`**     | **MCP-oriented metadata types:** structs for describing roots, tools, prompts, and resources (e.g. for documenting or generating MCP server manifests—not a full MCP protocol implementation).                                                                                                                     |
-| **`w_md`**      | **Markdown helpers:** convert PDF files to Markdown (pure Go text extraction; simple page-oriented output).                                                                                                                                                                                                      |
+| **`w_md`**      | **Markdown helpers:** convert PDF or Word (.docx) to Markdown (`FileToMarkdown` auto-detects format; pure Go).                                                                                                                                                                                                 |
 
 ## Dependencies
 

@@ -8,30 +8,105 @@ import "github.com/SiliconLabsSoftware/util-go/w_md"
 
 Package w\_md converts documents into Markdown for tooling that needs a text\-friendly representation.
 
-The initial focus is PDF → Markdown using a pure\-Go PDF reader \(no CGO\). Extracted text is plain content arranged as Markdown pages; complex layout, tables, and scanned/OCR PDFs are out of scope for this simple converter.
+Call [FileToMarkdown](<#FileToMarkdown>) \(or [FileToMarkdownFile](<#FileToMarkdownFile>)\) with an input path; the package detects PDF vs Word \(.docx\) automatically. Format\-specific helpers such as [PdfToMarkdown](<#PdfToMarkdown>) and [DocxToMarkdown](<#DocxToMarkdown>) remain available.
+
+PDF chapter/section titles are inferred from the document outline and text font sizes. DOCX headings come from Word paragraph styles \(Heading 1–6\) and outline levels. Complex layout, legacy .doc, and scanned/OCR PDFs are out of scope for this simple converter.
 
 ## Index
 
+- [func DocxFileToMarkdownFile\(src, dst string\) error](<#DocxFileToMarkdownFile>)
+- [func DocxReaderToMarkdown\(ra io.ReaderAt, size int64\) \(string, error\)](<#DocxReaderToMarkdown>)
+- [func DocxToMarkdown\(path string\) \(string, error\)](<#DocxToMarkdown>)
+- [func DocxToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#DocxToMarkdownWithOptions>)
+- [func FileToMarkdown\(path string\) \(string, error\)](<#FileToMarkdown>)
+- [func FileToMarkdownFile\(src, dst string\) error](<#FileToMarkdownFile>)
+- [func FileToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#FileToMarkdownWithOptions>)
 - [func PdfFileToMarkdownFile\(src, dst string\) error](<#PdfFileToMarkdownFile>)
 - [func PdfReaderToMarkdown\(ra io.ReaderAt, size int64\) \(string, error\)](<#PdfReaderToMarkdown>)
 - [func PdfReaderToMarkdownWithOptions\(ra io.ReaderAt, size int64, opts Options\) \(string, error\)](<#PdfReaderToMarkdownWithOptions>)
 - [func PdfToMarkdown\(path string\) \(string, error\)](<#PdfToMarkdown>)
 - [func PdfToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#PdfToMarkdownWithOptions>)
+- [type Format](<#Format>)
+  - [func DetectFormat\(path string\) \(Format, error\)](<#DetectFormat>)
+  - [func \(f Format\) String\(\) string](<#Format.String>)
 - [type Options](<#Options>)
   - [func DefaultOptions\(\) Options](<#DefaultOptions>)
 
 
+<a name="DocxFileToMarkdownFile"></a>
+## func [DocxFileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/docx.go#L51>)
+
+```go
+func DocxFileToMarkdownFile(src, dst string) error
+```
+
+DocxFileToMarkdownFile converts src .docx to Markdown and writes dst.
+
+<a name="DocxReaderToMarkdown"></a>
+## func [DocxReaderToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/docx.go#L42>)
+
+```go
+func DocxReaderToMarkdown(ra io.ReaderAt, size int64) (string, error)
+```
+
+DocxReaderToMarkdown converts a .docx accessible via ReaderAt.
+
+<a name="DocxToMarkdown"></a>
+## func [DocxToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/docx.go#L21>)
+
+```go
+func DocxToMarkdown(path string) (string, error)
+```
+
+DocxToMarkdown opens path and converts a Word .docx document to Markdown using DefaultOptions.
+
+<a name="DocxToMarkdownWithOptions"></a>
+## func [DocxToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/docx.go#L27>)
+
+```go
+func DocxToMarkdownWithOptions(path string, opts Options) (string, error)
+```
+
+DocxToMarkdownWithOptions opens path and converts a Word .docx using opts. PageHeadings is ignored for DOCX.
+
+<a name="FileToMarkdown"></a>
+## func [FileToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L14>)
+
+```go
+func FileToMarkdown(path string) (string, error)
+```
+
+FileToMarkdown converts path to Markdown, detecting whether the input is a PDF or Word \(.docx\) document. Additional formats may be added later.
+
+<a name="FileToMarkdownFile"></a>
+## func [FileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L37>)
+
+```go
+func FileToMarkdownFile(src, dst string) error
+```
+
+FileToMarkdownFile converts src to Markdown and writes dst. The input format is detected automatically \(PDF or Word .docx today\).
+
+<a name="FileToMarkdownWithOptions"></a>
+## func [FileToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L20>)
+
+```go
+func FileToMarkdownWithOptions(path string, opts Options) (string, error)
+```
+
+FileToMarkdownWithOptions converts path to Markdown using opts. Format\-specific options that do not apply are ignored.
+
 <a name="PdfFileToMarkdownFile"></a>
-## func [PdfFileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L61>)
+## func [PdfFileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L64>)
 
 ```go
 func PdfFileToMarkdownFile(src, dst string) error
 ```
 
-PdfFileToMarkdownFile converts src PDF to Markdown and writes dst.
+PdfFileToMarkdownFile converts src PDF to Markdown and writes dst. Prefer [FileToMarkdownFile](<#FileToMarkdownFile>) when the input format may vary.
 
 <a name="PdfReaderToMarkdown"></a>
-## func [PdfReaderToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L47>)
+## func [PdfReaderToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L49>)
 
 ```go
 func PdfReaderToMarkdown(ra io.ReaderAt, size int64) (string, error)
@@ -40,7 +115,7 @@ func PdfReaderToMarkdown(ra io.ReaderAt, size int64) (string, error)
 PdfReaderToMarkdown converts a PDF accessible via ReaderAt \(for example a bytes.Reader over an in\-memory PDF\) using DefaultOptions.
 
 <a name="PdfReaderToMarkdownWithOptions"></a>
-## func [PdfReaderToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L52>)
+## func [PdfReaderToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L54>)
 
 ```go
 func PdfReaderToMarkdownWithOptions(ra io.ReaderAt, size int64, opts Options) (string, error)
@@ -49,7 +124,7 @@ func PdfReaderToMarkdownWithOptions(ra io.ReaderAt, size int64, opts Options) (s
 PdfReaderToMarkdownWithOptions converts a PDF accessible via ReaderAt using opts.
 
 <a name="PdfToMarkdown"></a>
-## func [PdfToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L31>)
+## func [PdfToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L33>)
 
 ```go
 func PdfToMarkdown(path string) (string, error)
@@ -58,7 +133,7 @@ func PdfToMarkdown(path string) (string, error)
 PdfToMarkdown opens path and converts the PDF to a Markdown string using DefaultOptions.
 
 <a name="PdfToMarkdownWithOptions"></a>
-## func [PdfToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L36>)
+## func [PdfToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L38>)
 
 ```go
 func PdfToMarkdownWithOptions(path string, opts Options) (string, error)
@@ -66,26 +141,67 @@ func PdfToMarkdownWithOptions(path string, opts Options) (string, error)
 
 PdfToMarkdownWithOptions opens path and converts the PDF using opts.
 
+<a name="Format"></a>
+## type [Format](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L17>)
+
+Format identifies an input document type that w\_md can convert.
+
+```go
+type Format int
+```
+
+<a name="FormatUnknown"></a>
+
+```go
+const (
+    // FormatUnknown means the input type could not be determined.
+    FormatUnknown Format = iota
+    // FormatPDF is a Portable Document Format file.
+    FormatPDF
+    // FormatDOCX is an Office Open XML Word document (.docx).
+    FormatDOCX
+)
+```
+
+<a name="DetectFormat"></a>
+### func [DetectFormat](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L41>)
+
+```go
+func DetectFormat(path string) (Format, error)
+```
+
+DetectFormat inspects path \(extension and, when needed, file content\) and returns the document format. Unsupported or unreadable inputs yield an error.
+
+<a name="Format.String"></a>
+### func \(Format\) [String](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L28>)
+
+```go
+func (f Format) String() string
+```
+
+
+
 <a name="Options"></a>
-## type [Options](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L18-L22>)
+## type [Options](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L19-L24>)
 
 Options controls PDF → Markdown conversion.
 
 ```go
 type Options struct {
-    // PageHeadings inserts a "## Page N" heading before each non-empty page.
-    // When false, pages are separated by a blank line only.
+    // PageHeadings inserts a synthetic "## Page N" heading before each
+    // non-empty page. Disabled by default; real chapter/section titles are
+    // inferred from PDF text styles (and the document outline when present).
     PageHeadings bool
 }
 ```
 
 <a name="DefaultOptions"></a>
-### func [DefaultOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L25>)
+### func [DefaultOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/pdf.go#L27>)
 
 ```go
 func DefaultOptions() Options
 ```
 
-DefaultOptions returns the default conversion options \(page headings on\).
+DefaultOptions returns the default conversion options.
 
 Generated by [gomarkdoc](<https://github.com/princjef/gomarkdoc>)

@@ -5,6 +5,7 @@ go 1.27.0
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/cavaliergopher/grab/v3 v3.0.1
+	github.com/ledongthuc/pdf v0.0.0-20261125152515-e8918f005efa
 	github.com/stretchr/testify v1.11.1
 	github.com/tidwall/gjson v1.19.0
 	go.uber.org/multierr v1.11.0

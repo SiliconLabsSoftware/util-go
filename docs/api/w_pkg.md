@@ -17,7 +17,9 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [func DownloadAndInstallGroup\(groupId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions\) error](<#DownloadAndInstallGroup>)
 - [func DownloadCacheDirectory\(\) string](<#DownloadCacheDirectory>)
 - [func GetRootDistroUrl\(\) string](<#GetRootDistroUrl>)
+- [func InitConfiguration\(data \[\]byte\) error](<#InitConfiguration>)
 - [func InitPaths\(values map\[string\]string\)](<#InitPaths>)
+- [func InitRawConfiguration\(paths json.RawMessage\) error](<#InitRawConfiguration>)
 - [func LoadAdditionalUpdateSiteAliases\(url string, timeout time.Duration\) error](<#LoadAdditionalUpdateSiteAliases>)
 - [func LocalJsonFile\(\) string](<#LocalJsonFile>)
 - [func PathAddition\(\) \(string, error\)](<#PathAddition>)
@@ -175,6 +177,15 @@ func GetRootDistroUrl() string
 
 
 
+<a name="InitConfiguration"></a>
+## func [InitConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L16>)
+
+```go
+func InitConfiguration(data []byte) error
+```
+
+InitConfiguration installs path URLs from a combined internal configuration JSON document \(the same shape as gavel's internal\-configuration.json\). It reads the top\-level "paths" object and passes it to InitRawConfiguration. Other keys are ignored.
+
 <a name="InitPaths"></a>
 ## func [InitPaths](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L28>)
 
@@ -183,6 +194,15 @@ func InitPaths(values map[string]string)
 ```
 
 InitPaths installs the path URL registry. values is keyed by the former variable names. A nil or empty map clears the registry. The Wing distro \(wingDistroUrl\) becomes the root distro, which is what the package used to select on startup.
+
+<a name="InitRawConfiguration"></a>
+## func [InitRawConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L31>)
+
+```go
+func InitRawConfiguration(paths json.RawMessage) error
+```
+
+InitRawConfiguration installs path URLs from an already\-extracted "paths" JSON object. Callers that parse a larger configuration document once can pass the paths fragment here without re\-parsing the whole document.
 
 <a name="LoadAdditionalUpdateSiteAliases"></a>
 ## func [LoadAdditionalUpdateSiteAliases](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L68>)

@@ -103,7 +103,7 @@ func ListRegistryDirectories() ([]string, error)
 ListRegistryDirectories returns the directory paths stored in \~/.silabs/apack\-registry.json without loading adapter packs. If the file does not exist, returns the default path \~/.silabs/slt/installs/archive \(without creating the file\).
 
 <a name="ParseCommandLine"></a>
-## func [ParseCommandLine](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L28>)
+## func [ParseCommandLine](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L29>)
 
 ```go
 func ParseCommandLine(cmd string, argMap ArgMap, options Options) (executable string, args []string, err error)
@@ -335,7 +335,7 @@ type ApackTest struct {
 ```
 
 <a name="ArgMap"></a>
-## type [ArgMap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L24>)
+## type [ArgMap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L25>)
 
 ArgMap holds replacement values for $\{key\} placeholders. Values may be string or \[\]string \(for $\{array:key\} / $\{...key\} expansion\). Other types are converted with fmt.Sprint when needed.
 
@@ -391,7 +391,7 @@ func (lr LoadedRegistry) Packs() []RegisteredAdapterPack
 Packs returns the registered adapter packs in this loaded registry.
 
 <a name="Option"></a>
-## type [Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L15-L17>)
+## type [Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L16-L18>)
 
 Option holds default metadata for $\{option:name\} placeholders \(matches option\[k\].default in JS\).
 
@@ -402,7 +402,7 @@ type Option struct {
 ```
 
 <a name="Options"></a>
-## type [Options](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L20>)
+## type [Options](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/cmd.go#L21>)
 
 Options maps option keys to their definitions.
 

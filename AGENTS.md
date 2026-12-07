@@ -24,7 +24,7 @@ See [README.md](./README.md) for package summaries, private-module setup, and re
 | `w_net/`    | Local sim/discovery helpers                                             |
 | `w_storage/`| Directory-backed JSON blob storage                                      |
 | `w_mcp/`    | MCP-oriented metadata types                                             |
-| `w_md/`     | Markdown helpers (PDF / Word .docx → Markdown)                          |
+| `w_md/`     | Markdown helpers (PDF / Word .docx / Excel .xlsx → Markdown)            |
 | `VERSION`   | Semver `X.Y.Z` (no `v` prefix); must match release tags                 |
 | `docs/api/` | Generated Markdown API reference (GitHub-readable; do not hand-edit)    |
 

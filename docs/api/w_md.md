@@ -8,9 +8,9 @@ import "github.com/SiliconLabsSoftware/util-go/w_md"
 
 Package w\_md converts documents into Markdown for tooling that needs a text\-friendly representation.
 
-Call [FileToMarkdown](<#FileToMarkdown>) \(or [FileToMarkdownFile](<#FileToMarkdownFile>)\) with an input path; the package detects PDF vs Word \(.docx\) automatically. Format\-specific helpers such as [PdfToMarkdown](<#PdfToMarkdown>) and [DocxToMarkdown](<#DocxToMarkdown>) remain available.
+Call [FileToMarkdown](<#FileToMarkdown>) \(or [FileToMarkdownFile](<#FileToMarkdownFile>)\) with an input path; the package detects PDF, Word \(.docx\), and Excel \(.xlsx\) automatically. Format\-specific helpers such as [PdfToMarkdown](<#PdfToMarkdown>), [DocxToMarkdown](<#DocxToMarkdown>), and [ExcelToMarkdown](<#ExcelToMarkdown>) remain available.
 
-PDF chapter/section titles are inferred from the document outline and text font sizes. DOCX headings come from Word paragraph styles \(Heading 1–6\) and outline levels. Complex layout, legacy .doc, and scanned/OCR PDFs are out of scope for this simple converter.
+PDF chapter/section titles are inferred from the document outline and text font sizes. DOCX headings come from Word paragraph styles \(Heading 1–6\) and outline levels. Excel workbooks become per\-sheet Markdown tables. Complex layout, legacy .doc/.xls, charts, and scanned/OCR PDFs are out of scope for this simple converter.
 
 ## Index
 
@@ -18,6 +18,10 @@ PDF chapter/section titles are inferred from the document outline and text font 
 - [func DocxReaderToMarkdown\(ra io.ReaderAt, size int64\) \(string, error\)](<#DocxReaderToMarkdown>)
 - [func DocxToMarkdown\(path string\) \(string, error\)](<#DocxToMarkdown>)
 - [func DocxToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#DocxToMarkdownWithOptions>)
+- [func ExcelFileToMarkdownFile\(src, dst string\) error](<#ExcelFileToMarkdownFile>)
+- [func ExcelReaderToMarkdown\(ra io.ReaderAt, size int64\) \(string, error\)](<#ExcelReaderToMarkdown>)
+- [func ExcelToMarkdown\(path string\) \(string, error\)](<#ExcelToMarkdown>)
+- [func ExcelToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#ExcelToMarkdownWithOptions>)
 - [func FileToMarkdown\(path string\) \(string, error\)](<#FileToMarkdown>)
 - [func FileToMarkdownFile\(src, dst string\) error](<#FileToMarkdownFile>)
 - [func FileToMarkdownWithOptions\(path string, opts Options\) \(string, error\)](<#FileToMarkdownWithOptions>)
@@ -69,6 +73,42 @@ func DocxToMarkdownWithOptions(path string, opts Options) (string, error)
 
 DocxToMarkdownWithOptions opens path and converts a Word .docx using opts. PageHeadings is ignored for DOCX.
 
+<a name="ExcelFileToMarkdownFile"></a>
+## func [ExcelFileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/excel.go#L48>)
+
+```go
+func ExcelFileToMarkdownFile(src, dst string) error
+```
+
+ExcelFileToMarkdownFile converts src .xlsx to Markdown and writes dst.
+
+<a name="ExcelReaderToMarkdown"></a>
+## func [ExcelReaderToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/excel.go#L37>)
+
+```go
+func ExcelReaderToMarkdown(ra io.ReaderAt, size int64) (string, error)
+```
+
+ExcelReaderToMarkdown converts an .xlsx accessible via ReaderAt.
+
+<a name="ExcelToMarkdown"></a>
+## func [ExcelToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/excel.go#L19>)
+
+```go
+func ExcelToMarkdown(path string) (string, error)
+```
+
+ExcelToMarkdown opens path and converts an Excel .xlsx workbook to Markdown using DefaultOptions.
+
+<a name="ExcelToMarkdownWithOptions"></a>
+## func [ExcelToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/excel.go#L26>)
+
+```go
+func ExcelToMarkdownWithOptions(path string, opts Options) (string, error)
+```
+
+ExcelToMarkdownWithOptions opens path and converts an Excel .xlsx using opts. PageHeadings is ignored for Excel; each non\-empty sheet is emitted as a Markdown heading followed by a table.
+
 <a name="FileToMarkdown"></a>
 ## func [FileToMarkdown](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L14>)
 
@@ -76,16 +116,16 @@ DocxToMarkdownWithOptions opens path and converts a Word .docx using opts. PageH
 func FileToMarkdown(path string) (string, error)
 ```
 
-FileToMarkdown converts path to Markdown, detecting whether the input is a PDF or Word \(.docx\) document. Additional formats may be added later.
+FileToMarkdown converts path to Markdown, detecting whether the input is a PDF, Word \(.docx\), or Excel \(.xlsx\) document.
 
 <a name="FileToMarkdownFile"></a>
-## func [FileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L37>)
+## func [FileToMarkdownFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L39>)
 
 ```go
 func FileToMarkdownFile(src, dst string) error
 ```
 
-FileToMarkdownFile converts src to Markdown and writes dst. The input format is detected automatically \(PDF or Word .docx today\).
+FileToMarkdownFile converts src to Markdown and writes dst. The input format is detected automatically \(PDF, Word .docx, or Excel .xlsx\).
 
 <a name="FileToMarkdownWithOptions"></a>
 ## func [FileToMarkdownWithOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/convert.go#L20>)
@@ -160,11 +200,13 @@ const (
     FormatPDF
     // FormatDOCX is an Office Open XML Word document (.docx).
     FormatDOCX
+    // FormatXLSX is an Office Open XML Excel workbook (.xlsx).
+    FormatXLSX
 )
 ```
 
 <a name="DetectFormat"></a>
-### func [DetectFormat](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L41>)
+### func [DetectFormat](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L45>)
 
 ```go
 func DetectFormat(path string) (Format, error)
@@ -173,7 +215,7 @@ func DetectFormat(path string) (Format, error)
 DetectFormat inspects path \(extension and, when needed, file content\) and returns the document format. Unsupported or unreadable inputs yield an error.
 
 <a name="Format.String"></a>
-### func \(Format\) [String](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L28>)
+### func \(Format\) [String](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_md/format.go#L30>)
 
 ```go
 func (f Format) String() string

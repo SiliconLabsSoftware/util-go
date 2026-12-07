@@ -6,11 +6,13 @@ Copyright © 2026 Silicon Labs
 // text-friendly representation.
 //
 // Call [FileToMarkdown] (or [FileToMarkdownFile]) with an input path; the
-// package detects PDF vs Word (.docx) automatically. Format-specific helpers
-// such as [PdfToMarkdown] and [DocxToMarkdown] remain available.
+// package detects PDF, Word (.docx), and Excel (.xlsx) automatically.
+// Format-specific helpers such as [PdfToMarkdown], [DocxToMarkdown], and
+// [ExcelToMarkdown] remain available.
 //
 // PDF chapter/section titles are inferred from the document outline and text
 // font sizes. DOCX headings come from Word paragraph styles (Heading 1–6) and
-// outline levels. Complex layout, legacy .doc, and scanned/OCR PDFs are out of
-// scope for this simple converter.
+// outline levels. Excel workbooks become per-sheet Markdown tables. Complex
+// layout, legacy .doc/.xls, charts, and scanned/OCR PDFs are out of scope for
+// this simple converter.
 package w_md

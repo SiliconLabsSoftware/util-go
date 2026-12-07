@@ -23,6 +23,8 @@ const (
 	FormatPDF
 	// FormatDOCX is an Office Open XML Word document (.docx).
 	FormatDOCX
+	// FormatXLSX is an Office Open XML Excel workbook (.xlsx).
+	FormatXLSX
 )
 
 func (f Format) String() string {
@@ -31,6 +33,8 @@ func (f Format) String() string {
 		return "pdf"
 	case FormatDOCX:
 		return "docx"
+	case FormatXLSX:
+		return "xlsx"
 	default:
 		return "unknown"
 	}
@@ -45,8 +49,12 @@ func DetectFormat(path string) (Format, error) {
 		return FormatPDF, nil
 	case ".docx":
 		return FormatDOCX, nil
+	case ".xlsx":
+		return FormatXLSX, nil
 	case ".doc":
 		return FormatUnknown, fmt.Errorf("legacy .doc is not supported; save as .docx and retry: %s", path)
+	case ".xls":
+		return FormatUnknown, fmt.Errorf("legacy .xls is not supported; save as .xlsx and retry: %s", path)
 	}
 
 	f, err := os.Open(path)
@@ -62,25 +70,36 @@ func DetectFormat(path string) (Format, error) {
 	}
 	format := detectFormatFromHeader(hdr[:n])
 	if format == FormatUnknown {
-		return FormatUnknown, fmt.Errorf("unsupported document format for %s (supported: .pdf, .docx)", path)
+		return FormatUnknown, fmt.Errorf("unsupported document format for %s (supported: .pdf, .docx, .xlsx)", path)
 	}
-	if format == FormatDOCX {
-		if ok, err := zipContainsWordDocument(path); err != nil {
-			return FormatUnknown, err
-		} else if !ok {
-			return FormatUnknown, fmt.Errorf("zip archive is not a .docx (missing word/document.xml): %s", path)
-		}
+	if format == FormatPDF {
+		return FormatPDF, nil
 	}
-	return format, nil
+	// ZIP magic is shared by .docx and .xlsx; inspect package contents.
+	return detectOfficeZipFormat(path)
 }
 
 func detectFormatFromHeader(hdr []byte) Format {
 	if len(hdr) >= 4 && bytes.HasPrefix(hdr, []byte("%PDF")) {
 		return FormatPDF
 	}
-	// DOCX is a ZIP package (local file header magic).
+	// DOCX/XLSX are ZIP packages (local file header magic).
 	if len(hdr) >= 4 && hdr[0] == 'P' && hdr[1] == 'K' && hdr[2] == 3 && hdr[3] == 4 {
-		return FormatDOCX
+		return FormatDOCX // placeholder; callers must disambiguate via detectOfficeZipFormat
 	}
 	return FormatUnknown
+}
+
+func detectOfficeZipFormat(path string) (Format, error) {
+	if ok, err := zipContainsWordDocument(path); err != nil {
+		return FormatUnknown, err
+	} else if ok {
+		return FormatDOCX, nil
+	}
+	if ok, err := zipContainsExcelWorkbook(path); err != nil {
+		return FormatUnknown, err
+	} else if ok {
+		return FormatXLSX, nil
+	}
+	return FormatUnknown, fmt.Errorf("zip archive is neither .docx nor .xlsx: %s", path)
 }

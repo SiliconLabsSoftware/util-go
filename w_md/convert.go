@@ -10,7 +10,7 @@ import (
 )
 
 // FileToMarkdown converts path to Markdown, detecting whether the input is a
-// PDF or Word (.docx) document. Additional formats may be added later.
+// PDF, Word (.docx), or Excel (.xlsx) document.
 func FileToMarkdown(path string) (string, error) {
 	return FileToMarkdownWithOptions(path, DefaultOptions())
 }
@@ -27,13 +27,15 @@ func FileToMarkdownWithOptions(path string, opts Options) (string, error) {
 		return PdfToMarkdownWithOptions(path, opts)
 	case FormatDOCX:
 		return DocxToMarkdownWithOptions(path, opts)
+	case FormatXLSX:
+		return ExcelToMarkdownWithOptions(path, opts)
 	default:
 		return "", fmt.Errorf("unsupported document format for %s", path)
 	}
 }
 
 // FileToMarkdownFile converts src to Markdown and writes dst. The input format
-// is detected automatically (PDF or Word .docx today).
+// is detected automatically (PDF, Word .docx, or Excel .xlsx).
 func FileToMarkdownFile(src, dst string) error {
 	md, err := FileToMarkdown(src)
 	if err != nil {

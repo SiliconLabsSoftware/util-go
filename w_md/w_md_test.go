@@ -11,6 +11,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/xuri/excelize/v2"
 )
 
 func TestPdfToMarkdownSample(t *testing.T) {
@@ -204,9 +206,97 @@ func TestDetectFormatDocAndUnknown(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), ".docx") {
 		t.Fatalf("expected legacy .doc error, got %v", err)
 	}
+	_, err = DetectFormat("legacy.xls")
+	if err == nil || !strings.Contains(err.Error(), ".xlsx") {
+		t.Fatalf("expected legacy .xls error, got %v", err)
+	}
 	_, err = DetectFormat("notes.txt")
 	if err == nil {
 		t.Fatal("expected unsupported format error")
+	}
+}
+
+func TestExcelToMarkdownSample(t *testing.T) {
+	path := writeSampleXlsx(t)
+	md, err := ExcelToMarkdown(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	checks := []string{
+		"## Sheet1",
+		"| Name | Value |",
+		"| --- | --- |",
+		"| alpha | 1 |",
+		"| beta | 2 |",
+		"## Notes",
+		"| Note |",
+		"| hello |",
+	}
+	for _, want := range checks {
+		if !strings.Contains(md, want) {
+			t.Fatalf("expected %q in:\n%s", want, md)
+		}
+	}
+}
+
+func TestFileToMarkdownDetectsXlsx(t *testing.T) {
+	path := writeSampleXlsx(t)
+	md, err := FileToMarkdown(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(md, "## Sheet1") {
+		t.Fatalf("expected sheet heading, got:\n%s", md)
+	}
+}
+
+func TestDetectFormatXlsxByContent(t *testing.T) {
+	dir := t.TempDir()
+	xlsxPath := filepath.Join(dir, "book.bin")
+	src := writeSampleXlsx(t)
+	data, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(xlsxPath, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	format, err := DetectFormat(xlsxPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if format != FormatXLSX {
+		t.Fatalf("got %v, want xlsx", format)
+	}
+}
+
+func TestExcelFileToMarkdownFile(t *testing.T) {
+	src := writeSampleXlsx(t)
+	dst := filepath.Join(t.TempDir(), "out.md")
+	if err := ExcelFileToMarkdownFile(src, dst); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(got), "| alpha | 1 |") {
+		t.Fatalf("unexpected output:\n%s", got)
+	}
+}
+
+func TestExcelReaderToMarkdown(t *testing.T) {
+	src := writeSampleXlsx(t)
+	data, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	md, err := ExcelReaderToMarkdown(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(md, "## Notes") {
+		t.Fatalf("expected Notes sheet, got:\n%s", md)
 	}
 }
 
@@ -273,6 +363,50 @@ func writeSampleDocx(t *testing.T) string {
 		}
 	}
 	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func writeSampleXlsx(t *testing.T) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "sample.xlsx")
+	f := excelize.NewFile()
+	defer func() { _ = f.Close() }()
+
+	if err := f.SetSheetName("Sheet1", "Sheet1"); err != nil {
+		t.Fatal(err)
+	}
+	sheet1 := [][]any{
+		{"Name", "Value"},
+		{"alpha", 1},
+		{"beta", 2},
+	}
+	for r, row := range sheet1 {
+		for c, val := range row {
+			cell, err := excelize.CoordinatesToCellName(c+1, r+1)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := f.SetCellValue("Sheet1", cell, val); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+
+	notesIdx, err := f.NewSheet("Notes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = notesIdx
+	if err := f.SetCellValue("Notes", "A1", "Note"); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.SetCellValue("Notes", "A2", "hello"); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := f.SaveAs(path); err != nil {
 		t.Fatal(err)
 	}
 	return path

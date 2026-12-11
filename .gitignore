@@ -12,6 +12,7 @@
 *.out
 coverage.*
 *.coverprofile
+.gomodcache/
 
 # Go workspace (local only; do not publish)
 go.work

@@ -7,11 +7,14 @@ package w_pkg
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/SiliconLabsSoftware/util-go/w_go"
 	"net/url"
 	"os"
+	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
+
+	"github.com/SiliconLabsSoftware/util-go/w_go"
 )
 
 func Distro() (*WingDistro, *url.URL, error) {
@@ -68,9 +71,19 @@ func Site(siteInfo *WingSiteInfo) (*WingSite, error) {
 		return nil, err
 	}
 
-	body, err := w_go.HttpGet(siteInfo.Url)
-	if err != nil {
-		return nil, err
+	var body []byte
+	if siteUrl.Scheme == "file" {
+		if !w_go.PathExists(siteUrl.Path) {
+			return nil, fmt.Errorf("site.json file not found: %s", siteInfo.Url)
+		}
+		if body, err = os.ReadFile(siteUrl.Path); err != nil {
+			return nil, fmt.Errorf("failed to read site.json file: %s", err)
+		}
+	} else {
+		body, err = w_go.HttpGet(siteInfo.Url)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	var site WingSite
@@ -109,6 +122,30 @@ func Site(siteInfo *WingSiteInfo) (*WingSite, error) {
 	sort.Sort(site)
 
 	return &site, nil
+}
+
+// PathToFileURL converts a local filesystem path to a file:// URL suitable for
+// Distro/Site loading.
+func PathToFileURL(path string) (string, error) {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	u := &url.URL{Scheme: "file", Path: filepath.ToSlash(abs)}
+	if !strings.HasPrefix(u.Path, "/") {
+		u.Path = "/" + u.Path
+	}
+	return u.String(), nil
+}
+
+// LoadSiteFromFile reads, validates, and returns a site.json from a local path.
+// Package archive URLs that are relative are resolved against the file:// URL of path.
+func LoadSiteFromFile(path string) (*WingSite, error) {
+	fileURL, err := PathToFileURL(path)
+	if err != nil {
+		return nil, err
+	}
+	return Site(&WingSiteInfo{Url: fileURL})
 }
 
 func ReadRemoteInfo() ([](*WingSite), *url.URL, error) {

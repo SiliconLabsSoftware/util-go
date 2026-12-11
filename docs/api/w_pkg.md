@@ -6,7 +6,7 @@
 import "github.com/SiliconLabsSoftware/util-go/w_pkg"
 ```
 
-Package w\_pkg implements SLT / Wing archive package distribution: JSON types for distro, site, and local install metadata; discovery, listing, search, install, uninstall, update, and printing of packages under SLT archive conventions.
+Package w\_pkg implements SLT / Wing archive package distribution: JSON types for distro, site, local install metadata, and shared tools.json discovery; discovery, listing, search, install, uninstall, update, and printing of packages under SLT archive conventions.
 
 ## Index
 
@@ -14,6 +14,7 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [Variables](<#variables>)
 - [func AddPathsToGithubPath\(\) error](<#AddPathsToGithubPath>)
 - [func CreateSltIniContent\(updateSite SltUpdateSite\) string](<#CreateSltIniContent>)
+- [func DefaultToolsJsonFile\(\) string](<#DefaultToolsJsonFile>)
 - [func DownloadAndInstallGroup\(groupId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions\) error](<#DownloadAndInstallGroup>)
 - [func DownloadCacheDirectory\(\) string](<#DownloadCacheDirectory>)
 - [func GetRootDistroUrl\(\) string](<#GetRootDistroUrl>)
@@ -25,11 +26,14 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [func PathAddition\(\) \(string, error\)](<#PathAddition>)
 - [func PathAdditionArray\(\) \(\[\]string, error\)](<#PathAdditionArray>)
 - [func PathAdditionLines\(\) \(string, error\)](<#PathAdditionLines>)
+- [func PathToFileURL\(path string\) \(string, error\)](<#PathToFileURL>)
 - [func PerformInteractiveUpdates\(noEmoji bool, sec \*w\_go.DownloadOptions\) error](<#PerformInteractiveUpdates>)
 - [func PerformUpdates\(packageUpdates \[\]\*WingPackageUpdate, noEmoji bool, sec \*w\_go.DownloadOptions\) error](<#PerformUpdates>)
 - [func PrintLocalPackages\(noEmoji bool\) error](<#PrintLocalPackages>)
 - [func PrintPackageList\(noEmoji bool\) error](<#PrintPackageList>)
 - [func PrintRemotePackages\(pkgIds \[\]string, noEmoji bool\) error](<#PrintRemotePackages>)
+- [func PrintSite\(site \*WingSite, noEmoji bool\)](<#PrintSite>)
+- [func PrintToolsJson\(tools ToolsPackagesMap\) error](<#PrintToolsJson>)
 - [func RemoveAllPackages\(\) \(int, error\)](<#RemoveAllPackages>)
 - [func SetArchDistroUrl\(\)](<#SetArchDistroUrl>)
 - [func SetDownloadCacheDirectory\(path string\)](<#SetDownloadCacheDirectory>)
@@ -51,6 +55,11 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
   - [func \(s SltUpdateSite\) GuiZipUrl\(\) string](<#SltUpdateSite.GuiZipUrl>)
   - [func \(s SltUpdateSite\) SltDefaultIniContent\(\) string](<#SltUpdateSite.SltDefaultIniContent>)
   - [func \(s SltUpdateSite\) SltUrl\(\) string](<#SltUpdateSite.SltUrl>)
+- [type ToolsPackage](<#ToolsPackage>)
+  - [func \(t ToolsPackage\) Equal\(other ToolsPackage\) bool](<#ToolsPackage.Equal>)
+- [type ToolsPackagesMap](<#ToolsPackagesMap>)
+  - [func ReadDefaultToolsJson\(\) \(ToolsPackagesMap, error\)](<#ReadDefaultToolsJson>)
+  - [func ReadToolsJson\(path string\) \(ToolsPackagesMap, error\)](<#ReadToolsJson>)
 - [type WingDistro](<#WingDistro>)
   - [func Distro\(\) \(\*WingDistro, \*url.URL, error\)](<#Distro>)
 - [type WingGroup](<#WingGroup>)
@@ -82,6 +91,7 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [type WingPackageUpdate](<#WingPackageUpdate>)
   - [func PrintUpgradeList\(noEmoji bool\) \(\[\]\*WingPackageUpdate, error\)](<#PrintUpgradeList>)
 - [type WingSite](<#WingSite>)
+  - [func LoadSiteFromFile\(path string\) \(\*WingSite, error\)](<#LoadSiteFromFile>)
   - [func ReadRemoteInfo\(\) \(\[\]\(\*WingSite\), \*url.URL, error\)](<#ReadRemoteInfo>)
   - [func ReadRemoteInfoWithAllowedSiteErrors\(\) \(\[\]\(\*WingSite\), \*url.URL, error\)](<#ReadRemoteInfoWithAllowedSiteErrors>)
   - [func Site\(siteInfo \*WingSiteInfo\) \(\*WingSite, error\)](<#Site>)
@@ -149,6 +159,15 @@ func CreateSltIniContent(updateSite SltUpdateSite) string
 ```
 
 CreateSltIniContent builds the default SLT INI file content for the given update site.
+
+<a name="DefaultToolsJsonFile"></a>
+## func [DefaultToolsJsonFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L36>)
+
+```go
+func DefaultToolsJsonFile() string
+```
+
+DefaultToolsJsonFile returns the default shared tools.json path \(\~/.silabs/tools.json\).
 
 <a name="DownloadAndInstallGroup"></a>
 ## func [DownloadAndInstallGroup](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L237-L238>)
@@ -249,6 +268,15 @@ func PathAdditionLines() (string, error)
 
 This function returns a string of paths to be added to the PATH environment variable, based on the local packages that are installed. It calls PathAdditionArray to get the array of paths, and then joins them with a newline character. If there is an error getting the array of paths, it returns the error.
 
+<a name="PathToFileURL"></a>
+## func [PathToFileURL](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L129>)
+
+```go
+func PathToFileURL(path string) (string, error)
+```
+
+PathToFileURL converts a local filesystem path to a file:// URL suitable for Distro/Site loading.
+
 <a name="PerformInteractiveUpdates"></a>
 ## func [PerformInteractiveUpdates](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/print.go#L14>)
 
@@ -277,7 +305,7 @@ func PrintLocalPackages(noEmoji bool) error
 Queries and prints out the state of local packages.
 
 <a name="PrintPackageList"></a>
-## func [PrintPackageList](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/print.go#L155>)
+## func [PrintPackageList](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/print.go#L206>)
 
 ```go
 func PrintPackageList(noEmoji bool) error
@@ -293,6 +321,24 @@ func PrintRemotePackages(pkgIds []string, noEmoji bool) error
 ```
 
 Prints out the package. If id is invalid, it prints that out.
+
+<a name="PrintSite"></a>
+## func [PrintSite](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/print.go#L156>)
+
+```go
+func PrintSite(site *WingSite, noEmoji bool)
+```
+
+PrintSite prints one site's groups and packages using the same formatting as PrintPackageList, without touching local install metadata.
+
+<a name="PrintToolsJson"></a>
+## func [PrintToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L80>)
+
+```go
+func PrintToolsJson(tools ToolsPackagesMap) error
+```
+
+PrintToolsJson pretty\-prints tools to stdout as indented JSON.
 
 <a name="RemoveAllPackages"></a>
 ## func [RemoveAllPackages](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L244>)
@@ -490,6 +536,56 @@ func (s SltUpdateSite) SltUrl() string
 
 
 
+<a name="ToolsPackage"></a>
+## type [ToolsPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L19-L24>)
+
+ToolsPackage represents one package entry from \~/.silabs/tools.json. The package id is normally the map key in ToolsPackagesMap; Id may still be present in JSON via the omitempty tag.
+
+```go
+type ToolsPackage struct {
+    Id      string `json:"id,omitempty"`
+    Version string `json:"version,omitempty"`
+    Path    string `json:"path,omitempty"`
+    Type    string `json:"type,omitempty"`
+}
+```
+
+<a name="ToolsPackage.Equal"></a>
+### func \(ToolsPackage\) [Equal](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L30>)
+
+```go
+func (t ToolsPackage) Equal(other ToolsPackage) bool
+```
+
+Equal reports whether two ToolsPackage values match on all fields.
+
+<a name="ToolsPackagesMap"></a>
+## type [ToolsPackagesMap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L27>)
+
+ToolsPackagesMap is the top\-level tools.json object: package id → entries.
+
+```go
+type ToolsPackagesMap map[string][]ToolsPackage
+```
+
+<a name="ReadDefaultToolsJson"></a>
+### func [ReadDefaultToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L75>)
+
+```go
+func ReadDefaultToolsJson() (ToolsPackagesMap, error)
+```
+
+ReadDefaultToolsJson reads \~/.silabs/tools.json.
+
+<a name="ReadToolsJson"></a>
+### func [ReadToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L47>)
+
+```go
+func ReadToolsJson(path string) (ToolsPackagesMap, error)
+```
+
+ReadToolsJson reads and parses tools.json from path into a ToolsPackagesMap. A missing file yields an empty map and a nil error. Empty file content also yields an empty map.
+
 <a name="WingDistro"></a>
 ## type [WingDistro](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/pkg_types.go#L22-L27>)
 
@@ -505,7 +601,7 @@ type WingDistro struct {
 ```
 
 <a name="Distro"></a>
-### func [Distro](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L17>)
+### func [Distro](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L20>)
 
 ```go
 func Distro() (*WingDistro, *url.URL, error)
@@ -837,8 +933,17 @@ type WingSite struct {
 }
 ```
 
+<a name="LoadSiteFromFile"></a>
+### func [LoadSiteFromFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L143>)
+
+```go
+func LoadSiteFromFile(path string) (*WingSite, error)
+```
+
+LoadSiteFromFile reads, validates, and returns a site.json from a local path. Package archive URLs that are relative are resolved against the file:// URL of path.
+
 <a name="ReadRemoteInfo"></a>
-### func [ReadRemoteInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L114>)
+### func [ReadRemoteInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L151>)
 
 ```go
 func ReadRemoteInfo() ([](*WingSite), *url.URL, error)
@@ -847,7 +952,7 @@ func ReadRemoteInfo() ([](*WingSite), *url.URL, error)
 
 
 <a name="ReadRemoteInfoWithAllowedSiteErrors"></a>
-### func [ReadRemoteInfoWithAllowedSiteErrors](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L152>)
+### func [ReadRemoteInfoWithAllowedSiteErrors](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L189>)
 
 ```go
 func ReadRemoteInfoWithAllowedSiteErrors() ([](*WingSite), *url.URL, error)
@@ -856,7 +961,7 @@ func ReadRemoteInfoWithAllowedSiteErrors() ([](*WingSite), *url.URL, error)
 
 
 <a name="Site"></a>
-### func [Site](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L64>)
+### func [Site](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/list.go#L67>)
 
 ```go
 func Site(siteInfo *WingSiteInfo) (*WingSite, error)

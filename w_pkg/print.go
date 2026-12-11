@@ -151,6 +151,57 @@ func PrintRemotePackages(pkgIds []string, noEmoji bool) error {
 	return nil
 }
 
+// PrintSite prints one site's groups and packages using the same formatting as
+// PrintPackageList, without touching local install metadata.
+func PrintSite(site *WingSite, noEmoji bool) {
+	if site == nil {
+		return
+	}
+	fmt.Printf("\n%v %v: %v\n", w_go.EmojiCheck.Emoji(noEmoji), site.Description, site.Url)
+
+	if len(site.Groups) > 0 {
+		fmt.Printf("\n%v %v %v:\n", w_go.EmojiGiftPackage.Emoji(noEmoji), len(site.Groups), w_go.Plural("group", len(site.Groups)))
+		for _, item := range site.Groups {
+			fmt.Printf(" %v %v %v: %v", w_go.EmojiSubtree.Emoji(noEmoji), item.Id, item.Version, item.Name)
+			printGroupPackages(noEmoji, item.GroupPackages)
+			fmt.Println()
+		}
+	}
+
+	sort.Sort(PackageByPlatform(site.Packages))
+	if len(site.Packages) > 0 {
+		fmt.Printf("\n%v %v %v:\n", w_go.EmojiPackage.Emoji(noEmoji), len(site.Packages), w_go.Plural("package", len(site.Packages)))
+		platform := "----"
+		for _, item := range site.Packages {
+			pkgOs := item.Os
+			pkgArch := item.Arch
+			pkgPlatform := pkgOs + "/" + pkgArch
+
+			if pkgPlatform != platform {
+				platform = pkgPlatform
+				ch := ""
+				if w_go.IsOsLinux(pkgOs) {
+					ch = w_go.EmojiLinux.Emoji(noEmoji)
+				} else if w_go.IsOsWindows(pkgOs) {
+					ch = w_go.EmojiWindows.Emoji(noEmoji)
+				} else if w_go.IsOsMac(pkgOs) {
+					ch = w_go.EmojiMac.Emoji(noEmoji)
+				} else {
+					ch = w_go.EmojiBooks.Emoji(noEmoji)
+				}
+				archOutput := platform
+				if archOutput == "/" {
+					archOutput = " not architecture specific"
+				}
+				fmt.Printf("\n%v%v:\n", ch, archOutput)
+			}
+			fmt.Printf(" %v %v %v+%v: %v", w_go.EmojiSubtree.Emoji(noEmoji), item.Id, item.Version, item.Build, item.Name)
+			printPackageTags(item.Tags)
+			fmt.Println()
+		}
+	}
+}
+
 // Prints out the packages available on remote server.
 func PrintPackageList(noEmoji bool) error {
 	siteArray, url, err := ReadRemoteInfo()
@@ -171,49 +222,7 @@ func PrintPackageList(noEmoji bool) error {
 
 	fmt.Printf("Distro url: %v\n\n", url)
 	for _, site := range siteArray {
-		fmt.Printf("\n%v %v: %v\n", w_go.EmojiCheck.Emoji(noEmoji), site.Description, site.Url)
-
-		if len(site.Groups) > 0 {
-			fmt.Printf("\n%v %v %v:\n", w_go.EmojiGiftPackage.Emoji(noEmoji), len(site.Groups), w_go.Plural("group", len(site.Groups)))
-			for _, item := range site.Groups {
-				fmt.Printf(" %v %v %v: %v", w_go.EmojiSubtree.Emoji(noEmoji), item.Id, item.Version, item.Name)
-				printGroupPackages(noEmoji, item.GroupPackages)
-				fmt.Println()
-			}
-		}
-
-		sort.Sort(PackageByPlatform(site.Packages))
-		if len(site.Packages) > 0 {
-			fmt.Printf("\n%v %v %v:\n", w_go.EmojiPackage.Emoji(noEmoji), len(site.Packages), w_go.Plural("package", len(site.Packages)))
-			platform := "----"
-			for _, item := range site.Packages {
-				pkgOs := item.Os
-				pkgArch := item.Arch
-				pkgPlatform := pkgOs + "/" + pkgArch
-
-				if pkgPlatform != platform {
-					platform = pkgPlatform
-					ch := ""
-					if w_go.IsOsLinux(pkgOs) {
-						ch = w_go.EmojiLinux.Emoji(noEmoji)
-					} else if w_go.IsOsWindows(pkgOs) {
-						ch = w_go.EmojiWindows.Emoji(noEmoji)
-					} else if w_go.IsOsMac(pkgOs) {
-						ch = w_go.EmojiMac.Emoji(noEmoji)
-					} else {
-						ch = w_go.EmojiBooks.Emoji(noEmoji)
-					}
-					archOutput := platform
-					if archOutput == "/" {
-						archOutput = " not architecture specific"
-					}
-					fmt.Printf("\n%v%v:\n", ch, archOutput)
-				}
-				fmt.Printf(" %v %v %v+%v: %v", w_go.EmojiSubtree.Emoji(noEmoji), item.Id, item.Version, item.Build, item.Name)
-				printPackageTags(item.Tags)
-				fmt.Println()
-			}
-		}
+		PrintSite(site, noEmoji)
 	}
 
 	return nil

@@ -653,7 +653,8 @@ const (
     EmojiCheck          EmojiType = 5
     EmojiSubtree        EmojiType = 6
     EmojiWarning        EmojiType = 7
-    EmojiCoolGuy        EmojiType = 8
+    EmojiSunglasses     EmojiType = 8
+    EmojiCoolGuy        EmojiType = 8 // Deprecated: use EmojiSunglasses.
     EmojiRobot          EmojiType = 9
     EmojiPointLeft      EmojiType = 10
     EmojiBee            EmojiType = 11
@@ -706,7 +707,7 @@ func (emoji EmojiType) Emoji(noEmoji bool) string
 <a name="FeedbackStyle"></a>
 ## type [FeedbackStyle](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/feedback.go#L15-L18>)
 
-This is the object you pass along.
+FeedbackStyle controls how progress and status messages are printed.
 
 ```go
 type FeedbackStyle struct {

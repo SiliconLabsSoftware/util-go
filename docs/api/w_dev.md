@@ -6,7 +6,7 @@
 import "github.com/SiliconLabsSoftware/util-go/w_dev"
 ```
 
-Package w\_dev provides development and CI helpers: running or building Go programs from source trees, git helpers, SLT locate/get, and Artifactory / GitHub utilities for internal tooling.
+Package w\_dev provides development and CI helpers: running or building Go programs from source trees, git helpers, SLT locate/get, and Artifactory / GitHub utilities.
 
 ## Index
 
@@ -119,7 +119,7 @@ CreateZipFileOutOfExecutable writes name\-version\-os\-arch.zip next to the buil
 func CurlAndPipeToShell(url string) error
 ```
 
-CurlAndPipeToShell downloads a script from the given URL and executes it with Bash.
+CurlAndPipeToShell downloads a script from url and runs it with Bash. Use only with trusted URLs \(for example, known install scripts in CI or local tooling\).
 
 <a name="DirectoryListRaw"></a>
 ## func [DirectoryListRaw](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L92>)

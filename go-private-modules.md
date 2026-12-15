@@ -117,12 +117,10 @@ This repository includes a [`go.work.example`](go.work.example) you can copy to 
 
 ---
 
-### Silicon Labs Private Go Modules
+### Related Silicon Labs Go Modules
 
- - `github.com/SiliconLabsSoftware/util-go` - Generic Silabs Go utilities, previously part of `wing-go`
-
--  `github.com/SiliconLabsSoftware/sdm/client-go` - Go client for Simplicity Device Manager, previously part of `wing-go`
-
-- `github.com/SiliconLabsSoftware/ai-go` - Silabs AI Utilities
+- `github.com/SiliconLabsSoftware/util-go` — shared Silicon Labs Go utilities
+- `github.com/SiliconLabsSoftware/sdm/client-go` — Go client for Simplicity Device Manager
+- `github.com/SiliconLabsSoftware/ai-go` — Silicon Labs AI utilities
 
  

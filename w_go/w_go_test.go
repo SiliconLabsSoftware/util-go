@@ -69,8 +69,8 @@ func downloadServerHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// Creates an aproximently 1K sized string data for use as a return for a server handler. The actual data is just a constant
-// repeat of the same lyrics, so it can be used for equality verification and ordering.
+// Creates an approximately 1K sized string for a test HTTP handler. The payload is a
+// repeated fixed ASCII block so equality and ordering checks stay deterministic.
 func create1KData() string {
 	return createData(true)
 }
@@ -80,38 +80,26 @@ func createLessThan1KData() string {
 }
 
 func createData(bytesOrK bool) string {
-	// ASCII uses one byte, so if we stick with ASCII we just need >= 1024 * 10 characters for 1K of data.
-	lyrics :=
-		`The ticktock of time allows me to see
-An authent to an echo
-New butterfly to a cocoon
-The swan to ugly duckling
-The lake to an ocean
-
-The deep times awake
-As I can calm myself to yesterday
-The flower has fallen its petals
-Out of the petals a cradle I will
-
-My cradle rocks with the waves of time
-The time of beauty will never be the same
-Falling again has no man's knowing
-Please take me, take me with thee
-
-Now I hear my mother from the deep
-Sing me a lullaby of
-Eternal Sleep
-With thou replant the plaster call
-This and silence we seek to reborn
-
+	// ASCII uses one byte, so we need >= 1024 characters for a 1K payload.
+	// Keep this block at 549 bytes so progress expectations stay stable.
+	payload :=
+		`0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+sample download payload line for unit testing progress output only
+abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+repeatable ascii fixture used by the download progress tests here
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+000000000000000000000000000000000000000000000000000000000000000
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 `
-	size := len(lyrics)
+	size := len(payload)
 	// The diff between a bytes download and a K download is a single threshold -- either we go over 1K or slightly under it.
 	modifier := 0
 	if bytesOrK {
 		modifier = 1
 	}
-	return strings.Repeat(lyrics, (1024/size)+modifier)
+	return strings.Repeat(payload, (1024/size)+modifier)
 }
 
 func newHistoryLineConsumer() *lcHistory {

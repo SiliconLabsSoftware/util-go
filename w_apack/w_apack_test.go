@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-// Tests ported from wing-daemon test/adapter-pack.test.js:
+// ParseCommandLine coverage:
 //   - parserTests table (parseCommandLine expectations on args)
 //   - "Negative groupings" test expecting an error
 

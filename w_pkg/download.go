@@ -104,7 +104,7 @@ func unpackZip(pkg *WingPackage, zipFile string, forceClean bool) (string, error
 	var installDir string
 
 	if pkg.Dir == "." {
-		// This is a zip bomb. We give it a directory
+		// Archive has no containing directory (dir "."); install under a dedicated package directory.
 		destDir = filepath.Join(filepath.Dir(zipFile), pkg.Id)
 		installDir = destDir
 	} else {
@@ -164,7 +164,7 @@ func unpackTar(pkg *WingPackage, file string, forceClean bool, compressionChar s
 	var destDir string
 	var installDir string
 	if pkg.Dir == "." {
-		// This is a zip bomb. We give it a directory
+		// Archive has no containing directory (dir "."); install under a dedicated package directory.
 		destDir = filepath.Join(filepath.Dir(file), pkg.Id)
 		installDir = destDir
 	} else {

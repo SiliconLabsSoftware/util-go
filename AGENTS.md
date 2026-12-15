@@ -6,9 +6,9 @@ Context for AI agents working in this repository.
 
 **util-go** is a shared Go module (`github.com/SiliconLabsSoftware/util-go`) of Silicon Labs wireless tooling libraries. It is a **single module** with multiple importable packages; package directories use the `w_` prefix.
 
-Consumers include Wing/SDM tooling, SLT helpers, wing-inst, gavel, and related internal tools. Prefer editing this library in place when a consumer uses a local `go.work` that includes `../util-go` (or similar).
+Consumers include Wing/SDM tooling, SLT helpers, wing-inst, gavel, and related tools. Prefer editing this library in place when a consumer uses a local `go.work` that includes `../util-go` (or similar).
 
-See [README.md](./README.md) for package summaries, private-module setup, and release tagging.
+See [README.md](./README.md) for package summaries, workspace setup, and release tagging.
 
 ## Repository layout
 
@@ -30,7 +30,7 @@ See [README.md](./README.md) for package summaries, private-module setup, and re
 
 ## API documentation (keep in sync)
 
-API reference for this private module lives in committed Markdown under [`docs/api/`](./docs/api/), generated from Go doc comments (not pkg.go.dev).
+API reference for this module lives in committed Markdown under [`docs/api/`](./docs/api/), generated from Go doc comments (not pkg.go.dev).
 
 **Source of truth:** exported symbols and comments in each `w_*` package. Prefer a `doc.go` with a `// Package …` overview per package.
 
@@ -47,7 +47,7 @@ go test ./...
 
 CI runs the same on `main` and PRs (see `.github/workflows/go.yml`).
 
-Private module fetch: `export GOPRIVATE=github.com/SiliconLabsSoftware/*` (see `go-private-modules.md`).
+If depending on non-public Silicon Labs modules: `export GOPRIVATE=github.com/SiliconLabsSoftware/*` (see `go-private-modules.md`).
 
 ## VERSION bump policy (required for agent work)
 

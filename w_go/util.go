@@ -24,20 +24,16 @@ func Platform() string {
 // TODO: At this point, this is only matching os.
 func IsMatchingLocal(os string, arch string) bool {
 
-	// Note: These are backwards compatibility things. They should go away.
+	// Legacy: some callers passed OS names in the arch field.
 	if arch == "linux" {
-		// old style
 		return IsLocalLinux()
 	}
 	if arch == "mac" {
-		// old style
 		return IsLocalMac()
 	}
 	if arch == "windows" {
-		// old style
 		return IsLocalWindows()
 	}
-	// EO Backwards compatibility.
 
 	if IsLocalLinux() && IsOsLinux(os) {
 		return true

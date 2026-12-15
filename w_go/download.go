@@ -357,7 +357,7 @@ func calculateProgressDownload(lenContent int64, lenContentConvertedDecimal floa
 	totalDownloadedBytes int64, divisor int64, unit string,
 	showPercentage bool, done bool) (string, bool) {
 
-	if done || showPercentage { // don't bother calculating anything if we aren't even going to print something.
+	if done || showPercentage { // Skip calculation when nothing will be printed.
 
 		totalDownloadConverted := float64(totalDownloadedBytes) / float64(divisor)
 

@@ -132,11 +132,6 @@ func verifySignature(targetFileName string, signature string) (bool, error) {
 	// Hash the payload (this returns a [32]byte which we'll convert to a []byte later)
 	hash := sha256.Sum256(payload)
 
-	// Read the public key file
-	// publicKeyBytes, err := os.ReadFile("C:\\Egor\\temp\\crypto\\public_key.pem")
-	// if err != nil {
-	// 	return fmt.Errorf("failed to load public key: %s", err)
-	// }
 	publicKeyBytes := []byte(publicKey)
 
 	// Decode the public key into a "block"

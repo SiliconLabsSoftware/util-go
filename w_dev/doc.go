@@ -4,5 +4,5 @@
 
 // Package w_dev provides development and CI helpers: running or building Go
 // programs from source trees, git helpers, SLT locate/get, and Artifactory /
-// GitHub utilities for internal tooling.
+// GitHub utilities.
 package w_dev

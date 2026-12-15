@@ -107,16 +107,16 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 
 ## Constants
 
-<a name="PackageLibraryFeatureLevel"></a>This is the feature level of the packaging library. The way this is expected to work:
+<a name="PackageLibraryFeatureLevel"></a>PackageLibraryFeatureLevel is the packaging library feature level. Expected behavior:
 
 ```
-When fetching a `site.json` or `distro.json` the feature level in that file is compared with the feature level that is burnt into the library right here.
-   a.) If the feature level in `site.json` or `distro.json` is same or less than the one here, then proceed without any warnings.
+When fetching a `site.json` or `distro.json`, compare its feature level with this constant.
+   a.) If the file's feature level is the same or lower, proceed without warnings.
 
-   b.) If the feature level in `site.json` or `distro.json` is MORE than the one here then:
-          - the sdm (or slt) installer is considered "out-of-date".
-          - a loud message will be printed to that effect, prompting user to upgrade to a newer sdm.
-          - user will still be allowed to proceed, with with ample warnings that they are running an old version and results will be unpredictable.
+   b.) If the file's feature level is higher:
+          - the sdm (or slt) installer is considered out of date;
+          - a clear upgrade notice is printed;
+          - the user may still proceed, with warnings that results may be unpredictable.
 ```
 
 ```go
@@ -203,7 +203,7 @@ func GetRootDistroUrl() string
 func InitConfiguration(data []byte) error
 ```
 
-InitConfiguration installs path URLs from a combined internal configuration JSON document \(the same shape as gavel's internal\-configuration.json\). It reads the top\-level "paths" object and passes it to InitRawConfiguration. Other keys are ignored.
+InitConfiguration installs path URLs from a combined configuration JSON document that contains a top\-level "paths" object. It passes that object to InitRawConfiguration. Other keys are ignored.
 
 <a name="InitPaths"></a>
 ## func [InitPaths](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L28>)

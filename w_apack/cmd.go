@@ -2,7 +2,7 @@
 //
 // Copyright (c) 2026 Silicon Labs
 
-// Command-line parsing for APACK run templates (ported from wing-daemon apack-util.js).
+// Command-line parsing for APACK run templates.
 
 package w_apack
 
@@ -25,7 +25,7 @@ type Options map[string]Option
 type ArgMap map[string]any
 
 // ParseCommandLine parses a trimmed APACK command template into the executable referent (key for
-// executable.{referent}[...]) and expanded argument tokens, matching parseCommandLine().args in wing-daemon apack-util.js.
+// executable.{referent}[...]) and expanded argument tokens.
 func ParseCommandLine(cmd string, argMap ArgMap, options Options) (executable string, args []string, err error) {
 	if options == nil {
 		options = Options{}

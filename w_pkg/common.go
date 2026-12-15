@@ -8,15 +8,15 @@ import (
 	"fmt"
 )
 
-// This is the feature level of the packaging library. The way this is expected to work:
+// PackageLibraryFeatureLevel is the packaging library feature level. Expected behavior:
 //
-//	When fetching a `site.json` or `distro.json` the feature level in that file is compared with the feature level that is burnt into the library right here.
-//	   a.) If the feature level in `site.json` or `distro.json` is same or less than the one here, then proceed without any warnings.
+//	When fetching a `site.json` or `distro.json`, compare its feature level with this constant.
+//	   a.) If the file's feature level is the same or lower, proceed without warnings.
 //
-//	   b.) If the feature level in `site.json` or `distro.json` is MORE than the one here then:
-//	          - the sdm (or slt) installer is considered "out-of-date".
-//	          - a loud message will be printed to that effect, prompting user to upgrade to a newer sdm.
-//	          - user will still be allowed to proceed, with with ample warnings that they are running an old version and results will be unpredictable.
+//	   b.) If the file's feature level is higher:
+//	          - the sdm (or slt) installer is considered out of date;
+//	          - a clear upgrade notice is printed;
+//	          - the user may still proceed, with warnings that results may be unpredictable.
 const PackageLibraryFeatureLevel = 3
 
 // rootDistroUrl is selected by InitPaths (the Wing distro) and by the Set*DistroUrl functions.

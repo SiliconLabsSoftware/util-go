@@ -277,8 +277,7 @@ nextLine:
 			timestamp_uint = uint64(timestamp)
 			payload := strings.ReplaceAll(strings.TrimSuffix(s[1], "]"), " ", "")
 
-			// NOTE: We should make sure all these "other" type of events are properly converted if  link type is DCH.
-			// For now, we don't do it.
+			// NOTE: Non-PHY events are skipped when converting to DCH link type.
 			if strings.Contains(header, "SIM LOCATION") {
 				continue nextLine
 			} else if strings.Contains(header, "SIM ENCRYPTION") {
@@ -290,7 +289,7 @@ nextLine:
 				// Serial0 data.
 				continue nextLine
 			} else if strings.Contains(header, "DEBUG") {
-				// DEBUG data. Ignore for now...
+				// DEBUG data is not converted yet.
 				continue nextLine
 			} else if strings.Contains(header, "PHY RX") {
 				// Payload has the LQI stuff.
@@ -337,7 +336,7 @@ nextLine:
 
 			device := s[1]
 			payload := ""
-			// This is not enough, really. We need to tag this packet somehow in the PCAP file.
+			// TODO: Tag decrypted packets distinctly in the PCAPNG output.
 			if strings.HasSuffix(s[2], "]: decrypted") {
 				payload = strings.ReplaceAll(strings.TrimSuffix(s[2], "]: decrypted"), " ", "")
 			} else {

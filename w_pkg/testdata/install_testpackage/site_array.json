@@ -57,7 +57,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "darwin",
     "arch": "amd64",
     "dir": ".",
@@ -67,7 +67,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "darwin",
     "arch": "amd64",
     "dir": ".",
@@ -129,7 +129,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "darwin",
     "arch": "arm64",
     "dir": ".",
@@ -139,7 +139,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "darwin",
     "arch": "arm64",
     "dir": ".",
@@ -201,7 +201,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "linux",
     "arch": "amd64",
     "dir": ".",
@@ -211,7 +211,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "linux",
     "arch": "amd64",
     "dir": ".",
@@ -273,7 +273,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "windows",
     "arch": "amd64",
     "dir": ".",
@@ -283,7 +283,7 @@
    },
    {
     "id": "test-single-bomb",
-    "name": "always latest scenario for zip bomb",
+    "name": "always latest scenario for flat archive",
     "os": "windows",
     "arch": "amd64",
     "dir": ".",

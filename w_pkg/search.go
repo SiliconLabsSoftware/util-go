@@ -89,7 +89,7 @@ func SearchClosestPackageWithOverride(id string,
 				} else if searchParams.useTilda {
 					//search via the version compatibility format
 					if pkg.Version == "" && latestPkg == nil {
-						//pick the latest as most comptible for now
+						// Pick the latest as most compatible for now.
 						latestPkg = pkg
 					} else {
 						pkgVersion, err := pkgSemVer(pkg.Version)
@@ -193,7 +193,7 @@ func SearchClosestCompositePackage(id string, version string, siteArray []*WingS
 				} else if searchParams.useTilda {
 					//search via the version compatibility format
 					if group.Version == "" && latestGroup.Id == "" {
-						//pick the latest as most comptible for now
+						// Pick the latest as most compatible for now.
 						latestGroup = group
 					} else {
 						pkgVersion, err := pkgSemVer(group.Version)

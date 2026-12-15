@@ -9,10 +9,9 @@ import (
 	"fmt"
 )
 
-// InitConfiguration installs path URLs from a combined internal configuration
-// JSON document (the same shape as gavel's internal-configuration.json).
-// It reads the top-level "paths" object and passes it to InitRawConfiguration.
-// Other keys are ignored.
+// InitConfiguration installs path URLs from a combined configuration JSON
+// document that contains a top-level "paths" object. It passes that object to
+// InitRawConfiguration. Other keys are ignored.
 func InitConfiguration(data []byte) error {
 	var cfg struct {
 		Paths json.RawMessage `json:"paths"`

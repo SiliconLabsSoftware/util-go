@@ -429,7 +429,7 @@ func (ap *AdapterPack) processData(root gjson.Result) error {
 func createPlatform(s string) *ApackPlatform {
 	parts := strings.Split(s, ".")
 	if len(parts) < 2 {
-		// Some shortcuts to allow for poor data.
+		// Accept short OS-only platform strings and default the architecture.
 		switch s {
 		case "linux":
 			return &ApackPlatform{os: "linux", arch: "amd64"}

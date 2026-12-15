@@ -10,17 +10,19 @@ Shared Go libraries for Silicon Labs wireless tooling (SLT, package distribution
 
 ## Using the module
 
-Make sure you have a GOPRIVATE set, informing go that this module is private and should be fetched with authentication if needed. For this, set this environment variable:
-
-```bash
-export GOPRIVATE=github.com/SiliconLabsSoftware/*
-```
-
 Add the module to your project:
 
 ```bash
 go get github.com/SiliconLabsSoftware/util-go@latest
 ```
+
+If you also depend on Silicon Labs modules that are not public, set:
+
+```bash
+export GOPRIVATE=github.com/SiliconLabsSoftware/*
+```
+
+See [`go-private-modules.md`](go-private-modules.md) for private-module and workspace guidance.
 
 Import the package you need by subdirectory, for example:
 
@@ -43,7 +45,7 @@ Per-package Markdown API docs (generated from Go comments) are in [`docs/api/`](
 | **`w_dch`**     | **Silicon Labs debug channel:** parse and build framed debug messages (protocol versions 2 and 3), timestamps, types, and helpers used with capture/export tooling.                                                                                                                                                |
 | **`w_isd`**     | **ISD files:** read and write Network Analyzer ISD inputs (segments, timing, paths, decryptor metadata).                                                                                                                                                                                                           |
 | **`w_net`**     | **Local simulation / discovery:** pick a free TCP port in a range, write adapter discovery JSON files (e.g. under an `.adapter`-style directory) for multi-port sim adapters.                                                                                                                                      |
-| **`w_dev`**     | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and internal tooling.                                                                                                                             |
+| **`w_dev`**     | **Development and CI helpers:** run or build Go programs from source trees, git helpers (e.g. tagging), zip download/extract patterns—intended for build scripts and tooling.                                                                                                                                     |
 | **`w_storage`** | **Directory-backed storage:** optional lock files, touch timestamps, and JSON blob storage with URL-safe keys under a single directory.                                                                                                                                                                            |
 | **`w_mcp`**     | **MCP-oriented metadata types:** structs for describing roots, tools, prompts, and resources (e.g. for documenting or generating MCP server manifests—not a full MCP protocol implementation).                                                                                                                     |
 | **`w_md`**      | **Markdown helpers:** convert PDF, Word (.docx), or Excel (.xlsx) to Markdown (`FileToMarkdown` auto-detects format; pure Go).                                                                                                                                                                                 |
@@ -54,7 +56,7 @@ Direct module requirements include [semver](https://github.com/Masterminds/semve
 
 ## Development
 
-For guidance on working with private Go modules and local multi-module workspaces, see [`go-private-modules.md`](go-private-modules.md).
+For multi-module workspaces and authenticated module fetch, see [`go-private-modules.md`](go-private-modules.md).
 
 From the repository root:
 

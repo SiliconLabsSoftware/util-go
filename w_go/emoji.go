@@ -41,7 +41,8 @@ const (
 	EmojiCheck          EmojiType = 5
 	EmojiSubtree        EmojiType = 6
 	EmojiWarning        EmojiType = 7
-	EmojiCoolGuy        EmojiType = 8
+	EmojiSunglasses     EmojiType = 8
+	EmojiCoolGuy        EmojiType = 8 // Deprecated: use EmojiSunglasses.
 	EmojiRobot          EmojiType = 9
 	EmojiPointLeft      EmojiType = 10
 	EmojiBee            EmojiType = 11

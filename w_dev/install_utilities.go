@@ -41,7 +41,8 @@ func NpxRun(command string, args ...string) error {
 	return nil
 }
 
-// CurlAndPipeToShell downloads a script from the given URL and executes it with Bash.
+// CurlAndPipeToShell downloads a script from url and runs it with Bash.
+// Use only with trusted URLs (for example, known install scripts in CI or local tooling).
 func CurlAndPipeToShell(url string) error {
 	resp, err := http.Get(url)
 	if err != nil {

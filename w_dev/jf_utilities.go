@@ -11,12 +11,8 @@ import (
 	"path"
 )
 
-// Note: there is also a perfectly functioning artifactory
-// go library: https://github.com/jfrog/jfrog-client-go
-// For all more involved use cases, you should use that
-// library directly, instead of calling these jf functions.
-//
-// This is a minimal Artifactory integration for simple upload/download cases.
+// These helpers wrap the `jf` CLI for simple upload/download cases.
+// For more involved use cases, prefer https://github.com/jfrog/jfrog-client-go.
 
 func runJf(args ...string) error {
 	return runJfInDirectory("", args...)

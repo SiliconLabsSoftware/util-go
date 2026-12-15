@@ -173,7 +173,7 @@ func installPkgSingleVersion(
 		//site.json defined folder for us
 		installDir = filepath.Join(DownloadCacheDirectory(), installPkg.Dir)
 	} else if installPkg.Dir == "." {
-		//this is zip bomb
+		// Archive has no containing directory (dir "."); install under a dedicated package directory.
 		destinationDir = filepath.Join(DownloadCacheDirectory(), installPkg.Id)
 		installDir = destinationDir
 	} else {

@@ -31,9 +31,8 @@ func (s *FeedbackStyle) PrintfAnyway(format string, args ...interface{}) {
 	fmt.Printf(format, args...)
 }
 
-// This is a uniform way to format content received from or sent to an LLM.
-// The idea is that EVERYONE prints this out the same, so that EVERYONE
-// gets used to this formatting.
+// FormatAiContent formats content received from or sent to an LLM in a
+// uniform style so tools share the same presentation.
 func (s *FeedbackStyle) FormatAiContent(content string, isFromLlm bool) string {
 	// split content by lines and ident each line with 4 spaces
 	lines := strings.Split(content, "\n")

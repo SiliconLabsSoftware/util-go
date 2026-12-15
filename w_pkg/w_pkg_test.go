@@ -953,9 +953,8 @@ func doubleBackslash(path string) string {
 	return strings.ReplaceAll(path, "\\", "\\\\")
 }
 
-// dumb file copy function for test. Replace with os.CopyFS in go 1.23+
-// does not perform a lot of safety checks because its only intended to be used with
-// tests where we expect, as part of the test, the source/dest are not stupid values.
+// Simple file copy for tests. Prefer os.CopyFS on Go 1.23+.
+// Skips most safety checks; callers must pass valid test paths.
 func copyFile(t *testing.T, dest string, source string) {
 	sourceFile, err := os.Open(source)
 	if err != nil {
@@ -1007,7 +1006,7 @@ type testPackageData struct {
 // a package exists on disk, we ask to uninstall it, and it isn't on disk any more.
 // A nearby package of a different version must be untouched.
 func TestUninstallPackageSimple(t *testing.T) {
-	t.Skip("Blows up on Wing CI during temporary local file creation. Skipped until it can be investigated.")
+	t.Skip("Fails on Wing CI during temporary local file creation; skipped pending investigation.")
 
 	type testCase struct {
 		caseDescription string
@@ -1113,7 +1112,7 @@ func TestUninstallPackageSimple(t *testing.T) {
 // When attempting to uninstall the test package, we fail because we keep asking for different things. The test package
 // must NOT be uninstalled since we didn't ask for it specifically.
 func TestUninstallTargetIncorrect(t *testing.T) {
-	t.Skip("Blows up on Wing CI during temporary local file creation. Skipped until it can be investigated.")
+	t.Skip("Fails on Wing CI during temporary local file creation; skipped pending investigation.")
 	workingDir := setupTestPackage(t, "simple", "0.0.1")
 	localInfo, err := ReadLocalInfo()
 	assert.Nil(t, err)

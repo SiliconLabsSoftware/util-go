@@ -731,7 +731,7 @@ func (s *FeedbackStyle) Emoji(e EmojiType) string
 func (s *FeedbackStyle) FormatAiContent(content string, isFromLlm bool) string
 ```
 
-This is a uniform way to format content received from or sent to an LLM. The idea is that EVERYONE prints this out the same, so that EVERYONE gets used to this formatting.
+FormatAiContent formats content received from or sent to an LLM in a uniform style so tools share the same presentation.
 
 <a name="FeedbackStyle.Printf"></a>
 ### func \(\*FeedbackStyle\) [Printf](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/feedback.go#L24>)

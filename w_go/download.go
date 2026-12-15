@@ -364,10 +364,7 @@ func calculateProgressDownload(lenContent int64, lenContentConvertedDecimal floa
 		// Formatting: Precision is based on unit
 		// Bytes get integer precision.
 		// KB, MB and GB get floating point to 2 decimal places.
-		// TB and above will just be represented by GB, but if there ever exists a package in the TB range
-		// then I think the packager may have severely misunderstood the purpose of breaking things into
-		// packages in the first place. I will await ten years from now when 400K isn't enough for everyone
-		// and am proven wrong.
+		// TB and above are represented as GB; packages in that size range are not expected.
 		precisionFormat := precisionFormatterForDivisor(divisor)
 
 		var preamble string

@@ -61,9 +61,9 @@ func (dm *DebugMessage) Timestamp() uint64 {
 	}
 }
 
-// Returns the Network Analyzer event type for this debug message and it name for it.
-// TODO: This is currently just a quick hardcoded hack to get the packet-based exports to
-// show data. We should properly calculate this for all types of debug messages!
+// Returns the Network Analyzer event type for this debug message and its name.
+// TODO: Currently hardcoded for packet-based exports so data is visible.
+// Calculate this properly for all debug message types.
 func (dm *DebugMessage) NetworkAnalyzerEventType() (uint32, string) {
 	// low 2 bytes is the dchType
 	// middle 1 byte is the category "backchannel" = 0x02

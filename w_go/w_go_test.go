@@ -163,10 +163,9 @@ func TestDownloadLine(t *testing.T) {
 			expectedFifties: []string{"275 Bytes"},
 			expectedTotal:   "549 Bytes",
 		},
-		// ----------- Intentionally omit MB and GB download. If logic for above works and there isn't a stupid mistake
-		// this will work, and there is no reason to waste time generating a GB of data over time. More targeted testing
-		// will ensure the composite algorithms that make up the byte reporting work.
-		// In practise, just adding a 1MB test is extremely taxing, time consuming, and not bloody worth it.
+		// ----------- Intentionally omit MB and GB download. Coverage of the KB/byte paths above
+		// is enough for unit tests; larger fixtures are slow and are better covered by targeted
+		// tests of the byte-reporting helpers.
 	}
 
 	// Primary Test Runner for all test cases

@@ -456,10 +456,9 @@ func downloadArchive(downloadPkg *WingPackage, sec *w_go.DownloadOptions, filena
 	return filename, nil
 }
 
-// Unpack .tar.bz, .tar.gz or .tar.xz files
-// This part knowingly depends on the external `tar` command. If you don't have it installed,
-// tough luck. Lesson: don't package .tar.gz files for Windows. I don't know about Macs, but
-// generally Linuxes will be ok.
+// Unpack .tar.bz, .tar.gz or .tar.xz files.
+// Depends on the external `tar` command. Prefer zip archives for Windows packages;
+// Linux environments typically provide tar.
 func doUnpackTar(tar string, destDir string, compressionChar string) error {
 	w_go.DoPrint(fmt.Sprintf("doUnpackTar tar %s to destDir %s compressionChar: %s\n", tar, destDir, compressionChar))
 	arg := fmt.Sprintf("-x%vf", compressionChar)

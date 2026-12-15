@@ -16,8 +16,7 @@ import (
 // For all more involved use cases, you should use that
 // library directly, instead of calling these jf functions.
 //
-// This is a "poor mans" artifactory integration, intended
-// for the simple use cases of just upload or downloading few files.
+// This is a minimal Artifactory integration for simple upload/download cases.
 
 func runJf(args ...string) error {
 	return runJfInDirectory("", args...)

@@ -60,7 +60,7 @@ func PcapConvert(linkType LinkType, input string, inputFileType string, output s
 	case "isd":
 		inputType = INPUT_TYPE_ISD
 	case "log":
-		// We simply detect input as if it's AUTO and then blow up if it's not SIMULATOR or NA log file. A bit silly....
+		// Detect as AUTO, then require SIMULATOR or NA log.
 		inputType = DetectInputTypeByPath(input)
 		if inputType != INPUT_TYPE_LOG_NA && inputType != INPUT_TYPE_LOG_SIMULATOR {
 			return fmt.Errorf("file %v is not a valid log file", input)

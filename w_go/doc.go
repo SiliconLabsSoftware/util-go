@@ -1,6 +1,6 @@
-/*
-Copyright © 2026 Silicon Labs
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 // Package w_go provides cross-cutting helpers used across Silicon Labs wireless
 // tooling: OS/arch checks, filesystem utilities, downloads (including concurrent

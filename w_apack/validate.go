@@ -1,10 +1,10 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-ValidateApackJson checks apack.json content against the Adapter Pack Specification
-(version 2 / 3 metadata). It returns validity, a
-newline-separated warnings string, and an error listing hard failures.
-*/
+// ValidateApackJson checks apack.json content against the Adapter Pack Specification
+// (version 2 / 3 metadata). It returns validity, a
+// newline-separated warnings string, and an error listing hard failures.
 
 package w_apack
 

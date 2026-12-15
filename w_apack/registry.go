@@ -1,8 +1,8 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Registry functionality.
-*/
+// Registry functionality.
 
 package w_apack
 

@@ -1,6 +1,6 @@
-/*
-Copyright © 2023 Silicon Labs
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 package w_net
 

@@ -1,6 +1,6 @@
-/*
-Copyright © 2026 Silicon Labs
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 // Package w_md converts documents into Markdown for tooling that needs a
 // text-friendly representation.

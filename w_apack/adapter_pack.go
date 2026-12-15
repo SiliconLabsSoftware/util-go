@@ -1,7 +1,7 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Functions related to adapter pack itself.
-*/
+// Functions related to adapter pack itself.
 
 package w_apack

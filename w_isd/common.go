@@ -1,9 +1,8 @@
-/*
-Copyright © 2024 Silicon Labs
-Author: timotej.ecimovic@silabs.com
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-This package is used to read and write ISD files.
-*/
+// This package is used to read and write ISD files.
 
 package w_isd
 

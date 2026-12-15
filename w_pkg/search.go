@@ -1,7 +1,6 @@
-//Package w_pkg - search implementation
-/*
-Copyright © 2024 Silicon Labs
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 package w_pkg
 

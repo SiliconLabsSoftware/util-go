@@ -1,13 +1,13 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Running external programs for APACK functions: platform checks, environment setup,
-and execute helpers ported from wing-daemon apack-util.js.
-
-Typical flow: ParseCommandLine (or (*ApackFunction).Command) for the executable referent (key
-into executable.{...}) and argument slice; (*AdapterPack).Run* resolves the referent via
-executables[].exe inside the pack, then calls one of the ExecuteProgram* functions.
-*/
+// Running external programs for APACK functions: platform checks, environment setup,
+// and execute helpers ported from wing-daemon apack-util.js.
+//
+// Typical flow: ParseCommandLine (or (*ApackFunction).Command) for the executable referent (key
+// into executable.{...}) and argument slice; (*AdapterPack).Run* resolves the referent via
+// executables[].exe inside the pack, then calls one of the ExecuteProgram* functions.
 
 package w_apack
 

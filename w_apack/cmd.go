@@ -1,8 +1,8 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Command-line parsing for APACK run templates (ported from wing-daemon apack-util.js).
-*/
+// Command-line parsing for APACK run templates (ported from wing-daemon apack-util.js).
 
 package w_apack
 

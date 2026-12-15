@@ -1,10 +1,10 @@
 //go:build !windows
 
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Detached child process attributes on Unix (ported from Node child_process spawn detached).
-*/
+// Detached child process attributes on Unix (ported from Node child_process spawn detached).
 
 package w_apack
 

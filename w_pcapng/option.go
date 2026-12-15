@@ -1,7 +1,6 @@
-/*
-Copyright © 2023 Silicon Labs
-Author: timotej.ecimovic@silabs.com
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 // Options are what can be attached to the messages in blocks
 

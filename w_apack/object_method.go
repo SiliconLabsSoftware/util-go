@@ -1,8 +1,8 @@
-/*
-Copyright © 2026 Silicon Labs
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
-Package w_apack defines types for the APACK object model.
-*/
+// Package w_apack defines types for the APACK object model.
 
 package w_apack
 

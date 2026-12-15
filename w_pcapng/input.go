@@ -1,7 +1,6 @@
-/*
-Copyright © 2023 Silicon Labs
-Author: timotej.ecimovic@silabs.com
-*/
+// SPDX-License-Identifier: Zlib
+//
+// Copyright (c) 2026 Silicon Labs
 
 // This file contains the toplevel API for reading in the PCAPNG data.
 

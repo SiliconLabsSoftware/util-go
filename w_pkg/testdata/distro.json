@@ -1,0 +1,63 @@
+{
+  "id": "alpha5",
+  "description": "Distribution site for generated archive content",
+  "featureLevel": 0,
+  "sites": [
+    {
+      "id": "sdm",
+      "description": "tools",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/twireless-generic-frontend-artifacts/wing/main/latest/site.json",
+      "availability": "public"
+    },
+    {
+      "id": "slt",
+      "description": "slt",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/releases/alpha5/slt-site.json",
+      "availability": "public"
+    },
+    {
+      "id": "v6-dev",
+      "description": "Studio v6 Development site",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/releases/alpha5/v6-dev-site.json",
+      "availability": "public"
+    },
+    {
+      "id": "v6-prod",
+      "description": "Studio v6 Production site",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/v6-prod-site.json",
+      "availability": "public"
+    },
+    {
+      "id": "slc",
+      "description": "slc cli",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/slc-site.json",
+      "availability": "public"
+    },
+    {
+      "id": "commander-temp",
+      "description": "temporary commander to fix ui launching",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/commander-temp.json",
+      "availability": "public"
+    },
+    {
+      "id": "zap",
+      "description": "zap cli",
+      "featureLevel": 0,
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/apack-artifacts-cbs/rel/apack_zap/site.json",
+      "availability": "public"
+    },
+    {
+      "id": "exx32",
+      "description": "Exx32 apack",
+      "featureLevel": 0,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/v5/apack-artifacts-cbs/rel/apack_exx32/site.json",
+      "availability": "public"
+    }
+  ]
+}

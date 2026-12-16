@@ -1,0 +1,11 @@
+// go.work.example — copy to go.work (gitignored) and adjust paths for your local checkout.
+// See: https://go.dev/doc/tutorial/workspaces
+
+go 1.27
+
+use (
+	./src
+	./src-dev
+	../path/to/util-go
+	../path/to/ai-go
+)

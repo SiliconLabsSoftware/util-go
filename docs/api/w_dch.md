@@ -74,7 +74,7 @@ func DecodeAppendedInfo(appendedInfo uint8) (*AppendedInfoDetails, error)
 Extracts Appended Info details from the appendedInfoConfig byte.
 
 <a name="DebugMessage"></a>
-## type [DebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L22-L24>)
+## type [DebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L21-L23>)
 
 
 
@@ -85,7 +85,7 @@ type DebugMessage struct {
 ```
 
 <a name="CreateCurrentDebugMessage"></a>
-### func [CreateCurrentDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L131>)
+### func [CreateCurrentDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L130>)
 
 ```go
 func CreateCurrentDebugMessage(messageType uint16, sequence uint16, payload []byte) (*DebugMessage, error)
@@ -94,7 +94,7 @@ func CreateCurrentDebugMessage(messageType uint16, sequence uint16, payload []by
 Creates a version 3 debug message with the timestamp set to current time on the PC.
 
 <a name="CreateDebugMessage"></a>
-### func [CreateDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L136>)
+### func [CreateDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L135>)
 
 ```go
 func CreateDebugMessage(version uint16, timestamp uint64, messageType uint16, sequence uint16, payload []byte) (*DebugMessage, error)
@@ -103,7 +103,7 @@ func CreateDebugMessage(version uint16, timestamp uint64, messageType uint16, se
 Creates a structured debug message
 
 <a name="CreateDebugMessageFromRawPayload"></a>
-### func [CreateDebugMessageFromRawPayload](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L162>)
+### func [CreateDebugMessageFromRawPayload](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L161>)
 
 ```go
 func CreateDebugMessageFromRawPayload(raw []byte) (*DebugMessage, error)
@@ -112,7 +112,7 @@ func CreateDebugMessageFromRawPayload(raw []byte) (*DebugMessage, error)
 This function gets the contents of a debug message, WITHOUT the framing as an argument and creates a DebugMessage out of it.
 
 <a name="DeframeDebugMessage"></a>
-### func [DeframeDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L174>)
+### func [DeframeDebugMessage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L173>)
 
 ```go
 func DeframeDebugMessage(raw []byte) (*DebugMessage, error)
@@ -121,7 +121,7 @@ func DeframeDebugMessage(raw []byte) (*DebugMessage, error)
 This function gets the contents of a debug message, WITH the framing as an argument and creates a DebugMessage out of it.
 
 <a name="DebugMessage.Format"></a>
-### func \(\*DebugMessage\) [Format](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L113>)
+### func \(\*DebugMessage\) [Format](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L112>)
 
 ```go
 func (dm *DebugMessage) Format() string
@@ -130,7 +130,7 @@ func (dm *DebugMessage) Format() string
 
 
 <a name="DebugMessage.Framed"></a>
-### func \(\*DebugMessage\) [Framed](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L32>)
+### func \(\*DebugMessage\) [Framed](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L31>)
 
 ```go
 func (dm *DebugMessage) Framed() []byte
@@ -139,7 +139,7 @@ func (dm *DebugMessage) Framed() []byte
 Returns the raw debug message, with framing \[ LEN .... \] included.
 
 <a name="DebugMessage.Length"></a>
-### func \(\*DebugMessage\) [Length](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L48>)
+### func \(\*DebugMessage\) [Length](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L47>)
 
 ```go
 func (dm *DebugMessage) Length() uint32
@@ -148,7 +148,7 @@ func (dm *DebugMessage) Length() uint32
 
 
 <a name="DebugMessage.NetworkAnalyzerEventType"></a>
-### func \(\*DebugMessage\) [NetworkAnalyzerEventType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L68>)
+### func \(\*DebugMessage\) [NetworkAnalyzerEventType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L67>)
 
 ```go
 func (dm *DebugMessage) NetworkAnalyzerEventType() (uint32, string)
@@ -157,7 +157,7 @@ func (dm *DebugMessage) NetworkAnalyzerEventType() (uint32, string)
 Returns the Network Analyzer event type for this debug message and its name. TODO: Currently hardcoded for packet\-based exports so data is visible. Calculate this properly for all debug message types.
 
 <a name="DebugMessage.Payload"></a>
-### func \(\*DebugMessage\) [Payload](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L102>)
+### func \(\*DebugMessage\) [Payload](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L101>)
 
 ```go
 func (dm *DebugMessage) Payload() []byte
@@ -166,7 +166,7 @@ func (dm *DebugMessage) Payload() []byte
 
 
 <a name="DebugMessage.Raw"></a>
-### func \(\*DebugMessage\) [Raw](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L27>)
+### func \(\*DebugMessage\) [Raw](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L26>)
 
 ```go
 func (dm *DebugMessage) Raw() []byte
@@ -175,7 +175,7 @@ func (dm *DebugMessage) Raw() []byte
 Returns the raw debug message. Does not include the framing.
 
 <a name="DebugMessage.RawPayloadHex"></a>
-### func \(\*DebugMessage\) [RawPayloadHex](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L118>)
+### func \(\*DebugMessage\) [RawPayloadHex](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L117>)
 
 ```go
 func (dm *DebugMessage) RawPayloadHex() string
@@ -184,7 +184,7 @@ func (dm *DebugMessage) RawPayloadHex() string
 Returns the raw payload as a space separated hex string in the format AB CD EF
 
 <a name="DebugMessage.Sequence"></a>
-### func \(\*DebugMessage\) [Sequence](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L91>)
+### func \(\*DebugMessage\) [Sequence](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L90>)
 
 ```go
 func (dm *DebugMessage) Sequence() uint16
@@ -193,7 +193,7 @@ func (dm *DebugMessage) Sequence() uint16
 
 
 <a name="DebugMessage.Timestamp"></a>
-### func \(\*DebugMessage\) [Timestamp](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L52>)
+### func \(\*DebugMessage\) [Timestamp](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L51>)
 
 ```go
 func (dm *DebugMessage) Timestamp() uint64
@@ -202,7 +202,7 @@ func (dm *DebugMessage) Timestamp() uint64
 
 
 <a name="DebugMessage.Type"></a>
-### func \(\*DebugMessage\) [Type](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L80>)
+### func \(\*DebugMessage\) [Type](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L79>)
 
 ```go
 func (dm *DebugMessage) Type() uint16
@@ -211,7 +211,7 @@ func (dm *DebugMessage) Type() uint16
 
 
 <a name="DebugMessage.Version"></a>
-### func \(\*DebugMessage\) [Version](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L44>)
+### func \(\*DebugMessage\) [Version](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dch/debug_message.go#L43>)
 
 ```go
 func (dm *DebugMessage) Version() uint16

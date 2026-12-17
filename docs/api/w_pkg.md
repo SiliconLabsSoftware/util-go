@@ -6,14 +6,16 @@
 import "github.com/SiliconLabsSoftware/util-go/w_pkg"
 ```
 
-Package w\_pkg implements SLT / Wing archive package distribution: JSON types for distro, site, local install metadata, and shared tools.json discovery; discovery, listing, search, install, uninstall, update, and printing of packages under SLT archive conventions.
+Package w\_pkg implements SLT / Wing archive package distribution: JSON types for distro, site, and local install metadata; discovery, listing, search, install, uninstall, update, and printing of packages under SLT archive conventions.
 
 ## Index
 
 - [Constants](<#constants>)
 - [Variables](<#variables>)
 - [func AddPathsToGithubPath\(\) error](<#AddPathsToGithubPath>)
+- [func CompareVersionStrings\(a, b string\) int](<#CompareVersionStrings>)
 - [func CreateSltIniContent\(updateSite SltUpdateSite\) string](<#CreateSltIniContent>)
+- [func DefaultToolsJsonExists\(\) bool](<#DefaultToolsJsonExists>)
 - [func DefaultToolsJsonFile\(\) string](<#DefaultToolsJsonFile>)
 - [func DownloadAndInstallGroup\(groupId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions\) error](<#DownloadAndInstallGroup>)
 - [func DownloadCacheDirectory\(\) string](<#DownloadCacheDirectory>)
@@ -21,8 +23,10 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [func InitConfiguration\(data \[\]byte\) error](<#InitConfiguration>)
 - [func InitPaths\(values map\[string\]string\)](<#InitPaths>)
 - [func InitRawConfiguration\(paths json.RawMessage\) error](<#InitRawConfiguration>)
+- [func IsValidLocalManifest\(localJsonPath string\) bool](<#IsValidLocalManifest>)
 - [func LoadAdditionalUpdateSiteAliases\(url string, timeout time.Duration\) error](<#LoadAdditionalUpdateSiteAliases>)
 - [func LocalJsonFile\(\) string](<#LocalJsonFile>)
+- [func LocateToolsPackagePath\(tools ToolsPackagesMap, id string\) \(string, error\)](<#LocateToolsPackagePath>)
 - [func PathAddition\(\) \(string, error\)](<#PathAddition>)
 - [func PathAdditionArray\(\) \(\[\]string, error\)](<#PathAdditionArray>)
 - [func PathAdditionLines\(\) \(string, error\)](<#PathAdditionLines>)
@@ -33,13 +37,17 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [func PrintPackageList\(noEmoji bool\) error](<#PrintPackageList>)
 - [func PrintRemotePackages\(pkgIds \[\]string, noEmoji bool\) error](<#PrintRemotePackages>)
 - [func PrintSite\(site \*WingSite, noEmoji bool\)](<#PrintSite>)
-- [func PrintToolsJson\(tools ToolsPackagesMap\) error](<#PrintToolsJson>)
+- [func PrintToolsJson\(tools ToolsPackagesMap, path string, noEmoji bool\) error](<#PrintToolsJson>)
+- [func PrintToolsJsonJSON\(tools ToolsPackagesMap\) error](<#PrintToolsJsonJSON>)
 - [func RemoveAllPackages\(\) \(int, error\)](<#RemoveAllPackages>)
+- [func ResolveActiveInstallDir\(probeIds ...string\) \(string, error\)](<#ResolveActiveInstallDir>)
+- [func ResolveInstallDirFromTools\(tools ToolsPackagesMap, probeIds ...string\) \(string, error\)](<#ResolveInstallDirFromTools>)
 - [func SetArchDistroUrl\(\)](<#SetArchDistroUrl>)
 - [func SetDownloadCacheDirectory\(path string\)](<#SetDownloadCacheDirectory>)
 - [func SetGlobalDistroUrl\(\)](<#SetGlobalDistroUrl>)
 - [func SetRootDistroUrl\(url string\)](<#SetRootDistroUrl>)
 - [func SetWingDistroUrl\(\)](<#SetWingDistroUrl>)
+- [func ToolsJsonExists\(path string\) bool](<#ToolsJsonExists>)
 - [func WriteLocalInfo\(info \*WingLocalInfo\) error](<#WriteLocalInfo>)
 - [type PackageByPlatform](<#PackageByPlatform>)
   - [func \(a PackageByPlatform\) Len\(\) int](<#PackageByPlatform.Len>)
@@ -56,10 +64,12 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
   - [func \(s SltUpdateSite\) SltDefaultIniContent\(\) string](<#SltUpdateSite.SltDefaultIniContent>)
   - [func \(s SltUpdateSite\) SltUrl\(\) string](<#SltUpdateSite.SltUrl>)
 - [type ToolsPackage](<#ToolsPackage>)
+  - [func LocateToolsPackage\(tools ToolsPackagesMap, id string\) \(\*ToolsPackage, error\)](<#LocateToolsPackage>)
   - [func \(t ToolsPackage\) Equal\(other ToolsPackage\) bool](<#ToolsPackage.Equal>)
 - [type ToolsPackagesMap](<#ToolsPackagesMap>)
   - [func ReadDefaultToolsJson\(\) \(ToolsPackagesMap, error\)](<#ReadDefaultToolsJson>)
   - [func ReadToolsJson\(path string\) \(ToolsPackagesMap, error\)](<#ReadToolsJson>)
+  - [func \(t ToolsPackagesMap\) Count\(\) int](<#ToolsPackagesMap.Count>)
 - [type WingDistro](<#WingDistro>)
   - [func Distro\(\) \(\*WingDistro, \*url.URL, error\)](<#Distro>)
 - [type WingGroup](<#WingGroup>)
@@ -68,12 +78,15 @@ Package w\_pkg implements SLT / Wing archive package distribution: JSON types fo
 - [type WingGroupPackage](<#WingGroupPackage>)
 - [type WingLocalInfo](<#WingLocalInfo>)
   - [func ReadLocalInfo\(\) \(\*WingLocalInfo, error\)](<#ReadLocalInfo>)
+  - [func ReadLocalInfoFrom\(localJsonPath string\) \(\*WingLocalInfo, error\)](<#ReadLocalInfoFrom>)
   - [func \(local \*WingLocalInfo\) AddDownload\(pkg \*WingPackage, downloadFile string, installPath string\) \*WingLocalPackage](<#WingLocalInfo.AddDownload>)
   - [func \(local \*WingLocalInfo\) Count\(\) int](<#WingLocalInfo.Count>)
   - [func \(local \*WingLocalInfo\) RemoveVersionedPackage\(id string, version string\)](<#WingLocalInfo.RemoveVersionedPackage>)
 - [type WingLocalPackage](<#WingLocalPackage>)
   - [func DownloadAndInstallPackage\(pkgId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions, siteArray \[\]\*WingSite, localInfo \*WingLocalInfo\) \(\*WingLocalPackage, error\)](<#DownloadAndInstallPackage>)
+  - [func FindActivePackage\(id string, tags ...string\) \(\*WingLocalPackage, error\)](<#FindActivePackage>)
   - [func FindLocalPackage\(id string\) \*WingLocalPackage](<#FindLocalPackage>)
+  - [func FindLocalPackageFrom\(localJsonPath string, id string, tags ...string\) \(\*WingLocalPackage, error\)](<#FindLocalPackageFrom>)
   - [func InstallDownloadedPackage\(pkg \*WingPackage, downloadFile string, forceClean bool, localInfo \*WingLocalInfo\) \(\*WingLocalPackage, error\)](<#InstallDownloadedPackage>)
   - [func InstallPackage\(pkgId string, version string, forceClean bool, requiredTags \[\]string, sec \*w\_go.DownloadOptions, siteArray \[\]\*WingSite, localInfo \*WingLocalInfo, installPkg \*WingPackage\) \(\*WingLocalPackage, error\)](<#InstallPackage>)
   - [func RemovePackage\(id string, tags \[\]string\) \(\*WingLocalPackage, error\)](<#RemovePackage>)
@@ -141,7 +154,7 @@ var (
 ```
 
 <a name="AddPathsToGithubPath"></a>
-## func [AddPathsToGithubPath](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L311>)
+## func [AddPathsToGithubPath](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L473>)
 
 ```go
 func AddPathsToGithubPath() error
@@ -150,6 +163,26 @@ func AddPathsToGithubPath() error
 This function checks if the GITHUB\_PATH environment variable is set, and if so, it reads the existing paths from the file specified by GITHUB\_PATH, combines them with the new paths generated by PathAdditionLines, removes duplicates while preserving order, and writes the combined list of paths back to the file. If GITHUB\_PATH is not set, it prints a warning and does nothing. If there is an error reading or writing the file, it returns the error. The purpose is, that you can simply execute this function inside the CI environment on Github, and it will update the path correctly.
 
 Note that if GITHUB\_PATH is not set, this function will not do anything, and it will not return an error. This is because GITHUB\_PATH is only set in the Github Actions environment, and we don't want to cause errors in other environments where this function might be called.
+
+<a name="CompareVersionStrings"></a>
+## func [CompareVersionStrings](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/version_compare.go#L36>)
+
+```go
+func CompareVersionStrings(a, b string) int
+```
+
+CompareVersionStrings compares two version strings and returns \-1 if a is older than b, 0 if they are equivalent, and 1 if a is newer than b.
+
+It follows SemVer precedence rules but tolerates non\-SemVer versions such as "12.2.rel1" or "5.8.0.1". Only the standard library is used and numeric segments of arbitrary length are supported \(no integer overflow\).
+
+Rules, applied in order:
+
+1. Build metadata \(everything from the first '\+'\) is ignored.
+2. The remainder is split on the first '\-' into a core and an optional prerelease. A version such as "12.2.rel1" has no '\-' and is all core.
+3. Core segments \(split on '.'\) are compared pairwise, the shorter side being zero\-padded. Two numeric segments compare numerically; a numeric segment is older than a non\-numeric one \(12.2.33 \< 12.2.rel1\); two non\-numeric segments compare by case\-sensitive ASCII order. If all values tie but the segment counts differ, the shorter core is older \(1.2 \< 1.2.0, 5.8.0 \< 5.8.0.1\).
+4. A version without prerelease is newer than one with a prerelease \(1.0.0\-rc.1 \< 1.0.0\).
+5. Prerelease segments \(split on '.', no padding\) are compared pairwise: numeric vs numeric numerically \(rc.2 \< rc.10\), numeric is older than non\-numeric \(alpha.1 \< alpha.beta\), non\-numeric vs non\-numeric by ASCII order \(alpha \< alpha\-1\). A prerelease that is a prefix of another is older \(alpha \< alpha.0 \< alpha.1\).
+6. An empty version is older than any non\-empty version; two empty versions are equal.
 
 <a name="CreateSltIniContent"></a>
 ## func [CreateSltIniContent](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L148>)
@@ -160,8 +193,17 @@ func CreateSltIniContent(updateSite SltUpdateSite) string
 
 CreateSltIniContent builds the default SLT INI file content for the given update site.
 
+<a name="DefaultToolsJsonExists"></a>
+## func [DefaultToolsJsonExists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L79>)
+
+```go
+func DefaultToolsJsonExists() bool
+```
+
+DefaultToolsJsonExists reports whether the default tools.json \(see DefaultToolsJsonFile\) exists as a regular file.
+
 <a name="DefaultToolsJsonFile"></a>
-## func [DefaultToolsJsonFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L36>)
+## func [DefaultToolsJsonFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L50>)
 
 ```go
 func DefaultToolsJsonFile() string
@@ -169,8 +211,10 @@ func DefaultToolsJsonFile() string
 
 DefaultToolsJsonFile returns the default shared tools.json path \(\~/.silabs/tools.json\).
 
+It panics if the user home directory cannot be determined.
+
 <a name="DownloadAndInstallGroup"></a>
-## func [DownloadAndInstallGroup](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L237-L238>)
+## func [DownloadAndInstallGroup](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L236-L237>)
 
 ```go
 func DownloadAndInstallGroup(groupId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions) error
@@ -197,7 +241,7 @@ func GetRootDistroUrl() string
 
 
 <a name="InitConfiguration"></a>
-## func [InitConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L16>)
+## func [InitConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L15>)
 
 ```go
 func InitConfiguration(data []byte) error
@@ -215,13 +259,26 @@ func InitPaths(values map[string]string)
 InitPaths installs the path URL registry. values is keyed by the former variable names. A nil or empty map clears the registry. The Wing distro \(wingDistroUrl\) becomes the root distro, which is what the package used to select on startup.
 
 <a name="InitRawConfiguration"></a>
-## func [InitRawConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L31>)
+## func [InitRawConfiguration](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/configuration.go#L30>)
 
 ```go
 func InitRawConfiguration(paths json.RawMessage) error
 ```
 
 InitRawConfiguration installs path URLs from an already\-extracted "paths" JSON object. Callers that parse a larger configuration document once can pass the paths fragment here without re\-parsing the whole document.
+
+<a name="IsValidLocalManifest"></a>
+## func [IsValidLocalManifest](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L173>)
+
+```go
+func IsValidLocalManifest(localJsonPath string) bool
+```
+
+IsValidLocalManifest reports whether localJsonPath is a usable local.json manifest.
+
+It returns true only if the file exists, is readable, and parses as a JSON object that contains a non\-null "packages" array. An empty array \("packages": \[\]\) is valid. It returns false for a missing file, a directory, unreadable or malformed JSON, a top\-level value that is not an object \(for example the "\[\]" that SLT writes at \<activeRoot\>/local.json\), and for "packages" that is missing or null.
+
+This function is strictly read\-only: it never creates or modifies anything on disk.
 
 <a name="LoadAdditionalUpdateSiteAliases"></a>
 ## func [LoadAdditionalUpdateSiteAliases](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/paths.go#L68>)
@@ -233,7 +290,7 @@ func LoadAdditionalUpdateSiteAliases(url string, timeout time.Duration) error
 LoadAdditionalUpdateSiteAliases downloads JSON from url \(object of string alias → path\) and stores it as additional update\-site aliases used by GetUpdateSite and AdditionalUpdateSites. The download is aborted if it exceeds timeout. On failure the previously loaded additional aliases are cleared and the error is returned.
 
 <a name="LocalJsonFile"></a>
-## func [LocalJsonFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L22>)
+## func [LocalJsonFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L23>)
 
 ```go
 func LocalJsonFile() string
@@ -241,8 +298,17 @@ func LocalJsonFile() string
 
 
 
+<a name="LocateToolsPackagePath"></a>
+## func [LocateToolsPackagePath](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L175>)
+
+```go
+func LocateToolsPackagePath(tools ToolsPackagesMap, id string) (string, error)
+```
+
+LocateToolsPackagePath returns the install path for package id from tools. It delegates to LocateToolsPackage: the highest\-version entry whose Path exists on disk is used. Empty id, missing id, missing path, or a path that does not exist yields an error.
+
 <a name="PathAddition"></a>
-## func [PathAddition](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L295>)
+## func [PathAddition](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L457>)
 
 ```go
 func PathAddition() (string, error)
@@ -251,7 +317,7 @@ func PathAddition() (string, error)
 This function returns a string of paths to be added to the PATH environment variable, based on the local packages that are installed. It calls PathAdditionArray to get the array of paths, and then joins them with the appropriate separator for the operating system \(":" for Unix\-like systems and ";" for Windows\). If there is an error getting the array of paths, it returns the error.
 
 <a name="PathAdditionArray"></a>
-## func [PathAdditionArray](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L267>)
+## func [PathAdditionArray](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L429>)
 
 ```go
 func PathAdditionArray() ([]string, error)
@@ -260,7 +326,7 @@ func PathAdditionArray() ([]string, error)
 This function returns an array of paths to be added to the PATH environment variable, based on the local packages that are installed. It reads the local info, and for each package that has a non\-empty Path field, it constructs the actual path by joining the InstallPath and Path fields. It ensures that there are no duplicate paths in the returned array. If there is an error reading the local info, it returns the error.
 
 <a name="PathAdditionLines"></a>
-## func [PathAdditionLines](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L286>)
+## func [PathAdditionLines](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L448>)
 
 ```go
 func PathAdditionLines() (string, error)
@@ -332,22 +398,55 @@ func PrintSite(site *WingSite, noEmoji bool)
 PrintSite prints one site's groups and packages using the same formatting as PrintPackageList, without touching local install metadata.
 
 <a name="PrintToolsJson"></a>
-## func [PrintToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L80>)
+## func [PrintToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L304>)
 
 ```go
-func PrintToolsJson(tools ToolsPackagesMap) error
+func PrintToolsJson(tools ToolsPackagesMap, path string, noEmoji bool) error
 ```
 
-PrintToolsJson pretty\-prints tools to stdout as indented JSON.
+PrintToolsJson prints a human\-readable listing of tools with emojis. path is shown in the header \(the tools.json file that was read\).
+
+<a name="PrintToolsJsonJSON"></a>
+## func [PrintToolsJsonJSON](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L331>)
+
+```go
+func PrintToolsJsonJSON(tools ToolsPackagesMap) error
+```
+
+PrintToolsJsonJSON pretty\-prints tools to stdout as indented JSON.
 
 <a name="RemoveAllPackages"></a>
-## func [RemoveAllPackages](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L244>)
+## func [RemoveAllPackages](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L406>)
 
 ```go
 func RemoveAllPackages() (int, error)
 ```
 
 Removes all versions of a given package id matching the provided tags, and returns the packages that it removed. If tags is nil or 0 length slice,
+
+<a name="ResolveActiveInstallDir"></a>
+## func [ResolveActiveInstallDir](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L261>)
+
+```go
+func ResolveActiveInstallDir(probeIds ...string) (string, error)
+```
+
+ResolveActiveInstallDir returns the directory holding the active package install manifest \(local.json\).
+
+If \~/.silabs/tools.json exists it is authoritative: the directory is derived via ResolveInstallDirFromTools\(tools, probeIds...\) and any failure is returned without falling back to the legacy location. If tools.json does not exist, the legacy directory \~/.silabs/slt/installs/archive is used, but only when it contains a valid local.json. Otherwise an error is returned.
+
+<a name="ResolveInstallDirFromTools"></a>
+## func [ResolveInstallDirFromTools](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L216>)
+
+```go
+func ResolveInstallDirFromTools(tools ToolsPackagesMap, probeIds ...string) (string, error)
+```
+
+ResolveInstallDirFromTools derives the active package install directory from tools: the parent directory of a probed package's install path, provided it contains a valid local.json manifest.
+
+When probeIds are given they are probed in the order given and nothing else is considered. When none are given, the default ids "sdm\-service", "sdm\-cli", "sdm", "sdm\-meta" and "commander" are probed first, followed by every other entry \(in sorted\-id order\) whose Type is not "system".
+
+For each probed id only entries with an existing, non\-empty Path qualify, tried from the highest version down. The path is cleaned \(so trailing slashes are ignored\) before taking its parent, and the parent must contain a valid local.json. The first valid directory is returned; otherwise an error.
 
 <a name="SetArchDistroUrl"></a>
 ## func [SetArchDistroUrl](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/common.go#L84>)
@@ -394,8 +493,17 @@ func SetWingDistroUrl()
 
 
 
+<a name="ToolsJsonExists"></a>
+## func [ToolsJsonExists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L72>)
+
+```go
+func ToolsJsonExists(path string) bool
+```
+
+ToolsJsonExists reports whether path refers to an existing regular file. Directories and missing paths yield false.
+
 <a name="WriteLocalInfo"></a>
-## func [WriteLocalInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L97>)
+## func [WriteLocalInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L98>)
 
 ```go
 func WriteLocalInfo(info *WingLocalInfo) error
@@ -537,7 +645,7 @@ func (s SltUpdateSite) SltUrl() string
 
 
 <a name="ToolsPackage"></a>
-## type [ToolsPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L19-L24>)
+## type [ToolsPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L22-L27>)
 
 ToolsPackage represents one package entry from \~/.silabs/tools.json. The package id is normally the map key in ToolsPackagesMap; Id may still be present in JSON via the omitempty tag.
 
@@ -550,8 +658,17 @@ type ToolsPackage struct {
 }
 ```
 
+<a name="LocateToolsPackage"></a>
+### func [LocateToolsPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L145>)
+
+```go
+func LocateToolsPackage(tools ToolsPackagesMap, id string) (*ToolsPackage, error)
+```
+
+LocateToolsPackage returns the best installed entry for package id from tools. Only entries whose Path is non\-empty and exists on disk qualify; among those the highest version \(per CompareVersionStrings, so non\-SemVer versions such as "12.2.rel1" are tolerated\) wins, and the first listed entry wins on ties. The result is a pointer to a copy, so modifying it does not affect tools. An empty id, an unknown id, or no qualifying entry yields an error.
+
 <a name="ToolsPackage.Equal"></a>
-### func \(ToolsPackage\) [Equal](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L30>)
+### func \(ToolsPackage\) [Equal](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L42>)
 
 ```go
 func (t ToolsPackage) Equal(other ToolsPackage) bool
@@ -560,7 +677,7 @@ func (t ToolsPackage) Equal(other ToolsPackage) bool
 Equal reports whether two ToolsPackage values match on all fields.
 
 <a name="ToolsPackagesMap"></a>
-## type [ToolsPackagesMap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L27>)
+## type [ToolsPackagesMap](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L30>)
 
 ToolsPackagesMap is the top\-level tools.json object: package id → entries.
 
@@ -569,7 +686,7 @@ type ToolsPackagesMap map[string][]ToolsPackage
 ```
 
 <a name="ReadDefaultToolsJson"></a>
-### func [ReadDefaultToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L75>)
+### func [ReadDefaultToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L114>)
 
 ```go
 func ReadDefaultToolsJson() (ToolsPackagesMap, error)
@@ -578,13 +695,22 @@ func ReadDefaultToolsJson() (ToolsPackagesMap, error)
 ReadDefaultToolsJson reads \~/.silabs/tools.json.
 
 <a name="ReadToolsJson"></a>
-### func [ReadToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L47>)
+### func [ReadToolsJson](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L86>)
 
 ```go
 func ReadToolsJson(path string) (ToolsPackagesMap, error)
 ```
 
 ReadToolsJson reads and parses tools.json from path into a ToolsPackagesMap. A missing file yields an empty map and a nil error. Empty file content also yields an empty map.
+
+<a name="ToolsPackagesMap.Count"></a>
+### func \(ToolsPackagesMap\) [Count](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L33>)
+
+```go
+func (t ToolsPackagesMap) Count() int
+```
+
+Count returns the total number of package entries across all ids.
 
 <a name="WingDistro"></a>
 ## type [WingDistro](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/pkg_types.go#L22-L27>)
@@ -626,7 +752,7 @@ type WingGroup struct {
 ```
 
 <a name="SearchClosestCompositePackage"></a>
-### func [SearchClosestCompositePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L172>)
+### func [SearchClosestCompositePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L171>)
 
 ```go
 func SearchClosestCompositePackage(id string, version string, siteArray []*WingSite, searchClosest bool) (*WingGroup, error)
@@ -671,13 +797,35 @@ type WingLocalInfo struct {
 ```
 
 <a name="ReadLocalInfo"></a>
-### func [ReadLocalInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L39>)
+### func [ReadLocalInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L40>)
 
 ```go
 func ReadLocalInfo() (*WingLocalInfo, error)
 ```
 
 
+
+<a name="ReadLocalInfoFrom"></a>
+### func [ReadLocalInfoFrom](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L221>)
+
+```go
+func ReadLocalInfoFrom(localJsonPath string) (*WingLocalInfo, error)
+```
+
+ReadLocalInfoFrom reads the local.json manifest at localJsonPath and returns its content, cleaned up in memory only.
+
+If localJsonPath is empty, LocalJsonFile\(\) is used.
+
+Unlike ReadLocalInfo, this function is STRICTLY READ\-ONLY: it never writes the manifest back and never creates files or directories \(the only exception is the fallback to LocalJsonFile\(\) for an empty path, which resolves the default download cache directory exactly as ReadLocalInfo does\).
+
+Behavior:
+
+- A missing file yields an empty WingLocalInfo \(MetaFile set to the path\) and no error.
+- A file whose top\-level JSON value is not an object \(for example "\[\]"\) is an error.
+- The featureLevel is validated against the client's feature level; a greater value is an error. The returned FeatureLevel is PackageLibraryFeatureLevel.
+- Relative, non\-empty InstallPath values are resolved against the directory containing localJsonPath; absolute ones are kept. All are passed through filepath.Clean, and forward slashes are converted to the OS separator.
+- Nil entries, entries whose resolved InstallPath does not exist on disk, and duplicate entries \(same Id, Version and InstallPath\) are dropped from the result.
+- MetaFile is set to localJsonPath.
 
 <a name="WingLocalInfo.AddDownload"></a>
 ### func \(\*WingLocalInfo\) [AddDownload](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/pkg_types.go#L145>)
@@ -733,7 +881,7 @@ type WingLocalPackage struct {
 ```
 
 <a name="DownloadAndInstallPackage"></a>
-### func [DownloadAndInstallPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L377-L378>)
+### func [DownloadAndInstallPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L376-L377>)
 
 ```go
 func DownloadAndInstallPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions, siteArray []*WingSite, localInfo *WingLocalInfo) (*WingLocalPackage, error)
@@ -741,8 +889,17 @@ func DownloadAndInstallPackage(pkgId string, version string, forceClean bool, re
 
 
 
+<a name="FindActivePackage"></a>
+### func [FindActivePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/tools.go#L284>)
+
+```go
+func FindActivePackage(id string, tags ...string) (*WingLocalPackage, error)
+```
+
+FindActivePackage looks up package id \(optionally filtered by tags\) in the active install directory's local.json, as located by ResolveActiveInstallDir. The result of FindLocalPackageFrom is returned unchanged: \(nil, nil\) when the package is not found, and \(nil, err\) when resolution, reading or parsing fails.
+
 <a name="FindLocalPackage"></a>
-### func [FindLocalPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L155>)
+### func [FindLocalPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L156>)
 
 ```go
 func FindLocalPackage(id string) *WingLocalPackage
@@ -750,8 +907,27 @@ func FindLocalPackage(id string) *WingLocalPackage
 
 Finds a local package installed, or nil if not found
 
+<a name="FindLocalPackageFrom"></a>
+### func [FindLocalPackageFrom](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L292>)
+
+```go
+func FindLocalPackageFrom(localJsonPath string, id string, tags ...string) (*WingLocalPackage, error)
+```
+
+FindLocalPackageFrom finds the highest\-version package with the given id in the local.json manifest at localJsonPath \(see ReadLocalInfoFrom for how the manifest is read, resolved and filtered; an empty path falls back to LocalJsonFile\(\)\).
+
+Tags use AND semantics: every tag in tags must be present in the package's Tags. If no tags are given, all packages with a matching id are considered. Versions are compared with CompareVersionStrings \(SemVer 2.0 plus SLT extended versions\); on ties the first matching entry in the manifest is kept.
+
+Return values:
+
+- \(pkg, nil\) when a match is found.
+- \(nil, nil\) when the manifest was read successfully but no package matches.
+- \(nil, err\) when the manifest cannot be read or parsed.
+
+This function is read\-only; it never modifies the manifest.
+
 <a name="InstallDownloadedPackage"></a>
-### func [InstallDownloadedPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L344-L345>)
+### func [InstallDownloadedPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L343-L344>)
 
 ```go
 func InstallDownloadedPackage(pkg *WingPackage, downloadFile string, forceClean bool, localInfo *WingLocalInfo) (*WingLocalPackage, error)
@@ -769,7 +945,7 @@ func InstallPackage(pkgId string, version string, forceClean bool, requiredTags 
 InstallPackage \- the new implementation for package installation implemented according to SLT Archive Pkgs distribution requirements.
 
 <a name="RemovePackage"></a>
-### func [RemovePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L225>)
+### func [RemovePackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L387>)
 
 ```go
 func RemovePackage(id string, tags []string) (*WingLocalPackage, error)
@@ -778,7 +954,7 @@ func RemovePackage(id string, tags []string) (*WingLocalPackage, error)
 Removes the first version of a given package id matching the provided tags. If tags is nil or 0 length slice, tag matching is not a factour
 
 <a name="RemoveVersionedPackage"></a>
-### func [RemoveVersionedPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L235>)
+### func [RemoveVersionedPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/local.go#L397>)
 
 ```go
 func RemoveVersionedPackage(id string, version string, tags []string) (*WingLocalPackage, error)
@@ -787,7 +963,7 @@ func RemoveVersionedPackage(id string, version string, tags []string) (*WingLoca
 Removes a specific version of a given package id matching the provided tags, and returns the package that it removed.
 
 <a name="UninstallPackage"></a>
-### func [UninstallPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/uninstall.go#L7>)
+### func [UninstallPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/uninstall.go#L11>)
 
 ```go
 func UninstallPackage(pkgId string, version string, includeDeps bool, force bool) (*WingLocalPackage, error)
@@ -843,7 +1019,7 @@ func DownloadIndividualPackage(packageId string, version string, requiredTags []
 
 
 <a name="DownloadPackage"></a>
-### func [DownloadPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L324-L325>)
+### func [DownloadPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/download.go#L323-L324>)
 
 ```go
 func DownloadPackage(pkgId string, version string, forceClean bool, requiredTags []string, sec *w_go.DownloadOptions, siteArray []*WingSite) (*WingPackage, string, error)
@@ -861,7 +1037,7 @@ func DownloadSpecifiedPackage(spec PackageSpecifier, sec *w_go.DownloadOptions, 
 This method returns the package object, the destination file name and an error.
 
 <a name="SearchClosestPackage"></a>
-### func [SearchClosestPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L51>)
+### func [SearchClosestPackage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L50>)
 
 ```go
 func SearchClosestPackage(id string, version string, requiredTags []string, siteArray []*WingSite, searchClosest bool) (*WingPackage, error)
@@ -870,7 +1046,7 @@ func SearchClosestPackage(id string, version string, requiredTags []string, site
 
 
 <a name="SearchClosestPackageWithOverride"></a>
-### func [SearchClosestPackageWithOverride](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L61-L67>)
+### func [SearchClosestPackageWithOverride](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pkg/search.go#L60-L66>)
 
 ```go
 func SearchClosestPackageWithOverride(id string, version string, requiredTags []string, siteArray []*WingSite, searchClosest bool, overrideOs string, overrideArch string) (*WingPackage, error)

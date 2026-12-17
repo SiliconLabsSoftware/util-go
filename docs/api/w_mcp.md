@@ -21,7 +21,7 @@ Package w\_mcp defines MCP\-oriented metadata types for describing roots, tools,
 
 
 <a name="McpContext"></a>
-## type [McpContext](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L42-L47>)
+## type [McpContext](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L46-L51>)
 
 
 
@@ -35,7 +35,7 @@ type McpContext struct {
 ```
 
 <a name="PromptMeta"></a>
-## type [PromptMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L30-L34>)
+## type [PromptMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L34-L38>)
 
 
 
@@ -48,7 +48,7 @@ type PromptMeta struct {
 ```
 
 <a name="ResourceMeta"></a>
-## type [ResourceMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L36-L40>)
+## type [ResourceMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L40-L44>)
 
 
 
@@ -61,7 +61,7 @@ type ResourceMeta struct {
 ```
 
 <a name="RootMeta"></a>
-## type [RootMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L3-L11>)
+## type [RootMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L7-L15>)
 
 
 
@@ -78,7 +78,7 @@ type RootMeta struct {
 ```
 
 <a name="ToolFunction"></a>
-## type [ToolFunction](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L19-L22>)
+## type [ToolFunction](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L23-L26>)
 
 
 
@@ -90,7 +90,7 @@ type ToolFunction struct {
 ```
 
 <a name="ToolFunctionArg"></a>
-## type [ToolFunctionArg](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L13-L17>)
+## type [ToolFunctionArg](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L17-L21>)
 
 
 
@@ -103,7 +103,7 @@ type ToolFunctionArg struct {
 ```
 
 <a name="ToolMeta"></a>
-## type [ToolMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L23-L28>)
+## type [ToolMeta](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L27-L32>)
 
 
 
@@ -117,7 +117,7 @@ type ToolMeta struct {
 ```
 
 <a name="ToolType"></a>
-## type [ToolType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L49>)
+## type [ToolType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_mcp/mcp-types.go#L53>)
 
 
 

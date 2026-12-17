@@ -59,7 +59,7 @@ const (
 ```
 
 <a name="BuildAndRunGoProgramFromSourceDirectory"></a>
-## func [BuildAndRunGoProgramFromSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L30>)
+## func [BuildAndRunGoProgramFromSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L29>)
 
 ```go
 func BuildAndRunGoProgramFromSourceDirectory(program string, srcDir string, version string, distDir string, args ...string) error
@@ -68,7 +68,7 @@ func BuildAndRunGoProgramFromSourceDirectory(program string, srcDir string, vers
 
 
 <a name="BuildGoProgramInSourceDirectory"></a>
-## func [BuildGoProgramInSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L64>)
+## func [BuildGoProgramInSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L63>)
 
 ```go
 func BuildGoProgramInSourceDirectory(program string, srcDir string, version string, distDir string, goos string, goarch string) (string, error)
@@ -77,7 +77,7 @@ func BuildGoProgramInSourceDirectory(program string, srcDir string, version stri
 Returns path to created executable, and an error if one occured.
 
 <a name="CleanDirectory"></a>
-## func [CleanDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L48>)
+## func [CleanDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L42>)
 
 ```go
 func CleanDirectory(targetDirectory string) error
@@ -86,7 +86,7 @@ func CleanDirectory(targetDirectory string) error
 
 
 <a name="CreateDirectoryIndex"></a>
-## func [CreateDirectoryIndex](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L97>)
+## func [CreateDirectoryIndex](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L91>)
 
 ```go
 func CreateDirectoryIndex(directoryPath string) error
@@ -95,7 +95,7 @@ func CreateDirectoryIndex(directoryPath string) error
 CreateDirectoryIndex builds an index.json for directoryPath on Artifactory from a directory listing.
 
 <a name="CreateTag"></a>
-## func [CreateTag](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/git_utilities.go#L30>)
+## func [CreateTag](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/git_utilities.go#L29>)
 
 ```go
 func CreateTag(tagName string, remote string) error
@@ -104,7 +104,7 @@ func CreateTag(tagName string, remote string) error
 CreateTag creates a lightweight tag named tagName at the current HEAD. If remote is empty \(after trimming whitespace\), the tag is only created locally. Otherwise it runs git push \<remote\> \<tagName\> after creating the tag. It returns an error if the tag cannot be created or, when remote is set, cannot be pushed.
 
 <a name="CreateZipFileOutOfExecutable"></a>
-## func [CreateZipFileOutOfExecutable](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L128>)
+## func [CreateZipFileOutOfExecutable](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L127>)
 
 ```go
 func CreateZipFileOutOfExecutable(executable Executable, name string, version string) (string, error)
@@ -122,7 +122,7 @@ func CurlAndPipeToShell(url string) error
 CurlAndPipeToShell downloads a script from url and runs it with Bash. Use only with trusted URLs \(for example, known install scripts in CI or local tooling\).
 
 <a name="DirectoryListRaw"></a>
-## func [DirectoryListRaw](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L92>)
+## func [DirectoryListRaw](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L86>)
 
 ```go
 func DirectoryListRaw(directoryPath string) (string, error)
@@ -131,7 +131,7 @@ func DirectoryListRaw(directoryPath string) (string, error)
 DirectoryListRaw runs \`jf rt search \<directory\>\` and returns the JSON output unchanged.
 
 <a name="DownloadFile"></a>
-## func [DownloadFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L82>)
+## func [DownloadFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L76>)
 
 ```go
 func DownloadFile(artifactorySourceFile string, localPath string) error
@@ -140,7 +140,7 @@ func DownloadFile(artifactorySourceFile string, localPath string) error
 DownloadFile runs \`jf rt download artifactorySourceFile localPath\` to download a file from Artifactory to the local filesystem.
 
 <a name="ExecuteGit"></a>
-## func [ExecuteGit](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/git_utilities.go#L19>)
+## func [ExecuteGit](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/git_utilities.go#L18>)
 
 ```go
 func ExecuteGit(args ...string) (output string, err error)
@@ -149,7 +149,7 @@ func ExecuteGit(args ...string) (output string, err error)
 ExecuteGit runs git with the given arguments in the current working directory. It returns the combined standard output and standard error as output. If git exits successfully, err is nil. If git fails, err is non\-nil and output still contains everything written to stdout and stderr.
 
 <a name="GetLocalPath"></a>
-## func [GetLocalPath](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L22>)
+## func [GetLocalPath](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L21>)
 
 ```go
 func GetLocalPath(relativePath string) (string, error)
@@ -158,7 +158,7 @@ func GetLocalPath(relativePath string) (string, error)
 
 
 <a name="GhInstallSkill"></a>
-## func [GhInstallSkill](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/gh_utilities.go#L51>)
+## func [GhInstallSkill](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/gh_utilities.go#L50>)
 
 ```go
 func GhInstallSkill(repoName string, agent string, skill string) error
@@ -169,7 +169,7 @@ GhInstallSkill installs an agent skill from repoName \(OWNER/REPO\) using \`gh s
 It runs non\-interactively: stdin is discarded and GH\_PROMPT\_DISABLED is set so gh does not prompt. On failure, the returned error includes combined stdout/stderr from gh.
 
 <a name="NpmInstall"></a>
-## func [NpmInstall](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/install_utilities.go#L19>)
+## func [NpmInstall](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/install_utilities.go#L18>)
 
 ```go
 func NpmInstall(npmPackageName string) error
@@ -178,7 +178,7 @@ func NpmInstall(npmPackageName string) error
 NpmInstall installs the provided npm package in the current working directory.
 
 <a name="NpxRun"></a>
-## func [NpxRun](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/install_utilities.go#L35>)
+## func [NpxRun](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/install_utilities.go#L34>)
 
 ```go
 func NpxRun(command string, args ...string) error
@@ -187,7 +187,7 @@ func NpxRun(command string, args ...string) error
 NpxRun runs the provided command with npx and the given arguments.
 
 <a name="RunGoProgramFromSourceDirectory"></a>
-## func [RunGoProgramFromSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L45>)
+## func [RunGoProgramFromSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L44>)
 
 ```go
 func RunGoProgramFromSourceDirectory(srcDir string, args ...string) error
@@ -205,7 +205,7 @@ func RunShellScript(path string) error
 RunShellScript executes the shell script located at the provided path.
 
 <a name="SltRemove"></a>
-## func [SltRemove](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L177>)
+## func [SltRemove](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L176>)
 
 ```go
 func SltRemove() error
@@ -214,7 +214,7 @@ func SltRemove() error
 SltRemove deletes the SLT installation directory used by SltGet. If the directory is already absent, this is a no\-op.
 
 <a name="UploadDirectory"></a>
-## func [UploadDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L60>)
+## func [UploadDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L54>)
 
 ```go
 func UploadDirectory(sourceDirectory, targetDirectory string) error
@@ -223,7 +223,7 @@ func UploadDirectory(sourceDirectory, targetDirectory string) error
 UploadDirectory runs \`jf rt upload '\*' targetDirectory\` with working directory sourceDirectory, so '\*' matches every file in that folder. targetDirectory is the Artifactory path \(e.g. repo/path/\).
 
 <a name="UploadFile"></a>
-## func [UploadFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L87>)
+## func [UploadFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/jf_utilities.go#L81>)
 
 ```go
 func UploadFile(localPath string, artifactoryTargetFile string) error
@@ -232,7 +232,7 @@ func UploadFile(localPath string, artifactoryTargetFile string) error
 UploadFile runs \`jf rt upload localPath artifactoryTargetFile\` to upload a file from the local filesystem to Artifactory.
 
 <a name="Executable"></a>
-## type [Executable](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L120-L124>)
+## type [Executable](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L119-L123>)
 
 
 
@@ -245,7 +245,7 @@ type Executable struct {
 ```
 
 <a name="BuildGoProgramInSourceDirectoryForAllPlatforms"></a>
-### func [BuildGoProgramInSourceDirectoryForAllPlatforms](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L182>)
+### func [BuildGoProgramInSourceDirectoryForAllPlatforms](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L181>)
 
 ```go
 func BuildGoProgramInSourceDirectoryForAllPlatforms(program string, srcDir string, version string, distDir string) ([]Executable, error)
@@ -254,7 +254,7 @@ func BuildGoProgramInSourceDirectoryForAllPlatforms(program string, srcDir strin
 Returns a list of paths to created executables, and an error if one occured.
 
 <a name="SltContext"></a>
-## type [SltContext](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L28-L30>)
+## type [SltContext](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L27-L29>)
 
 
 
@@ -265,7 +265,7 @@ type SltContext struct {
 ```
 
 <a name="SltGet"></a>
-### func [SltGet](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L135>)
+### func [SltGet](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L134>)
 
 ```go
 func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error)
@@ -274,7 +274,7 @@ func SltGet(updateSite w_pkg.SltUpdateSite) (*SltContext, error)
 
 
 <a name="SltLocate"></a>
-### func [SltLocate](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L107>)
+### func [SltLocate](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L106>)
 
 ```go
 func SltLocate() (*SltContext, error)
@@ -283,7 +283,7 @@ func SltLocate() (*SltContext, error)
 Locates SLT binary. Returns ni for context if not found.
 
 <a name="SltContext.BinaryLocation"></a>
-### func \(\*SltContext\) [BinaryLocation](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L38>)
+### func \(\*SltContext\) [BinaryLocation](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L37>)
 
 ```go
 func (ctx *SltContext) BinaryLocation() string
@@ -292,7 +292,7 @@ func (ctx *SltContext) BinaryLocation() string
 
 
 <a name="SltContext.FetchFullInstallRecipe"></a>
-### func \(\*SltContext\) [FetchFullInstallRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L35>)
+### func \(\*SltContext\) [FetchFullInstallRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L34>)
 
 ```go
 func (ctx *SltContext) FetchFullInstallRecipe() (string, error)
@@ -301,7 +301,7 @@ func (ctx *SltContext) FetchFullInstallRecipe() (string, error)
 FetchFullInstallRecipe reads the default full\-install recipe from the local SLT install.
 
 <a name="SltContext.FetchRecipe"></a>
-### func \(\*SltContext\) [FetchRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L25>)
+### func \(\*SltContext\) [FetchRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L24>)
 
 ```go
 func (ctx *SltContext) FetchRecipe(recipeName string) (string, error)
@@ -310,7 +310,7 @@ func (ctx *SltContext) FetchRecipe(recipeName string) (string, error)
 FetchRecipe reads gui/recipes/\<recipeName\>.toml from the local SLT install.
 
 <a name="SltContext.InstallPackages"></a>
-### func \(\*SltContext\) [InstallPackages](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L42>)
+### func \(\*SltContext\) [InstallPackages](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L41>)
 
 ```go
 func (ctx *SltContext) InstallPackages(pkg ...string) (string, error)
@@ -319,7 +319,7 @@ func (ctx *SltContext) InstallPackages(pkg ...string) (string, error)
 
 
 <a name="SltContext.InstallRecipe"></a>
-### func \(\*SltContext\) [InstallRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L48>)
+### func \(\*SltContext\) [InstallRecipe](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L47>)
 
 ```go
 func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error)
@@ -328,7 +328,7 @@ func (ctx *SltContext) InstallRecipe(recipeFile string) (string, error)
 
 
 <a name="SltContext.ListRecipeFileNames"></a>
-### func \(\*SltContext\) [ListRecipeFileNames](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L40>)
+### func \(\*SltContext\) [ListRecipeFileNames](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/recipe.go#L39>)
 
 ```go
 func (ctx *SltContext) ListRecipeFileNames() ([]string, error)
@@ -337,7 +337,7 @@ func (ctx *SltContext) ListRecipeFileNames() ([]string, error)
 ListRecipeFileNames returns the names of files in gui/recipes of the local SLT install.
 
 <a name="SltContext.ReadInstallInfo"></a>
-### func \(\*SltContext\) [ReadInstallInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L77>)
+### func \(\*SltContext\) [ReadInstallInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L76>)
 
 ```go
 func (ctx *SltContext) ReadInstallInfo() (SltInstallInfo, error)
@@ -346,7 +346,7 @@ func (ctx *SltContext) ReadInstallInfo() (SltInstallInfo, error)
 ReadInstallInfo reads slt\-info.json from the directory containing the SLT binary.
 
 <a name="SltContext.Run"></a>
-### func \(\*SltContext\) [Run](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L52>)
+### func \(\*SltContext\) [Run](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L51>)
 
 ```go
 func (ctx *SltContext) Run(args ...string) (string, error)
@@ -355,7 +355,7 @@ func (ctx *SltContext) Run(args ...string) (string, error)
 
 
 <a name="SltContext.RunAndPrintVersion"></a>
-### func \(\*SltContext\) [RunAndPrintVersion](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L68>)
+### func \(\*SltContext\) [RunAndPrintVersion](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L67>)
 
 ```go
 func (ctx *SltContext) RunAndPrintVersion() (string, error)
@@ -364,7 +364,7 @@ func (ctx *SltContext) RunAndPrintVersion() (string, error)
 
 
 <a name="SltContext.SltConfigure"></a>
-### func \(\*SltContext\) [SltConfigure](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L124>)
+### func \(\*SltContext\) [SltConfigure](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L123>)
 
 ```go
 func (ctx *SltContext) SltConfigure(updateSite w_pkg.SltUpdateSite) error
@@ -373,7 +373,7 @@ func (ctx *SltContext) SltConfigure(updateSite w_pkg.SltUpdateSite) error
 SltConfigure writes slt\_default.ini next to the SLT binary for the given update site, so subsequent SLT operations \(e.g. install\) use that site.
 
 <a name="SltInstallInfo"></a>
-## type [SltInstallInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L33-L36>)
+## type [SltInstallInfo](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/slt.go#L32-L35>)
 
 SltInstallInfo records how the local SLT binary was installed \(see slt\-info.json\).
 

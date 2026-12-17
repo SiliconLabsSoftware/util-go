@@ -124,7 +124,7 @@ func ConcurentDownloadFileFromUrlWithOptions(urlAsString string, destinationPath
 ConcurentDownloadFileFromUrlWithOptions downloads a file from a given URL in parallel chunks and writes it to the destination path, with custom security options and hash verification.
 
 <a name="CopyFile"></a>
-## func [CopyFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L164>)
+## func [CopyFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L160>)
 
 ```go
 func CopyFile(src string, dst string) error
@@ -133,7 +133,7 @@ func CopyFile(src string, dst string) error
 Copies a file from source to destination, ensuring the permissions along the way, so this is a useful way to copy executables around during the build stage.
 
 <a name="CreateBackupFileName"></a>
-## func [CreateBackupFileName](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L148>)
+## func [CreateBackupFileName](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L144>)
 
 ```go
 func CreateBackupFileName(path string, n int) string
@@ -151,7 +151,7 @@ func DetectContentType(sourcefile string) (contentType string, buff []byte, err 
 DetectContentType reads the first 512 bytes of sourcefile and returns the MIME type \(via http.DetectContentType\), that buffer, and any open/read error.
 
 <a name="DoPrint"></a>
-## func [DoPrint](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L120>)
+## func [DoPrint](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L116>)
 
 ```go
 func DoPrint(s string)
@@ -187,7 +187,7 @@ func DownloadMultipleFiles(instructions []DownloadInstruction, sec *DownloadOpti
 DownloadMultipleFiles downloads all given files in parallel using goroutines. Progress is displayed on a single line, showing how many files are complete and the latest progress from the active downloads.
 
 <a name="EmojiCheckOrFail"></a>
-## func [EmojiCheckOrFail](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L92>)
+## func [EmojiCheckOrFail](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L93>)
 
 ```go
 func EmojiCheckOrFail(check bool, noEmoji bool) string
@@ -196,7 +196,7 @@ func EmojiCheckOrFail(check bool, noEmoji bool) string
 
 
 <a name="EmojiSuccessOrFailure"></a>
-## func [EmojiSuccessOrFailure](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L100>)
+## func [EmojiSuccessOrFailure](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L101>)
 
 ```go
 func EmojiSuccessOrFailure(ok bool, success string, failure string, noEmoji bool) string
@@ -205,7 +205,7 @@ func EmojiSuccessOrFailure(ok bool, success string, failure string, noEmoji bool
 
 
 <a name="EnsureDirectory"></a>
-## func [EnsureDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L78>)
+## func [EnsureDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L74>)
 
 ```go
 func EnsureDirectory(path string) error
@@ -214,7 +214,7 @@ func EnsureDirectory(path string) error
 
 
 <a name="GetCancelToken"></a>
-## func [GetCancelToken](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/download.go#L420>)
+## func [GetCancelToken](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/download.go#L417>)
 
 ```go
 func GetCancelToken() bool
@@ -295,7 +295,7 @@ func HttpGetWithTimeout(uri string, timeout time.Duration) ([]byte, error)
 HttpGetWithTimeout is like HttpGet but aborts the request if it exceeds timeout. A timeout of 0 uses the default HTTP client \(no explicit overall timeout\).
 
 <a name="IsInsideGithubActions"></a>
-## func [IsInsideGithubActions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L200>)
+## func [IsInsideGithubActions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L196>)
 
 ```go
 func IsInsideGithubActions() bool
@@ -304,7 +304,7 @@ func IsInsideGithubActions() bool
 
 
 <a name="IsLocalLinux"></a>
-## func [IsLocalLinux](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L62>)
+## func [IsLocalLinux](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L58>)
 
 ```go
 func IsLocalLinux() bool
@@ -313,7 +313,7 @@ func IsLocalLinux() bool
 
 
 <a name="IsLocalMac"></a>
-## func [IsLocalMac](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L54>)
+## func [IsLocalMac](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L50>)
 
 ```go
 func IsLocalMac() bool
@@ -322,7 +322,7 @@ func IsLocalMac() bool
 
 
 <a name="IsLocalWindows"></a>
-## func [IsLocalWindows](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L58>)
+## func [IsLocalWindows](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L54>)
 
 ```go
 func IsLocalWindows() bool
@@ -340,7 +340,7 @@ func IsMatchingLocal(os string, arch string) bool
 Checks the local match. TODO: At this point, this is only matching os.
 
 <a name="IsOsLinux"></a>
-## func [IsOsLinux](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L74>)
+## func [IsOsLinux](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L70>)
 
 ```go
 func IsOsLinux(os string) bool
@@ -349,7 +349,7 @@ func IsOsLinux(os string) bool
 
 
 <a name="IsOsMac"></a>
-## func [IsOsMac](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L66>)
+## func [IsOsMac](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L62>)
 
 ```go
 func IsOsMac(os string) bool
@@ -358,7 +358,7 @@ func IsOsMac(os string) bool
 
 
 <a name="IsOsWindows"></a>
-## func [IsOsWindows](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L70>)
+## func [IsOsWindows](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L66>)
 
 ```go
 func IsOsWindows(os string) bool
@@ -367,7 +367,7 @@ func IsOsWindows(os string) bool
 
 
 <a name="PathExists"></a>
-## func [PathExists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L86>)
+## func [PathExists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L82>)
 
 ```go
 func PathExists(path string) bool
@@ -385,7 +385,7 @@ func Platform() string
 
 
 <a name="Plural"></a>
-## func [Plural](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L108>)
+## func [Plural](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L109>)
 
 ```go
 func Plural(word string, count int) string
@@ -412,7 +412,7 @@ func ReadUserInput(prompt string) (string, error)
 
 
 <a name="RemoveFileUponTermination"></a>
-## func [RemoveFileUponTermination](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L98>)
+## func [RemoveFileUponTermination](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L94>)
 
 ```go
 func RemoveFileUponTermination(file string)
@@ -421,7 +421,7 @@ func RemoveFileUponTermination(file string)
 When this process is terminated, the file is removed.
 
 <a name="SetCancelToken"></a>
-## func [SetCancelToken](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/download.go#L415>)
+## func [SetCancelToken](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/download.go#L412>)
 
 ```go
 func SetCancelToken(cancel bool)
@@ -430,7 +430,7 @@ func SetCancelToken(cancel bool)
 SetCancelToken func \- sets cancelToken to true or false if true \- current operation will be cancelled
 
 <a name="SetLineConsumer"></a>
-## func [SetLineConsumer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L115>)
+## func [SetLineConsumer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L111>)
 
 ```go
 func SetLineConsumer(f LineConsumer)
@@ -696,7 +696,7 @@ const (
 ```
 
 <a name="EmojiType.Emoji"></a>
-### func \(EmojiType\) [Emoji](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L84>)
+### func \(EmojiType\) [Emoji](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/emoji.go#L85>)
 
 ```go
 func (emoji EmojiType) Emoji(noEmoji bool) string
@@ -726,7 +726,7 @@ func (s *FeedbackStyle) Emoji(e EmojiType) string
 
 
 <a name="FeedbackStyle.FormatAiContent"></a>
-### func \(\*FeedbackStyle\) [FormatAiContent](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/feedback.go#L37>)
+### func \(\*FeedbackStyle\) [FormatAiContent](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/feedback.go#L36>)
 
 ```go
 func (s *FeedbackStyle) FormatAiContent(content string, isFromLlm bool) string
@@ -753,7 +753,7 @@ func (s *FeedbackStyle) PrintfAnyway(format string, args ...interface{})
 
 
 <a name="LineConsumer"></a>
-## type [LineConsumer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L109>)
+## type [LineConsumer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_go/util.go#L105>)
 
 LineConsumer func \- used to deliver progress to UI / stdout
 

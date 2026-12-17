@@ -27,7 +27,7 @@ Package w\_storage provides directory\-backed storage with optional lock files, 
 
 
 <a name="DirectoryStorage"></a>
-## type [DirectoryStorage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L18-L23>)
+## type [DirectoryStorage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L16-L21>)
 
 
 
@@ -38,7 +38,7 @@ type DirectoryStorage struct {
 ```
 
 <a name="NewDirectoryStorage"></a>
-### func [NewDirectoryStorage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L28>)
+### func [NewDirectoryStorage](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L26>)
 
 ```go
 func NewDirectoryStorage(directory string, autoLock bool) *DirectoryStorage
@@ -47,7 +47,7 @@ func NewDirectoryStorage(directory string, autoLock bool) *DirectoryStorage
 NewDirectoryStorage creates a new instance of DirectoryStorage
 
 <a name="DirectoryStorage.CheckLock"></a>
-### func \(\*DirectoryStorage\) [CheckLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L150>)
+### func \(\*DirectoryStorage\) [CheckLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L148>)
 
 ```go
 func (ds *DirectoryStorage) CheckLock() (bool, time.Duration, error)
@@ -56,7 +56,7 @@ func (ds *DirectoryStorage) CheckLock() (bool, time.Duration, error)
 CheckLock checks for a lock file and returns its status and age
 
 <a name="DirectoryStorage.CreateLock"></a>
-### func \(\*DirectoryStorage\) [CreateLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L181>)
+### func \(\*DirectoryStorage\) [CreateLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L179>)
 
 ```go
 func (ds *DirectoryStorage) CreateLock() error
@@ -65,7 +65,7 @@ func (ds *DirectoryStorage) CreateLock() error
 CreateLock creates a lock file
 
 <a name="DirectoryStorage.Delete"></a>
-### func \(\*DirectoryStorage\) [Delete](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L136>)
+### func \(\*DirectoryStorage\) [Delete](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L134>)
 
 ```go
 func (ds *DirectoryStorage) Delete(key string) error
@@ -74,7 +74,7 @@ func (ds *DirectoryStorage) Delete(key string) error
 Delete deletes the file with the given key
 
 <a name="DirectoryStorage.DeleteAll"></a>
-### func \(\*DirectoryStorage\) [DeleteAll](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L143>)
+### func \(\*DirectoryStorage\) [DeleteAll](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L141>)
 
 ```go
 func (ds *DirectoryStorage) DeleteAll() error
@@ -83,7 +83,7 @@ func (ds *DirectoryStorage) DeleteAll() error
 DeleteAll wipes out the entire storage, including the directory
 
 <a name="DirectoryStorage.DeleteLock"></a>
-### func \(\*DirectoryStorage\) [DeleteLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L189>)
+### func \(\*DirectoryStorage\) [DeleteLock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L187>)
 
 ```go
 func (ds *DirectoryStorage) DeleteLock() error
@@ -92,7 +92,7 @@ func (ds *DirectoryStorage) DeleteLock() error
 Delete Lock deletes the lock file
 
 <a name="DirectoryStorage.Directory"></a>
-### func \(\*DirectoryStorage\) [Directory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L176>)
+### func \(\*DirectoryStorage\) [Directory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L174>)
 
 ```go
 func (ds *DirectoryStorage) Directory() string
@@ -101,7 +101,7 @@ func (ds *DirectoryStorage) Directory() string
 
 
 <a name="DirectoryStorage.Exists"></a>
-### func \(\*DirectoryStorage\) [Exists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L163>)
+### func \(\*DirectoryStorage\) [Exists](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L161>)
 
 ```go
 func (ds *DirectoryStorage) Exists(key string) bool
@@ -110,7 +110,7 @@ func (ds *DirectoryStorage) Exists(key string) bool
 
 
 <a name="DirectoryStorage.List"></a>
-### func \(\*DirectoryStorage\) [List](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L89>)
+### func \(\*DirectoryStorage\) [List](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L87>)
 
 ```go
 func (ds *DirectoryStorage) List() ([]string, error)
@@ -119,7 +119,7 @@ func (ds *DirectoryStorage) List() ([]string, error)
 List returns all the keys in the storage
 
 <a name="DirectoryStorage.Load"></a>
-### func \(\*DirectoryStorage\) [Load](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L125>)
+### func \(\*DirectoryStorage\) [Load](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L123>)
 
 ```go
 func (ds *DirectoryStorage) Load(key string) (JsonData, error)
@@ -128,7 +128,7 @@ func (ds *DirectoryStorage) Load(key string) (JsonData, error)
 Load loads the file with the given key
 
 <a name="DirectoryStorage.Save"></a>
-### func \(\*DirectoryStorage\) [Save](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L118>)
+### func \(\*DirectoryStorage\) [Save](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L116>)
 
 ```go
 func (ds *DirectoryStorage) Save(key string, data JsonData) error
@@ -137,7 +137,7 @@ func (ds *DirectoryStorage) Save(key string, data JsonData) error
 Save saves the data to a file with the given key
 
 <a name="DirectoryStorage.SinceLastTouch"></a>
-### func \(\*DirectoryStorage\) [SinceLastTouch](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L75>)
+### func \(\*DirectoryStorage\) [SinceLastTouch](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L73>)
 
 ```go
 func (ds *DirectoryStorage) SinceLastTouch() (time.Duration, error)
@@ -146,7 +146,7 @@ func (ds *DirectoryStorage) SinceLastTouch() (time.Duration, error)
 SinceLastTouch returns the duration since the last touch of the touch file Value of \-1 means the file does not exist
 
 <a name="JsonData"></a>
-## type [JsonData](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L25>)
+## type [JsonData](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_storage/directory_storage.go#L23>)
 
 
 

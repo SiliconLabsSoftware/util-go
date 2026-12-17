@@ -18,7 +18,7 @@ Package w\_isd reads and writes Network Analyzer ISD inputs \(segments, timing, 
 
 
 <a name="CloseIsdFile"></a>
-## func [CloseIsdFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L181>)
+## func [CloseIsdFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L180>)
 
 ```go
 func CloseIsdFile(isdInput *IsdInput) error
@@ -27,7 +27,7 @@ func CloseIsdFile(isdInput *IsdInput) error
 
 
 <a name="IsdInput"></a>
-## type [IsdInput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L20-L28>)
+## type [IsdInput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L19-L27>)
 
 
 
@@ -44,7 +44,7 @@ type IsdInput struct {
 ```
 
 <a name="OpenIsdFile"></a>
-### func [OpenIsdFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L110>)
+### func [OpenIsdFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L109>)
 
 ```go
 func OpenIsdFile(isdFilePath string) (*IsdInput, error)
@@ -53,7 +53,7 @@ func OpenIsdFile(isdFilePath string) (*IsdInput, error)
 Create a PCAPNG stream into a file, using buffered writing.
 
 <a name="IsdInput.TotalEvents"></a>
-### func \(\*IsdInput\) [TotalEvents](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L39>)
+### func \(\*IsdInput\) [TotalEvents](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L38>)
 
 ```go
 func (ii *IsdInput) TotalEvents() int
@@ -62,7 +62,7 @@ func (ii *IsdInput) TotalEvents() int
 
 
 <a name="IsdSegment"></a>
-## type [IsdSegment](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L30-L37>)
+## type [IsdSegment](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_isd/common.go#L29-L36>)
 
 
 

@@ -109,7 +109,7 @@ ListRegistryDirectories returns the directory paths stored in \~/.silabs/apack\-
 func ParseCommandLine(cmd string, argMap ArgMap, options Options) (executable string, args []string, err error)
 ```
 
-ParseCommandLine parses a trimmed APACK command template into the executable referent \(key for executable.\{referent\}\[...\]\) and expanded argument tokens, matching parseCommandLine\(\).args in wing\-daemon apack\-util.js.
+ParseCommandLine parses a trimmed APACK command template into the executable referent \(key for executable.\{referent\}\[...\]\) and expanded argument tokens.
 
 <a name="PlatformMatches"></a>
 ## func [PlatformMatches](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_apack/run.go#L32>)

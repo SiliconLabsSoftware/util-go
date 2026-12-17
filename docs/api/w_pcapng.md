@@ -407,7 +407,7 @@ var SupportedLinkTypes = map[string]LinkType{
 ```
 
 <a name="ByteOrder"></a>
-## func [ByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L117>)
+## func [ByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L116>)
 
 ```go
 func ByteOrder(isLittleEndian bool) binary.ByteOrder
@@ -461,7 +461,7 @@ func PrintPcapSummary(input string, output io.Writer) error
 Print out a summary of the pcapng file.
 
 <a name="BlockType"></a>
-## type [BlockType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L27>)
+## type [BlockType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L26>)
 
 
 
@@ -488,7 +488,7 @@ const (
 ```
 
 <a name="BlockType.Name"></a>
-### func \(BlockType\) [Name](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L86>)
+### func \(BlockType\) [Name](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L85>)
 
 ```go
 func (blockType BlockType) Name() string
@@ -497,7 +497,7 @@ func (blockType BlockType) Name() string
 Returns the human readable block type name.
 
 <a name="DecodedBlock"></a>
-## type [DecodedBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoded_block.go#L18>)
+## type [DecodedBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoded_block.go#L17>)
 
 
 
@@ -506,7 +506,7 @@ type DecodedBlock map[string]any
 ```
 
 <a name="DecodedBlock.Format"></a>
-### func \(DecodedBlock\) [Format](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoded_block.go#L29>)
+### func \(DecodedBlock\) [Format](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoded_block.go#L28>)
 
 ```go
 func (m DecodedBlock) Format() string
@@ -560,7 +560,7 @@ func (inputType *InputType) Name() string
 
 
 <a name="LinkType"></a>
-## type [LinkType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L48>)
+## type [LinkType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L47>)
 
 This is the TCPDUMP assigned link type number for the Silicon Labs Debug Channel. If the link type of the packet is this value, then the payload is the exact message payload received from the debug channel, minus the \[ \] delimeters and the 2\-byte length.
 
@@ -581,7 +581,7 @@ const (
 ```
 
 <a name="ResolveDltName"></a>
-### func [ResolveDltName](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L76>)
+### func [ResolveDltName](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L75>)
 
 ```go
 func ResolveDltName(dltName string) (LinkType, error)
@@ -590,7 +590,7 @@ func ResolveDltName(dltName string) (LinkType, error)
 
 
 <a name="LinkType.Description"></a>
-### func \(LinkType\) [Description](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L139>)
+### func \(LinkType\) [Description](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L138>)
 
 ```go
 func (linkType LinkType) Description() string
@@ -599,7 +599,7 @@ func (linkType LinkType) Description() string
 
 
 <a name="PcapngBlock"></a>
-## type [PcapngBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L10-L13>)
+## type [PcapngBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L9-L12>)
 
 
 
@@ -610,7 +610,7 @@ type PcapngBlock struct {
 ```
 
 <a name="CreateBlock"></a>
-### func [CreateBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L49>)
+### func [CreateBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L48>)
 
 ```go
 func CreateBlock(isLittleEndian bool, blockType BlockType, data []byte) *PcapngBlock
@@ -619,7 +619,7 @@ func CreateBlock(isLittleEndian bool, blockType BlockType, data []byte) *PcapngB
 This method creates a raw block
 
 <a name="PcapngBlock.BlockLength"></a>
-### func \(\*PcapngBlock\) [BlockLength](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L24>)
+### func \(\*PcapngBlock\) [BlockLength](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L23>)
 
 ```go
 func (b *PcapngBlock) BlockLength() uint32
@@ -628,7 +628,7 @@ func (b *PcapngBlock) BlockLength() uint32
 
 
 <a name="PcapngBlock.BlockType"></a>
-### func \(\*PcapngBlock\) [BlockType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L20>)
+### func \(\*PcapngBlock\) [BlockType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L19>)
 
 ```go
 func (b *PcapngBlock) BlockType() BlockType
@@ -637,7 +637,7 @@ func (b *PcapngBlock) BlockType() BlockType
 
 
 <a name="PcapngBlock.Body"></a>
-### func \(\*PcapngBlock\) [Body](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L44>)
+### func \(\*PcapngBlock\) [Body](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L43>)
 
 ```go
 func (b *PcapngBlock) Body() []byte
@@ -646,7 +646,7 @@ func (b *PcapngBlock) Body() []byte
 
 
 <a name="PcapngBlock.BodyLength"></a>
-### func \(\*PcapngBlock\) [BodyLength](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L28>)
+### func \(\*PcapngBlock\) [BodyLength](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L27>)
 
 ```go
 func (b *PcapngBlock) BodyLength() uint32
@@ -655,7 +655,7 @@ func (b *PcapngBlock) BodyLength() uint32
 
 
 <a name="PcapngBlock.Decode"></a>
-### func \(\*PcapngBlock\) [Decode](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoder.go#L35>)
+### func \(\*PcapngBlock\) [Decode](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/decoder.go#L34>)
 
 ```go
 func (b *PcapngBlock) Decode() DecodedBlock
@@ -664,7 +664,7 @@ func (b *PcapngBlock) Decode() DecodedBlock
 This method takes a raw block, and analyzes it into a map of string\-value pairs.
 
 <a name="PcapngBlock.IsPacketType"></a>
-### func \(\*PcapngBlock\) [IsPacketType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L15>)
+### func \(\*PcapngBlock\) [IsPacketType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L14>)
 
 ```go
 func (b *PcapngBlock) IsPacketType() bool
@@ -673,7 +673,7 @@ func (b *PcapngBlock) IsPacketType() bool
 
 
 <a name="PcapngBlock.ReadUint16"></a>
-### func \(\*PcapngBlock\) [ReadUint16](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L32>)
+### func \(\*PcapngBlock\) [ReadUint16](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L31>)
 
 ```go
 func (b *PcapngBlock) ReadUint16(index int) uint16
@@ -682,7 +682,7 @@ func (b *PcapngBlock) ReadUint16(index int) uint16
 
 
 <a name="PcapngBlock.ReadUint32"></a>
-### func \(\*PcapngBlock\) [ReadUint32](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L36>)
+### func \(\*PcapngBlock\) [ReadUint32](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L35>)
 
 ```go
 func (b *PcapngBlock) ReadUint32(index int) uint32
@@ -691,7 +691,7 @@ func (b *PcapngBlock) ReadUint32(index int) uint32
 
 
 <a name="PcapngBlock.ReadUint64"></a>
-### func \(\*PcapngBlock\) [ReadUint64](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L40>)
+### func \(\*PcapngBlock\) [ReadUint64](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/block.go#L39>)
 
 ```go
 func (b *PcapngBlock) ReadUint64(index int) uint64
@@ -700,7 +700,7 @@ func (b *PcapngBlock) ReadUint64(index int) uint64
 
 
 <a name="PcapngInput"></a>
-## type [PcapngInput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L19-L23>)
+## type [PcapngInput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L18-L22>)
 
 
 
@@ -711,7 +711,7 @@ type PcapngInput struct {
 ```
 
 <a name="ReadPcapNgBuffer"></a>
-### func [ReadPcapNgBuffer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L120>)
+### func [ReadPcapNgBuffer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L119>)
 
 ```go
 func ReadPcapNgBuffer(data []byte) *PcapngInput
@@ -720,7 +720,7 @@ func ReadPcapNgBuffer(data []byte) *PcapngInput
 Create a PCAPNG stream into a buffer.
 
 <a name="ReadPcapNgFile"></a>
-### func [ReadPcapNgFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L108>)
+### func [ReadPcapNgFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L107>)
 
 ```go
 func ReadPcapNgFile(path string) (*PcapngInput, error)
@@ -729,7 +729,7 @@ func ReadPcapNgFile(path string) (*PcapngInput, error)
 Create a PCAPNG stream into a file, using buffered writing.
 
 <a name="PcapngInput.Close"></a>
-### func \(\*PcapngInput\) [Close](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L26>)
+### func \(\*PcapngInput\) [Close](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L25>)
 
 ```go
 func (p *PcapngInput) Close()
@@ -738,7 +738,7 @@ func (p *PcapngInput) Close()
 Flushes and closes the stream. After this operation, you should no longer write to it.
 
 <a name="PcapngInput.NextBlock"></a>
-### func \(\*PcapngInput\) [NextBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L53>)
+### func \(\*PcapngInput\) [NextBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L52>)
 
 ```go
 func (p *PcapngInput) NextBlock() (*PcapngBlock, error)
@@ -747,7 +747,7 @@ func (p *PcapngInput) NextBlock() (*PcapngBlock, error)
 
 
 <a name="PcapngInput.SetBigEndian"></a>
-### func \(\*PcapngInput\) [SetBigEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L49>)
+### func \(\*PcapngInput\) [SetBigEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L48>)
 
 ```go
 func (p *PcapngInput) SetBigEndian()
@@ -756,7 +756,7 @@ func (p *PcapngInput) SetBigEndian()
 Shortcut for SetByteOrder\(false\)
 
 <a name="PcapngInput.SetByteOrder"></a>
-### func \(\*PcapngInput\) [SetByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L35>)
+### func \(\*PcapngInput\) [SetByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L34>)
 
 ```go
 func (p *PcapngInput) SetByteOrder(isLittleEndian bool)
@@ -765,7 +765,7 @@ func (p *PcapngInput) SetByteOrder(isLittleEndian bool)
 Sets the byte order of the stream. Typically, you would want to call this only just before you write a new section header block. If you call this in the middle of outputting packets, you will get an inconsistent file.
 
 <a name="PcapngInput.SetLittleEndian"></a>
-### func \(\*PcapngInput\) [SetLittleEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L40>)
+### func \(\*PcapngInput\) [SetLittleEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L39>)
 
 ```go
 func (p *PcapngInput) SetLittleEndian()
@@ -774,7 +774,7 @@ func (p *PcapngInput) SetLittleEndian()
 Shortcut for SetByteOrder\(true\)
 
 <a name="PcapngInput.ToggleEndianess"></a>
-### func \(\*PcapngInput\) [ToggleEndianess](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L44>)
+### func \(\*PcapngInput\) [ToggleEndianess](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/input.go#L43>)
 
 ```go
 func (p *PcapngInput) ToggleEndianess()
@@ -783,7 +783,7 @@ func (p *PcapngInput) ToggleEndianess()
 
 
 <a name="PcapngOption"></a>
-## type [PcapngOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L59-L62>)
+## type [PcapngOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L58-L61>)
 
 
 
@@ -794,7 +794,7 @@ type PcapngOption struct {
 ```
 
 <a name="CreateOptions"></a>
-### func [CreateOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L159>)
+### func [CreateOptions](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L158>)
 
 ```go
 func CreateOptions(isLittleEndian bool) *PcapngOption
@@ -803,7 +803,7 @@ func CreateOptions(isLittleEndian bool) *PcapngOption
 Creates the options structure.
 
 <a name="PcapngOption.AddSilabsShortOption"></a>
-### func \(\*PcapngOption\) [AddSilabsShortOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L147>)
+### func \(\*PcapngOption\) [AddSilabsShortOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L146>)
 
 ```go
 func (o *PcapngOption) AddSilabsShortOption(silabsOptionType uint16, silabsOptionValue uint16)
@@ -812,7 +812,7 @@ func (o *PcapngOption) AddSilabsShortOption(silabsOptionType uint16, silabsOptio
 Short options are saved: 2 bytes for type, 2 bytes for value, so they just add another uint32 This is using the Silicon Labs PEN, which is automatically inserted. See: https://www.ietf.org/archive/id/draft-tuexen-opsawg-pcapng-03.html#name-custom-options
 
 <a name="PcapngOption.AddStringOption"></a>
-### func \(\*PcapngOption\) [AddStringOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L74>)
+### func \(\*PcapngOption\) [AddStringOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L73>)
 
 ```go
 func (o *PcapngOption) AddStringOption(optionType uint16, optionData string)
@@ -821,7 +821,7 @@ func (o *PcapngOption) AddStringOption(optionType uint16, optionData string)
 Adds a string option to the list of options. If passed string is empty, then skip it.
 
 <a name="PcapngOption.AddUint32CustomOption"></a>
-### func \(\*PcapngOption\) [AddUint32CustomOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L109>)
+### func \(\*PcapngOption\) [AddUint32CustomOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L108>)
 
 ```go
 func (o *PcapngOption) AddUint32CustomOption(optionType uint16, privateEntepriseNumber uint32, optionValue uint32)
@@ -830,7 +830,7 @@ func (o *PcapngOption) AddUint32CustomOption(optionType uint16, privateEnteprise
 Adds an uint32 based option.
 
 <a name="PcapngOption.AddUint32Option"></a>
-### func \(\*PcapngOption\) [AddUint32Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L99>)
+### func \(\*PcapngOption\) [AddUint32Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L98>)
 
 ```go
 func (o *PcapngOption) AddUint32Option(optionType uint16, optionValue uint32)
@@ -839,7 +839,7 @@ func (o *PcapngOption) AddUint32Option(optionType uint16, optionValue uint32)
 Adds an uint32 based option.
 
 <a name="PcapngOption.AddUint8CustomOption"></a>
-### func \(\*PcapngOption\) [AddUint8CustomOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L131>)
+### func \(\*PcapngOption\) [AddUint8CustomOption](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L130>)
 
 ```go
 func (o *PcapngOption) AddUint8CustomOption(optionType uint16, privateEntepriseNumber uint32, optionValue uint8)
@@ -848,7 +848,7 @@ func (o *PcapngOption) AddUint8CustomOption(optionType uint16, privateEntepriseN
 
 
 <a name="PcapngOption.AddUint8Option"></a>
-### func \(\*PcapngOption\) [AddUint8Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L119>)
+### func \(\*PcapngOption\) [AddUint8Option](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L118>)
 
 ```go
 func (o *PcapngOption) AddUint8Option(optionType uint16, optionValue uint8)
@@ -857,7 +857,7 @@ func (o *PcapngOption) AddUint8Option(optionType uint16, optionValue uint8)
 
 
 <a name="PcapngOption.Finalize"></a>
-### func \(\*PcapngOption\) [Finalize](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L65>)
+### func \(\*PcapngOption\) [Finalize](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/option.go#L64>)
 
 ```go
 func (o *PcapngOption) Finalize() []byte
@@ -866,7 +866,7 @@ func (o *PcapngOption) Finalize() []byte
 Adds the endofopt marker and returns the resulting byte array
 
 <a name="PcapngOutput"></a>
-## type [PcapngOutput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L18-L23>)
+## type [PcapngOutput](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L17-L22>)
 
 
 
@@ -877,7 +877,7 @@ type PcapngOutput struct {
 ```
 
 <a name="CreatePcapNgBuffer"></a>
-### func [CreatePcapNgBuffer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L174>)
+### func [CreatePcapNgBuffer](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L173>)
 
 ```go
 func CreatePcapNgBuffer() *PcapngOutput
@@ -886,7 +886,7 @@ func CreatePcapNgBuffer() *PcapngOutput
 Create a PCAPNG stream into a buffer.
 
 <a name="OutputToPcapNgFile"></a>
-### func [OutputToPcapNgFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L139>)
+### func [OutputToPcapNgFile](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L138>)
 
 ```go
 func OutputToPcapNgFile(path string, overwrite bool) (*PcapngOutput, error)
@@ -895,7 +895,7 @@ func OutputToPcapNgFile(path string, overwrite bool) (*PcapngOutput, error)
 Create a PCAPNG stream into a file, using buffered writing. If file exists, the data will be appended to it. If file does not exist, it will be created.
 
 <a name="PcapngOutput.Bytes"></a>
-### func \(\*PcapngOutput\) [Bytes](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L34>)
+### func \(\*PcapngOutput\) [Bytes](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L33>)
 
 ```go
 func (p *PcapngOutput) Bytes() []byte
@@ -904,7 +904,7 @@ func (p *PcapngOutput) Bytes() []byte
 Returns raw bytes from the buffer, if this was a buffer\-based stream. If not, it returns an empty array.
 
 <a name="PcapngOutput.Close"></a>
-### func \(\*PcapngOutput\) [Close](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L26>)
+### func \(\*PcapngOutput\) [Close](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L25>)
 
 ```go
 func (p *PcapngOutput) Close()
@@ -913,7 +913,7 @@ func (p *PcapngOutput) Close()
 Flushes and closes the stream. After this operation, you should no longer write to it.
 
 <a name="PcapngOutput.CreateBlock"></a>
-### func \(\*PcapngOutput\) [CreateBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L119>)
+### func \(\*PcapngOutput\) [CreateBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L118>)
 
 ```go
 func (p *PcapngOutput) CreateBlock(blockType BlockType, data []byte) *PcapngBlock
@@ -922,7 +922,7 @@ func (p *PcapngOutput) CreateBlock(blockType BlockType, data []byte) *PcapngBloc
 Creates a block. Low level function.
 
 <a name="PcapngOutput.SetBigEndian"></a>
-### func \(\*PcapngOutput\) [SetBigEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L65>)
+### func \(\*PcapngOutput\) [SetBigEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L64>)
 
 ```go
 func (p *PcapngOutput) SetBigEndian()
@@ -931,7 +931,7 @@ func (p *PcapngOutput) SetBigEndian()
 Shortcut for SetByteOrder\(false\)
 
 <a name="PcapngOutput.SetByteOrder"></a>
-### func \(\*PcapngOutput\) [SetByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L55>)
+### func \(\*PcapngOutput\) [SetByteOrder](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L54>)
 
 ```go
 func (p *PcapngOutput) SetByteOrder(isLittleEndian bool)
@@ -940,7 +940,7 @@ func (p *PcapngOutput) SetByteOrder(isLittleEndian bool)
 Sets the byte order of the stream. Typically, you would want to call this only just before you write a new section header block. If you call this in the middle of outputting packets, you will get an inconsistent file.
 
 <a name="PcapngOutput.SetLittleEndian"></a>
-### func \(\*PcapngOutput\) [SetLittleEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L60>)
+### func \(\*PcapngOutput\) [SetLittleEndian](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L59>)
 
 ```go
 func (p *PcapngOutput) SetLittleEndian()
@@ -949,7 +949,7 @@ func (p *PcapngOutput) SetLittleEndian()
 Shortcut for SetByteOrder\(true\)
 
 <a name="PcapngOutput.Write154PacketBlock"></a>
-### func \(\*PcapngOutput\) [Write154PacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L46>)
+### func \(\*PcapngOutput\) [Write154PacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L45>)
 
 ```go
 func (p *PcapngOutput) Write154PacketBlock(interfaceId uint32, timestamp uint64, capturedPacketLength uint32, originalPacketLength uint32, otaPacket []byte) error
@@ -958,7 +958,7 @@ func (p *PcapngOutput) Write154PacketBlock(interfaceId uint32, timestamp uint64,
 
 
 <a name="PcapngOutput.Write154TAPPacketBlock"></a>
-### func \(\*PcapngOutput\) [Write154TAPPacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L71>)
+### func \(\*PcapngOutput\) [Write154TAPPacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L70>)
 
 ```go
 func (p *PcapngOutput) Write154TAPPacketBlock(interfaceId uint32, timestamp uint64, capturedPacketLength uint32, originalPacketLength uint32, otaPacket []byte) error
@@ -967,7 +967,7 @@ func (p *PcapngOutput) Write154TAPPacketBlock(interfaceId uint32, timestamp uint
 Writes out a packet using the 154 TAP dlt scheme.
 
 <a name="PcapngOutput.WriteBlock"></a>
-### func \(\*PcapngOutput\) [WriteBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L43>)
+### func \(\*PcapngOutput\) [WriteBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L42>)
 
 ```go
 func (p *PcapngOutput) WriteBlock(block *PcapngBlock) error
@@ -976,7 +976,7 @@ func (p *PcapngOutput) WriteBlock(block *PcapngBlock) error
 Appends a block to the stream.
 
 <a name="PcapngOutput.WriteEnhancedPacketBlock"></a>
-### func \(\*PcapngOutput\) [WriteEnhancedPacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L108>)
+### func \(\*PcapngOutput\) [WriteEnhancedPacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L107>)
 
 ```go
 func (p *PcapngOutput) WriteEnhancedPacketBlock(interfaceId uint32, timestamp uint64, capturedPacketLength uint32, originalPacketLength uint32, packetData []byte) error
@@ -985,7 +985,7 @@ func (p *PcapngOutput) WriteEnhancedPacketBlock(interfaceId uint32, timestamp ui
 Writes an enhanced packet block.
 
 <a name="PcapngOutput.WriteEnhancedPacketForLinkType"></a>
-### func \(\*PcapngOutput\) [WriteEnhancedPacketForLinkType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L14>)
+### func \(\*PcapngOutput\) [WriteEnhancedPacketForLinkType](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L13>)
 
 ```go
 func (pcap *PcapngOutput) WriteEnhancedPacketForLinkType(linkType LinkType, interfaceId uint32, timestamp uint64, captureLength uint32, originalLength uint32, payload []byte) error
@@ -994,7 +994,7 @@ func (pcap *PcapngOutput) WriteEnhancedPacketForLinkType(linkType LinkType, inte
 This is the main switch function to write an enhanced packet. The link type is specified, and has to be one of the supported link types.
 
 <a name="PcapngOutput.WriteInterfaceDescriptionBlock"></a>
-### func \(\*PcapngOutput\) [WriteInterfaceDescriptionBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L94>)
+### func \(\*PcapngOutput\) [WriteInterfaceDescriptionBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L93>)
 
 ```go
 func (p *PcapngOutput) WriteInterfaceDescriptionBlock(linkType LinkType, snapLen uint32, timeResolution TimeResolution, name string, description string) error
@@ -1003,7 +1003,7 @@ func (p *PcapngOutput) WriteInterfaceDescriptionBlock(linkType LinkType, snapLen
 Writes out the interface description block. You need to have one of those if you want to write out packets. If the string data are empty strings, then they are not added to
 
 <a name="PcapngOutput.WriteSectionHeaderBlock"></a>
-### func \(\*PcapngOutput\) [WriteSectionHeaderBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L71>)
+### func \(\*PcapngOutput\) [WriteSectionHeaderBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/output.go#L70>)
 
 ```go
 func (p *PcapngOutput) WriteSectionHeaderBlock(hardware string, osName string, applicationName string) error
@@ -1012,7 +1012,7 @@ func (p *PcapngOutput) WriteSectionHeaderBlock(hardware string, osName string, a
 Writes out the section header block, with given strings for options. Any option that is nil, will be omitted.
 
 <a name="PcapngOutput.WriteSimplePacketBlock"></a>
-### func \(\*PcapngOutput\) [WriteSimplePacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L31>)
+### func \(\*PcapngOutput\) [WriteSimplePacketBlock](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/packet.go#L30>)
 
 ```go
 func (p *PcapngOutput) WriteSimplePacketBlock(packetData []byte) error
@@ -1021,7 +1021,7 @@ func (p *PcapngOutput) WriteSimplePacketBlock(packetData []byte) error
 Writes a simple packet block into the stream. Note that the simple packet block has no timestamp, so don't use this if you need to preserve timestamps.
 
 <a name="TimeResolution"></a>
-## type [TimeResolution](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L69>)
+## type [TimeResolution](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_pcapng/common.go#L68>)
 
 
 

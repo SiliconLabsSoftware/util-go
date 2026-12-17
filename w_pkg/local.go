@@ -5,6 +5,7 @@
 package w_pkg
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -158,6 +159,167 @@ func FindLocalPackage(id string) *WingLocalPackage {
 		return nil
 	}
 	return findLocalPackageInInfo(id, "", localInfo, nil)
+}
+
+// IsValidLocalManifest reports whether localJsonPath is a usable local.json manifest.
+//
+// It returns true only if the file exists, is readable, and parses as a JSON object
+// that contains a non-null "packages" array. An empty array ("packages": []) is valid.
+// It returns false for a missing file, a directory, unreadable or malformed JSON, a
+// top-level value that is not an object (for example the "[]" that SLT writes at
+// <activeRoot>/local.json), and for "packages" that is missing or null.
+//
+// This function is strictly read-only: it never creates or modifies anything on disk.
+func IsValidLocalManifest(localJsonPath string) bool {
+	if localJsonPath == "" {
+		return false
+	}
+	data, err := os.ReadFile(localJsonPath)
+	if err != nil {
+		return false
+	}
+	if !isJsonObject(data) {
+		return false
+	}
+	var manifest struct {
+		Packages []json.RawMessage `json:"packages"`
+	}
+	if err := json.Unmarshal(data, &manifest); err != nil {
+		return false
+	}
+	// A JSON "null" or a missing key leaves the slice nil; "[]" yields a non-nil empty slice.
+	return manifest.Packages != nil
+}
+
+// isJsonObject reports whether data, ignoring leading whitespace, begins with a JSON object.
+func isJsonObject(data []byte) bool {
+	data = bytes.TrimSpace(data)
+	return len(data) > 0 && data[0] == '{'
+}
+
+// ReadLocalInfoFrom reads the local.json manifest at localJsonPath and returns its
+// content, cleaned up in memory only.
+//
+// If localJsonPath is empty, LocalJsonFile() is used.
+//
+// Unlike ReadLocalInfo, this function is STRICTLY READ-ONLY: it never writes the
+// manifest back and never creates files or directories (the only exception is the
+// fallback to LocalJsonFile() for an empty path, which resolves the default download
+// cache directory exactly as ReadLocalInfo does).
+//
+// Behavior:
+//   - A missing file yields an empty WingLocalInfo (MetaFile set to the path) and no error.
+//   - A file whose top-level JSON value is not an object (for example "[]") is an error.
+//   - The featureLevel is validated against the client's feature level; a greater value is
+//     an error. The returned FeatureLevel is PackageLibraryFeatureLevel.
+//   - Relative, non-empty InstallPath values are resolved against the directory containing
+//     localJsonPath; absolute ones are kept. All are passed through filepath.Clean, and
+//     forward slashes are converted to the OS separator.
+//   - Nil entries, entries whose resolved InstallPath does not exist on disk, and duplicate
+//     entries (same Id, Version and InstallPath) are dropped from the result.
+//   - MetaFile is set to localJsonPath.
+func ReadLocalInfoFrom(localJsonPath string) (*WingLocalInfo, error) {
+	if localJsonPath == "" {
+		localJsonPath = LocalJsonFile()
+	}
+
+	var localInfo WingLocalInfo
+	localInfo.MetaFile = localJsonPath
+
+	if w_go.PathExists(localJsonPath) {
+		data, err := os.ReadFile(localJsonPath)
+		if err != nil {
+			return nil, fmt.Errorf("failed to read %s: %w", localJsonPath, err)
+		}
+		if !isJsonObject(data) {
+			return nil, fmt.Errorf("failed to parse %s: top-level JSON value is not an object", localJsonPath)
+		}
+		if err := json.Unmarshal(data, &localInfo); err != nil {
+			return nil, fmt.Errorf("failed to parse %s: %w", localJsonPath, err)
+		}
+	}
+	localInfo.MetaFile = localJsonPath
+
+	if err := validateFeatureLevel(localInfo.FeatureLevel, localJsonPath); err != nil {
+		return nil, err
+	}
+	localInfo.FeatureLevel = PackageLibraryFeatureLevel
+
+	baseDir := filepath.Dir(localJsonPath)
+	seen := make(map[string]bool)
+	validPackages := make([]*WingLocalPackage, 0, len(localInfo.Packages))
+	for _, pkg := range localInfo.Packages {
+		if pkg == nil {
+			continue
+		}
+		if pkg.InstallPath != "" {
+			p := filepath.FromSlash(pkg.InstallPath)
+			if !filepath.IsAbs(p) {
+				p = filepath.Join(baseDir, p)
+			}
+			pkg.InstallPath = filepath.Clean(p)
+		}
+		if !w_go.PathExists(pkg.InstallPath) {
+			continue
+		}
+		key := fmt.Sprintf("%s-%s-%s", pkg.Id, pkg.Version, pkg.InstallPath)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		validPackages = append(validPackages, pkg)
+	}
+	localInfo.Packages = validPackages
+
+	return &localInfo, nil
+}
+
+// FindLocalPackageFrom finds the highest-version package with the given id in the
+// local.json manifest at localJsonPath (see ReadLocalInfoFrom for how the manifest is
+// read, resolved and filtered; an empty path falls back to LocalJsonFile()).
+//
+// Tags use AND semantics: every tag in tags must be present in the package's Tags. If no
+// tags are given, all packages with a matching id are considered. Versions are compared
+// with CompareVersionStrings (SemVer 2.0 plus SLT extended versions); on ties the first
+// matching entry in the manifest is kept.
+//
+// Return values:
+//   - (pkg, nil) when a match is found.
+//   - (nil, nil) when the manifest was read successfully but no package matches.
+//   - (nil, err) when the manifest cannot be read or parsed.
+//
+// This function is read-only; it never modifies the manifest.
+func FindLocalPackageFrom(localJsonPath string, id string, tags ...string) (*WingLocalPackage, error) {
+	localInfo, err := ReadLocalInfoFrom(localJsonPath)
+	if err != nil {
+		return nil, err
+	}
+	return findHighestLocalPackage(localInfo, id, tags), nil
+}
+
+// findHighestLocalPackage returns the highest-version package in localInfo with the given
+// id that carries all of the given tags, or nil if there is none. Ties keep the first entry.
+func findHighestLocalPackage(localInfo *WingLocalInfo, id string, tags []string) *WingLocalPackage {
+	var best *WingLocalPackage
+	for _, pkg := range localInfo.Packages {
+		if pkg == nil || pkg.Id != id {
+			continue
+		}
+		hasAll := true
+		for _, t := range tags {
+			if !slices.Contains(pkg.Tags, t) {
+				hasAll = false
+				break
+			}
+		}
+		if !hasAll {
+			continue
+		}
+		if best == nil || CompareVersionStrings(pkg.Version, best.Version) > 0 {
+			best = pkg
+		}
+	}
+	return best
 }
 
 // if tags are nil, then ALL matching IDs are removed. If version is nil, removes the latest version. Then

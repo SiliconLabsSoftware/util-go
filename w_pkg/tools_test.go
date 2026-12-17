@@ -75,17 +75,22 @@ func TestReadToolsJsonCorrupt(t *testing.T) {
 }
 
 func TestLocateToolsPackagePath(t *testing.T) {
+	// LocateToolsPackagePath only returns paths that exist on disk.
+	commanderDir := filepath.Join(t.TempDir(), "commander")
+	if err := os.MkdirAll(commanderDir, 0755); err != nil {
+		t.Fatal(err)
+	}
 	tools := ToolsPackagesMap{
 		"commander": {
 			{Version: "1.0.0", Path: ""},
-			{Version: "1.2.3", Path: "/opt/commander"},
+			{Version: "1.2.3", Path: commanderDir},
 		},
 	}
 	got, err := LocateToolsPackagePath(tools, "commander")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != "/opt/commander" {
+	if got != commanderDir {
 		t.Fatalf("got %q", got)
 	}
 	_, err = LocateToolsPackagePath(tools, "missing")

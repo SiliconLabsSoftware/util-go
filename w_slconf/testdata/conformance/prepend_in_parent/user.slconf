@@ -1,0 +1,4 @@
+include = [ "parent.slconf" ]
+
+[core]
+list-options = [ "bar", "baz", "barracuda" ]

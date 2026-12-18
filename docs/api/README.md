@@ -24,6 +24,7 @@ Or ask an agent to run the `create-api-docs` skill.
 | [`w_net`](./w_net.md) | [API](./w_net.md) |
 | [`w_pcapng`](./w_pcapng.md) | [API](./w_pcapng.md) |
 | [`w_pkg`](./w_pkg.md) | [API](./w_pkg.md) |
+| [`w_slconf`](./w_slconf.md) | [API](./w_slconf.md) |
 | [`w_storage`](./w_storage.md) | [API](./w_storage.md) |
 
 Source of truth: exported declarations and comments in each package (prefer a `doc.go` package overview).

@@ -1,0 +1,5 @@
+[core]
+unrelated = [ "minuet-of-forest" ]
+
+[prepend.core]
+list-options = [ "epona" ]

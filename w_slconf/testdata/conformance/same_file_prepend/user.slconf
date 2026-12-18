@@ -1,0 +1,5 @@
+[core]
+list-options = [ "bar", "baz", "barracuda" ]
+
+[prepend.core]
+list-options = [ "epona" ]

@@ -1,0 +1,4 @@
+include = [ "../global/global.slconf" ]
+
+[core]
+tool-path = [ "/autogen/tools" ]

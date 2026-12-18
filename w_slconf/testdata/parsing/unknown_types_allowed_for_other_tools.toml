@@ -1,0 +1,19 @@
+# The TOML spec defines more than just strings and lists of strings. What matters is that
+# we do NOT error if some other tool is more complex.
+
+[core]
+place = "arid-nexus"
+
+# bunch of types that no known namespace will ever use and should not bother parsing.
+[dragonborn]
+shout_timer = 9000
+dmg = [ 41, 44, 97 ]
+aleph = inf
+# one day someone in the far future, more time than can be counted by generations, will look back at Myst and wonder
+# if they should celebrate this day because someone made it a puzzle solution in an old video game
+# Nov 23 9791 6:57 PM, but I am not looking over rfc3339 just to figure out how to get 6:57 PM correct...
+myst_future = 9791-11-23
+
+[prepend.dragonborn]
+dmg = [ 11 ]
+another_date = 7441-10-10

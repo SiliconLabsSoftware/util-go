@@ -1,0 +1,6 @@
+[core]
+tool-path = [ "/global/tools" ]
+verbose = 1
+
+[slc]
+sdk-package-path = [ "/global/sdk" ]

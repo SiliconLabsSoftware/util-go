@@ -1,0 +1,7 @@
+include = [ "parent.slconf" ]
+
+[prepend.core]
+myopt = [ "foo" ]
+
+[core]
+other-opt = "the-clock-ticks-on"

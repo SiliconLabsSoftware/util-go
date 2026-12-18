@@ -1,0 +1,4 @@
+include = [ "first_parent.slconf", "second_parent.slconf" ]
+
+[core]
+list-options = [ "twilight" ]

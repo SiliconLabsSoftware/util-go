@@ -1,0 +1,4 @@
+include = [ "ever/dream"]
+
+# Should be a category, but it isn't. So there.
+core = "this is, like, so wrong."

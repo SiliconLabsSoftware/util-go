@@ -1,0 +1,18 @@
+astray = "I should be second, not first"
+
+[apple]
+candy = "nope"
+
+[apple.pear.guava]
+fruit = "lots"
+
+[slc]
+dragon = "tomorrow"
+
+[slc.candlestick.opera]
+whatthe = "i don't know"
+
+[slc.candlestick]
+fire = "hot"
+tree = "pretty"
+mayor = "not anymore"

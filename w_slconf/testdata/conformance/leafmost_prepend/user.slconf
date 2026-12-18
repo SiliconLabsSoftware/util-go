@@ -1,0 +1,4 @@
+include = [ "first.slconf", "second.slconf" ]
+
+[core]
+list-options = [ "twilight" ]

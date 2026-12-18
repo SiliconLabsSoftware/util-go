@@ -1,0 +1,11 @@
+# include is special -- it is structurally significant and should be parsed.
+include = [ "ever/dream"]
+
+[core]
+tool-path = [ "shooting/star" ]
+
+[core.hardware]
+board = [ "brd4183a" ]
+
+[core.hardware.knots.end.of.time]
+toolchain = [ "gcc" ]

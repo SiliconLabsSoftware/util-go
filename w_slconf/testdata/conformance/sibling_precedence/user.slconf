@@ -1,0 +1,1 @@
+include = [ "first.slconf", "second.slconf" ]

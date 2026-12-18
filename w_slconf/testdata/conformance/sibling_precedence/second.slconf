@@ -1,0 +1,4 @@
+[core]
+myopt = [ "baz" ]
+only-second = "2"
+shared = "second"

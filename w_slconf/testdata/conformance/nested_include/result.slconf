@@ -1,0 +1,6 @@
+[core]
+tool-path = [ "/autogen/tools" ]
+verbose = 1
+
+[slc]
+sdk-package-path = [ "/devel/git/matter/", "/global/sdk" ]

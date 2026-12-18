@@ -1,0 +1,4 @@
+include = [ "parent.slconf" ]
+
+[prepend.core]
+list-options = [ "epona" ]

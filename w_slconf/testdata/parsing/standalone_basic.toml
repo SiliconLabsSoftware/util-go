@@ -1,0 +1,57 @@
+# include is special -- it is structurally significant and should be parsed.
+include = [ "the/first/path", "the/second/path"]
+
+forest = "do not parse me"
+
+# All core options should be parsed.
+[core]
+tool-path = [
+    "down/with/the/sickness",
+    "morning/view"
+]
+
+hardware = [ "brd4183a" ]
+toolchain = [ "gcc" ]
+
+# All slc options should be parsed.
+[slc]
+exporter-templates = [ "~/project/exporter_templates" ]
+with = [ "raincloud", "wake", "dream" ]
+dream = "dreaming"
+
+# an unrelated structure when doing a total parse should not interfere with any core nor
+# slc categories options
+[unknown]
+dream = "different_dream"
+
+# Tests that the prefixing for values only occurs when a category is explicitly opt'd into
+# outside of the tool's predefined locations (in other words, within 'core' or 'slc.') as well
+# as testing that we record the entire prefix'd path, for all supported types.
+[slc.dragon]
+shout = [ "yol" ]
+trap = "it's a"
+
+# Nothing in here should be parsed. It has no bearing on known namespaces.
+[duet]
+songs = [ "better left on mars" ]
+singers = [ "marko", "tarja" ]
+
+# This is a trick! slc is valid... but not as part of duet!
+[duet.slc]
+with = [ "sneaky!" ]
+
+# All slc prepend options should be parsed!
+[prepend.slc]
+output-type = [ "cmake" ]
+sdk-package-path = [ "/devel/git/matter" ]
+
+[prepend.core]
+hardware = [ "brd4000" ]
+
+# prepend should follow the same filtering rules -- if it isn't an slc category, it's out.
+[prepend.york]
+pudding = [ "lots" ]
+
+# Nothing in here should be parsed. It has no bearing on known namespaces
+[sdm]
+scanned-ports = "44324"

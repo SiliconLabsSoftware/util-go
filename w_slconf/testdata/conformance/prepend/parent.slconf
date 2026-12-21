@@ -1,0 +1,2 @@
+[core]
+list-options = [ "bar", "baz", "barracuda" ]

@@ -1,0 +1,18 @@
+astray = "I should be second, not first"
+
+[core]
+sdk = "../buffalo"
+
+[slc]
+dolphins = "probably"
+dragons = [ "Sulfras", "Motrax", "Athron", "Pyrog", "Khoth" ]
+floodplains = "yes"
+pokemon = [ "Ninetails", "Vulpix" ]
+with = [ "morning", "view" ]
+without = [ "evening", "splosion" ]
+
+[apple]
+candy = "nope"
+
+[slc.candlestick.opera]
+whatthe = "i don't know"

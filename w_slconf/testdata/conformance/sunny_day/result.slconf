@@ -1,0 +1,4 @@
+[core]
+myopt = [ "foo", "bar" ]
+other-opt = "the-clock-ticks-on"
+new-option = "solar"

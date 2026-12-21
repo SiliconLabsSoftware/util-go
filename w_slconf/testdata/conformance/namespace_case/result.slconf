@@ -1,0 +1,5 @@
+[core]
+otherOpt = "foo"
+
+[slc]
+with = [ "brd4100a", "brd4204b" ]

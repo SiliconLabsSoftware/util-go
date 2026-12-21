@@ -1,0 +1,4 @@
+include = [ "autogen/slt.slconf" ]
+
+[prepend.slc]
+sdk-package-path = [ "/devel/git/matter/" ]

@@ -1,0 +1,4 @@
+include = "just_one"
+
+[slc]
+with = [ "raincloud", "wake", "dream" ]

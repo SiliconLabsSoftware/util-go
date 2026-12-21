@@ -1,0 +1,18 @@
+include = [ "parent.slconf" ]
+astray = "I should be second, not first"
+
+[slc]
+with = [ "morning", "view" ]
+without = [ "evening", "splosion" ]
+dolphins = "probably"
+dragons = ["Sulfras", "Motrax", "Athron", "Pyrog", "Khoth"]
+pokemon = ["Vulpix"]
+
+[apple]
+candy = "nope"
+
+[slc.candlestick.opera]
+whatthe = "i don't know"
+
+[prepend.core]
+notappear = ["Pepperino"]

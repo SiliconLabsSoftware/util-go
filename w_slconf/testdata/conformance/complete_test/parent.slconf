@@ -1,0 +1,9 @@
+[core]
+sdk = "../buffalo"
+
+[slc]
+dolphins = "definitely"
+floodplains = "yes"
+
+[prepend.slc]
+pokemon = ["Ninetails"]

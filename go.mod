@@ -6,6 +6,7 @@ require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/cavaliergopher/grab/v3 v3.0.1
 	github.com/ledongthuc/pdf v0.0.0-20261209143936-5d80f2d4399e
+	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/stretchr/testify v1.11.1
 	github.com/tidwall/gjson v1.21.3
 	github.com/xuri/excelize/v2 v2.11.1

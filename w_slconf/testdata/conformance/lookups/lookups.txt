@@ -1,0 +1,19 @@
+# <kind> <namespace>.<key> <expected>
+# kinds: string, strings (comma joined), bool, int,
+#        missing (neither the string nor the string-list lookup finds a value)
+# The namespace is everything before the last dot.
+# Namespaces are case insensitive; the key is matched as written.
+string core.otherOpt fi
+string CORE.otherOpt fi
+string core.toolchain gcc
+string core.verbose 2
+strings core.myopt bar
+strings core.toolchain gcc,llvm
+strings core.otherOpt fi
+bool core.flag true
+int core.verbose 2
+missing core.empty
+missing core.ratio.x
+missing core.nothing
+missing nothing.nothing
+string mytool.other.bar monkey

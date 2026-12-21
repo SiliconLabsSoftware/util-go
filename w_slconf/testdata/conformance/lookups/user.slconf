@@ -1,0 +1,9 @@
+include = [ "parent.slconf" ]
+
+[core]
+otherOpt = "fi"
+toolchain = [ "gcc", "llvm" ]
+empty = []
+
+[mytool.other]
+bar = "monkey"

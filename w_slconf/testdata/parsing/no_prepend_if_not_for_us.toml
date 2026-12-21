@@ -1,0 +1,5 @@
+[core]
+place = "arid-nexus"
+
+[prepend.dragonborn]
+shout = [ "mul", "qah", "diiv" ]

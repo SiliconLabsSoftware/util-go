@@ -1,0 +1,6 @@
+[core]
+myopt = [ "bar" ]
+otherOpt = "foo"
+verbose = 2
+flag = true
+ratio = 1.5

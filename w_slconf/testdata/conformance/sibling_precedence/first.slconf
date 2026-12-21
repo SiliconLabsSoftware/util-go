@@ -1,0 +1,4 @@
+[core]
+myopt = [ "bar" ]
+only-first = "1"
+shared = "first"

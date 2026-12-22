@@ -6,7 +6,7 @@
 import "github.com/SiliconLabsSoftware/util-go/w_dev"
 ```
 
-Package w\_dev provides development and CI helpers: running or building Go programs from source trees, git helpers, SLT locate/get, and Artifactory / GitHub utilities.
+Package w\_dev provides development and CI helpers: running or building Go programs from source trees, VERSION / semver helpers, git helpers, SLT locate/get, and Artifactory / GitHub utilities.
 
 ## Index
 
@@ -23,8 +23,10 @@ Package w\_dev provides development and CI helpers: running or building Go progr
 - [func ExecuteGit\(args ...string\) \(output string, err error\)](<#ExecuteGit>)
 - [func GetLocalPath\(relativePath string\) \(string, error\)](<#GetLocalPath>)
 - [func GhInstallSkill\(repoName string, agent string, skill string\) error](<#GhInstallSkill>)
+- [func MatchesVersion\(version string, path string\) \(bool, error\)](<#MatchesVersion>)
 - [func NpmInstall\(npmPackageName string\) error](<#NpmInstall>)
 - [func NpxRun\(command string, args ...string\) error](<#NpxRun>)
+- [func ReadVersion\(path string\) \(\*semver.Version, error\)](<#ReadVersion>)
 - [func RunGoProgramFromSourceDirectory\(srcDir string, args ...string\) error](<#RunGoProgramFromSourceDirectory>)
 - [func RunShellScript\(path string\) error](<#RunShellScript>)
 - [func SltRemove\(\) error](<#SltRemove>)
@@ -168,6 +170,15 @@ GhInstallSkill installs an agent skill from repoName \(OWNER/REPO\) using \`gh s
 
 It runs non\-interactively: stdin is discarded and GH\_PROMPT\_DISABLED is set so gh does not prompt. On failure, the returned error includes combined stdout/stderr from gh.
 
+<a name="MatchesVersion"></a>
+## func [MatchesVersion](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/version.go#L48>)
+
+```go
+func MatchesVersion(version string, path string) (bool, error)
+```
+
+MatchesVersion reports whether version equals the semantic version at path \(see \[ReadVersion\]\). Leading "v" on either side is ignored for comparison. Returns an error if version is not a semantic version, or if \[ReadVersion\] fails.
+
 <a name="NpmInstall"></a>
 ## func [NpmInstall](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/install_utilities.go#L18>)
 
@@ -185,6 +196,17 @@ func NpxRun(command string, args ...string) error
 ```
 
 NpxRun runs the provided command with npx and the given arguments.
+
+<a name="ReadVersion"></a>
+## func [ReadVersion](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/version.go#L22>)
+
+```go
+func ReadVersion(path string) (*semver.Version, error)
+```
+
+ReadVersion reads a semantic version from path.
+
+If path is a directory, the VERSION file inside it is used. If path is a file, that file is read directly. Leading "v" is accepted \(v1.2.3 and 1.2.3 both parse\). Returns an error if the path does not exist or the contents are not a semantic version.
 
 <a name="RunGoProgramFromSourceDirectory"></a>
 ## func [RunGoProgramFromSourceDirectory](<https://github.com/SiliconLabsSoftware/util-go/blob/main/w_dev/go_utilities.go#L44>)

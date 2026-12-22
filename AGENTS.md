@@ -25,8 +25,19 @@ See [README.md](./README.md) for package summaries, workspace setup, and release
 | `w_storage/`| Directory-backed JSON blob storage                                      |
 | `w_mcp/`    | MCP-oriented metadata types                                             |
 | `w_md/`     | Markdown helpers (PDF / Word .docx / Excel .xlsx → Markdown)            |
+| `src-dev/`  | Dev/CI CLI (`go run ./src-dev …`); see **src-dev CLI** below             |
 | `VERSION`   | Semver `X.Y.Z` (no `v` prefix); must match release tags                 |
 | `docs/api/` | Generated Markdown API reference (GitHub-readable; do not hand-edit)    |
+
+## src-dev CLI
+
+Dev-time and CI-time logic for this repo belongs in [`src-dev/main.go`](./src-dev/main.go) (invoked as `go run ./src-dev …`). Prefer extending that CLI over adding ad-hoc scripts or workflow shell for the same jobs.
+
+- Put new commands/subcommands in `src-dev/` (keep entry via `main.go`; split helpers into sibling files in `src-dev/` only when needed).
+- **No Cobra, Viper, or other CLI frameworks** under `src-dev/`. Use plain `os.Args` (and stdlib only beyond this module’s own packages). Do not add dependencies to `go.mod` just for `src-dev`.
+- Reusable library logic still lives in the appropriate `w_*` package (e.g. `w_dev`); `src-dev` should call those APIs.
+
+Example: release tag vs `VERSION` is `go run ./src-dev version check <tag>` (used by `.github/workflows/release.yml`).
 
 ## API documentation (keep in sync)
 
@@ -78,6 +89,7 @@ Bump only the patch segment unless the user asks for a minor/major bump.
 - Keep changes scoped to the requested package; avoid drive-by refactors across unrelated `w_*` trees.
 - For `w_apack` validation behavior, align with the Adapter Pack Specification and existing `ValidateApackJson` contracts (`path` → `bool`, warnings string, `error`; load via `LoadAdapterPack` after structural checks — load failures are errors, not warnings).
 - Prefer extending tests next to the package (`*_test.go`) when behavior changes.
+- Dev/CI tooling: extend `src-dev/` (plain Go, no Cobra/Viper); see **src-dev CLI**.
 
 ## When editing
 
